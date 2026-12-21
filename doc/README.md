@@ -1,6 +1,6 @@
 # Dokumentacja Hardware ControlPanelV3S — co gdzie jest
 
-Indeks katalogu `doc/`. Firmware ma swój analogiczny indeks w repo `CanSensorHub-Firmware`
+Indeks katalogu `doc/`. Firmware ma swój analogiczny indeks w repo `ControlPanelV3S-TerminalCan`
 (`firmware/doc/README.md`).
 
 ## Trwałe decyzje projektowe

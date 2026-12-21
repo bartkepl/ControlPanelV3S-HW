@@ -19,3 +19,6 @@ TODO.md
 /prod/gerbers
 pcb/archive_3d_models.log
 pcb/ibom.config.ini
+
+## Lokalne: eksport historii rozmow Claude Code i inne pliki tylko na tym komputerze
+/.local/

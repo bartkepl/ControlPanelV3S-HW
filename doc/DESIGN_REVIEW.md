@@ -1,5 +1,12 @@
 # ControlPanel V3s — przegląd projektowy
 
+> **Zapis stanu z 2026-08-01**
+>
+> Raport opisuje projekt **przed zamówieniem** płytek. Od tego czasu uzupełniono MPN i pliki produkcyjne
+> (`prod/`), dodano fiduciale, punkty testowe i oznaczenia, a rev. A została wyprodukowana i złożona.
+> Błędy znalezione dopiero na sprzęcie (zamienione MISO/MOSI przy MCP2518FD, brak rezystora 10 MΩ przy
+> kwarcu 32 kHz) są w [REV_B_UWAGI.md](REV_B_UWAGI.md). Treść poniżej zostaje bez zmian jako zapis przeglądu.
+
 **Projekt:** ControlPanel (KiCad 10.0.4, 11 arkuszy hierarchicznych, PCB 4-warstwowe 120 × 75 mm)
 **Data:** 2026-08-01 (przebieg 3, 15:38)
 **Analizatory:** `analyze_schematic.py`, `analyze_pcb.py --full`, `cross_analysis.py`,

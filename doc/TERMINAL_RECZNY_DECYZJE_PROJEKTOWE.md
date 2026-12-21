@@ -1,8 +1,23 @@
 # Terminal ręczny V3S — decyzje projektowe (hardware + firmware)
 
+> **Dokument z fazy koncepcyjnej (lipiec 2026), przed schematem**
+>
+> Decyzje i uzasadnienia są aktualne. Szczegóły połączeń rozstrzyga **schemat** (`pcb/`), a gdzie się różnią,
+> obowiązuje schemat. Najważniejsze różnice (stan 2026-12-21):
+>
+> - IRQ STM32 → V3S jest na **PB7**, a PB6 to **`PWROK`** z AXP209 (tu: PB6 i „PB7 rezerwa”).
+> - Kontroler dotyku: **NS2009** (0x48), nie TSC2007.
+> - STM32: adres I2C **0x20**, własny bootloader I2C pod **0x21**. Bootloader systemowy ST słucha pod 0x48, czyli
+>   koliduje z NS2009 (repo TerminalVoIP, ADR 0005/0006).
+> - LDO3 = `+3V3_GPS`, LDO4 = `+3V3_PWR` (CAN, STM32), zgodnie z propozycją.
+> - Oprogramowanie: Buildroot 2026.02, jądro 6.12.123, mainline U-Boot (repo BSP, ADR 0003); aktualizacje A/B
+>   wg ADR 0004 w BSP.
+>
+> Ten plik ma jedną kopię (repo HW). Repo TerminalCan zawiera tylko odsyłacz.
+
 Dokument referencyjny dla oddzielnej płyty "terminala polowego" (battery-powered field
 terminal) opartej o Allwinner V3S + AXP209, odróżnionej od obecnej płyty deweloperskiej
-LicheePi Zero (bez PMIC), na której działa `firmware/CanSensorHub-v3s`. Kod aplikacji już
+LicheePi Zero (bez PMIC), na której działa `ControlPanelV3S-TerminalCan/CanSensorHub-v3s`. Kod aplikacji już
 odwołuje się do tego pliku (`core/include/csh/config.h`, `core/include/csh/power_info.h`) —
 te odwołania zostały zaktualizowane pod numerację sekcji użytą tutaj (patrz "Numeracja"
 niżej).
@@ -13,14 +28,14 @@ dokumentów:
 1. `doc/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md` (stan na 2026-07-23) — bardziej sformalizowany
    dokument decyzji, 10 sekcji 1:1 odpowiadających punktom brifu użytkownika, z analizą
    przydziału pinów/EINT/I2C i planem realizacji. Zachowany w archiwum jako
-   `firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_hardware_2026-07-23_przed_polaczeniem.md`.
-2. `firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md` (stan na 2026-07-19) —
+   `ControlPanelV3S-TerminalCan/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_hardware_2026-07-23_przed_polaczeniem.md`.
+2. `ControlPanelV3S-TerminalCan/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md` (stan na 2026-07-19) —
    wcześniejszy notatnik pytanie-odpowiedź z fazy koncepcyjnej, obejmujący też tematy
    nieobecne w dokumencie (1): wybór AXP209 vs AXP203, szczegóły przycisku PWRON, RTC
    wbudowany w V3S vs zewnętrzny MCP79410, historia wyboru kontrolera CAN (MCP2515 →
    MCP25625 → CAN FD), migrację kernela 5.2.y → 6.12.95 LTS, schemat aktualizacji A/B
    (RAUC), porównanie panelu 5" vs 7". Zachowany w archiwum jako
-   `firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_notatnik_2026-07-19_przed_polaczeniem.md`.
+   `ControlPanelV3S-TerminalCan/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_notatnik_2026-07-19_przed_polaczeniem.md`.
 
 Scalono 2026-07-24. Numeracja sekcji 1-10 (patrz niżej) pochodzi z dokumentu (1) i została
 zachowana bez zmian, bo odwołują się do niej po numerze zarówno kod firmware
@@ -473,7 +488,7 @@ używa od lat) — brak ryzyka na tej liście.
 - Sterownik obrazu: DE2 (Display Engine 2.0, jeden TCON, wyjście RGB) — **mainline od kernela
   4.13+** (`sun8i-v3s-display-engine`, `sun8i-v3s-tcon`), potwierdzone też praktycznie: obecny
   projekt już renderuje przez `/dev/fb0` na kernelu mainline 6.12.95 LTS na rzeczywistym
-  sprzęcie (zob. `firmware/CanSensorHub-v3s/README.md`). Zero ryzyka na tej pozycji. Historia
+  sprzęcie (zob. `ControlPanelV3S-TerminalCan/CanSensorHub-v3s/README.md`). Zero ryzyka na tej pozycji. Historia
   migracji na ten kernel (z forka 5.2.y) i wszystko, co się przy tym wydarzyło — patrz
   "Dodatek: migracja kernela 5.2.y → 6.12.95 LTS" na końcu tego dokumentu.
 
@@ -643,7 +658,7 @@ warto ją zachować jako uzasadnienie, nie tylko wynik:
 |---|---|
 | MCP2518FD | `mcp251xfd`, mainline, dojrzały |
 | ATA6561 | brak sterownika potrzebnego (czysto analogowy transceiver) |
-| SocketCAN (`can0`) | już zweryfikowane w architekturze firmware (`core/src/socketcan.c`) — patrz `firmware/CanSensorHub-v3s/README.md` |
+| SocketCAN (`can0`) | już zweryfikowane w architekturze firmware (`core/src/socketcan.c`) — patrz `ControlPanelV3S-TerminalCan/CanSensorHub-v3s/README.md` |
 
 Zakładam **jeden kanał CAN** zgodnie z opisem w brifie. Jeśli w KiCad pojawiają się dwie
 instancje ATA6561 — to poza zakresem tej decyzji koncepcyjnej; jeśli ma to być redundantny/
@@ -861,7 +876,7 @@ na wypadek problemów z dostępnością/ceną dedykowanego chipu.
   upraszcza layout), ESD na linii, rezystory bias.
 - **Mainline**: `dwmac-sun8i` / `sun8i-emac` — **już zweryfikowane na rzeczywistym sprzęcie**
   w tym projekcie (kernel mainline 6.12.95 LTS, potwierdzony DHCP + ping z zewnętrznej
-  maszyny, zob. `firmware/CanSensorHub-v3s/README.md`, sekcja "Verified on hardware"). To
+  maszyny, zob. `ControlPanelV3S-TerminalCan/CanSensorHub-v3s/README.md`, sekcja "Verified on hardware"). To
   jedyny punkt z całej dziesiątki, który ma już dowód działania na prawdziwym V3S w tym
   konkretnym projekcie — zero ryzyka softwarowego, tylko standardowy layout magnetyki/RJ45.
   Ta weryfikacja pochodzi z migracji kernela opisanej w "Dodatku: migracja kernela" niżej —
@@ -1060,8 +1075,8 @@ współdzielony blok):
 | PB3 | UART2_CTS / PB_EINT3 | **wolny → EINT: TSC2007 nPENIRQ** (CTS niepotrzebny dla GPS) |
 | PB4 | PWM0 / PB_EINT4 | PWM0 → EN podświetlenia (PT4101) |
 | PB5 | PWM1 / PB_EINT5 | **wolny → EINT: AXP209 IRQ/WAKEUP** (PWM1 niepotrzebny, jeden kanał PWM wystarcza na backlight) |
-| PB6 | TWI0_SCK / PB_EINT6 | **EINT: STM32 IRQ** (kontroler audio/przycisków, pkt. 11) — TWI0 nadal nieużywany jako magistrala, pin wykorzystany tylko jako EINT |
-| PB7 | TWI0_SDA / PB_EINT7 | **wolny — ostatnia rezerwa EINT** (TWI0 nieużywany) |
+| PB6 | TWI0_SCK / PB_EINT6 | **w schemacie: `PWROK` z AXP209** (tu pierwotnie IRQ STM32) |
+| PB7 | TWI0_SDA / PB_EINT7 | **w schemacie: EINT IRQ STM32** (VoIP; pierwotnie rezerwa) |
 | PB8 | TWI1_SCK / UART0_TX / PB_EINT8 | UART0_TX → debug |
 | PB9 | TWI1_SDA / UART0_RX / PB_EINT9 | UART0_RX → debug |
 
@@ -1117,8 +1132,8 @@ możliwy bez zmiany reszty przydziału pinów (koszt: utrata ostatniej rezerwy E
 | PB3 (EINT) | IRQ: TSC2007 (nPENIRQ) | |
 | PB4 (PWM0) | EN podświetlenia (PT4101) | |
 | PB5 (EINT) | IRQ: AXP209 (IRQ/WAKEUP) | PWM1 na tym pinie nieużywany — jeden kanał PWM wystarcza |
-| PB6 (EINT) | IRQ: STM32 (kontroler audio/przycisków, pkt. 11) | TWI0 nadal nieużywany jako magistrala; pin wykorzystany tylko jako EINT |
-| PB7 (EINT) | **wolny — ostatnia rezerwa** | TWI0 nieużywany jako magistrala |
+| PB6 | **w schemacie: `PWROK`** (pierwotnie IRQ STM32) | TWI0 nieużywany |
+| PB7 (EINT) | **w schemacie: IRQ STM32** (pierwotnie rezerwa) | TWI0 nieużywany |
 | TWI1 (PE21/PE22) | I2C → **AXP209 + TSC2007 + STM32** (wspólna magistrala, pkt. 11) | świadomie nie na PB8/9, żeby nie kolidować z UART0; Port E nie ma EINT, więc nic tu nie tracimy |
 | STM32 (kontroler audio/przycisków) | Headset PTT/Vol+/Vol−, jack-detect, przyciski dodatkowe poza LRADC | pkt. 11; STM32L432KCU6 (QFN-32), zasilanie z VCC-IO 3.3V |
 | LRADC0 (+LRADC1?) | klawisze funkcyjne | potwierdzić liczbę kanałów w datasheet; własna linia IRQ do GIC, nie zużywa EINT |
@@ -1559,7 +1574,7 @@ AXP209/ADC, CAN bus z zapasem pod przyszłą izolację — decyzja 6). DRC + rev
     testowym, potem ADC drabinki rezystorowej headsetu (kalibracja progów na realnym
     akcesorium) i GPIO przycisków dodatkowych; audio ALSA (kodek V3S) osobno, równolegle.
 
-**Faza 5 — integracja z `firmware/CanSensorHub-v3s`.** `csh_power_info_present()` zacznie
+**Faza 5 — integracja z `ControlPanelV3S-TerminalCan/CanSensorHub-v3s`.** `csh_power_info_present()` zacznie
 zwracać `true` (real AXP209 zamiast placeholdera — zob. `power_info.h`), potwierdzić realne
 wartości z `/sys/class/power_supply/axp20x-*`; `CSH_THERMAL_ZONE_PATH` do zweryfikowania na
 nowym sprzęcie (może być inny numer strefy niż na dev-boardzie); potwierdzić na sprzęcie, że

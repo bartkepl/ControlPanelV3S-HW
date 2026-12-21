@@ -49,7 +49,13 @@ Production outputs: [schematic PDF](prod/sch/ControlPanel.pdf) · [PCB PDF](prod
 
 ## License
 
-MIT for original work - see [LICENSE](LICENSE). All footprints live under `pcb/local_lib/` and
-were either authored locally or sourced from SamacSys (`BAT_MS621FE-FL11E.kicad_mod`); 
-FunKey S is referenced in `doc/` as a comparison point for the Allwinner V3S reference design 
+MIT for original work - see [LICENSE](LICENSE).
+
+Footprints: most come from the standard KiCad libraries. Locally authored or adapted ones live in
+`pcb/local_lib/` (`Local_L.pretty`: AXP209 QFN48, V3S ELQFP-128, HCM0703, MS621FE battery holder) and the
+V3S/AXP209 symbols in `pcb/local_lib/V3S_AXP209.kicad_sym`. **Twelve footprints come from the SamacSys
+(Component Search Engine) library `SamacSys_Parts`, which is not included in this repo** (e.g. 3R090A5S,
+ACT45B1012PTL003, MCSPQ08ASGTR, TF07V40S05SH800). KiCad stores every footprint inside `ControlPanel.kicad_pcb`,
+so the board opens and fabricates as is; only "Update footprints from library" needs that library installed
+locally. FunKey S is referenced in `doc/` as a comparison point for the Allwinner V3S reference design 
 (e.g. power-tree, boot ROM behavior).

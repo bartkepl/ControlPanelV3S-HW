@@ -1,7 +1,14 @@
 # Dokumentacja Hardware ControlPanelV3S — co gdzie jest
 
-Indeks katalogu `doc/`. Firmware ma swój analogiczny indeks w repo `ControlPanelV3S-TerminalCan`
-(`firmware/doc/README.md`).
+Indeks katalogu `doc/`. Oprogramowanie jest w osobnych repozytoriach: `ControlPanelV3S-BSP` (system,
+procedura uruchomienia płyt), `ControlPanelV3S-TerminalCan` i `ControlPanelV3S-TerminalVoIP` (aplikacje).
+
+## Stan i źródło prawdy
+
+- **Źródłem prawdy o połączeniach jest schemat KiCad** (`pcb/`). Dokumenty poniżej powstawały w większości
+  przed schematem. Znane rozbieżności są opisane na początku każdego z nich.
+- Płyty rev. A są w uruchamianiu (od 2026-12-20). Wyniki pomiarów i procedura uruchomienia są w repo BSP
+  (`docs/URUCHOMIENIE_PLYT.md`). Błędy rev. A i zmiany na rev. B: [REV_B_UWAGI.md](REV_B_UWAGI.md).
 
 ## Trwałe decyzje projektowe
 
@@ -9,8 +16,9 @@ Te dokumenty rosną i się nie starzeją — nowa praca dopisuje kolejne sekcje,
 
 | Dokument | Zakres |
 |---|---|
-| [TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md](TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md) | terminal ręczny V3S: hardware i firmware, decyzje i ich uzasadnienie. Kopia tego samego pliku jest też w repo firmware (`firmware/doc/`) — to tutaj jest źródło prawdy dla części hardware. |
-| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | przegląd projektowy płyty |
+| [TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md](TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md) | terminal ręczny V3S: hardware i firmware, decyzje i ich uzasadnienie (z fazy przed schematem). **Jedyna kopia**: repo TerminalCan ma tylko odsyłacz pod tą samą nazwą. |
+| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | przegląd projektowy płyty z 2026-08-01 (zapis stanu przed zamówieniem) |
+| [REV_B_UWAGI.md](REV_B_UWAGI.md) | błędy rev. A znalezione przy uruchamianiu i zmiany do rewizji B |
 
 ## Rozpiski sprzętowe
 
@@ -30,7 +38,3 @@ FunKey S jest przywoływany w kilku dokumentach (m.in. `V3S_PINOUT_ROZPISKA.md`,
 podstawie publicznie dostępnej dokumentacji projektu FunKey, bez kopiowania jego plików źródłowych
 ani bibliotek do tego repo.
 
-## TODO.md (poza `doc/`)
-
-`../TODO.md` — otwarte punkty z ostatniego przeglądu projektowego (blokery MPN, DRC itd.), datowane
-i nietrwałe, nie jest źródłem prawdy o decyzjach.

@@ -57,10 +57,12 @@ wyprowadzeń + 1 EP). EP (pin 49) — masa, lutować do płaszczyzny GND.
 | **DC/DC3** | **3.3 V / 1.2 A** | V3S **VCC-IO** (Port B/C/F/G); prawdopodobnie też VCC-USB, VCC-MCSI, VCC-PE (te same 3.3V co VCC-IO w tym projekcie, bez kamery CSI) — wzorem FunKey S, gdzie DC3 opisane jako `Vcc_io/Vcc_ephy/Vcc_mcsi/Vusb` | I2C, **REG27H[6:0]**, `Vout = 0.7 + kod×0.025V`, krok 25mV, brak zewnętrznego dzielnika FB |
 | **LDO1** | **3.3 V, Always-On** | V3S **VCC-RTC** + **GPS MAX-M10C V_BCKP** (backup, sekcja 1.2/7 dok. nadrzędnego — jedna bateria/LDO obsługuje RTC hosta i GPS jednocześnie) | strap **LDO1SET → VINT** (patrz tabela pinów, pin 27) |
 | **LDO2** | **3.0 V / 200 mA** | V3S **AVCC + VCC-PLL** (wg `V3S_PINOUT_ROZPISKA.md`); dodatkowo, jak ustalono przy śledzeniu `dcdc.kicad_sch`, sieć **`+3V0`** zasila też pull-up EN przetwornicy SY8088 (R31=100k) — czyli LDO2 pośrednio bramkuje włączenie regulatora DRAM | rejestr I2C (REG28H, do potwierdzenia dokładnego adresu) |
-| **LDO3** | 3.3 V (typowo) | **propozycja: GPS (MAX-M10C)** — osobna, "cicha" domena liniowa z dala od przełączanych zakłóceń CAN/Ethernet, korzystne dla czułego frontendu RF GPS | — |
-| **LDO4** | 3.3 V (typowo) | **propozycja: logika CAN** (MCP2518FD VDD + ATA6561 VIO, obie 3.3V, niski pobór) | — |
+| **LDO3** | 3.3 V (typowo) | **w schemacie: `+3V3_GPS`** — MAX-M10S + LNA MAX2674 (Can). Pierwotne uzasadnienie: osobna, "cicha" domena liniowa z dala od przełączanych zakłóceń CAN/Ethernet, korzystne dla czułego frontendu RF GPS | — |
+| **LDO4** | 3.3 V (typowo) | **w schemacie: `+3V3_PWR`** — Can: MCP2518FD, VIO ATA6561, TPS61240 (+5V dla ATA6561); VoIP: STM32L432 | — |
 
-LDO3/LDO4 to **propozycja, nie ostateczna decyzja** — zgodnie z brifem ("do użycia według
+**Rozstrzygnięte w schemacie** (stan 2026-12-21): LDO3 = `+3V3_GPS`, LDO4 = `+3V3_PWR`, jak w propozycji
+poniżej. Obie LDO są po starcie AXP209 wyłączone i włącza je dopiero Linux (DTS w BSP). Dlatego STM32, CAN i
+GNSS nie mają zasilania, dopóki nie wystartuje system. Pierwotny opis: LDO3/LDO4 to **propozycja, nie ostateczna decyzja** — zgodnie z brifem ("do użycia według
 uznania, nie mam planu"). Podział wynika z chęci elektrycznego odseparowania czułego GPS od
 przełączanego cyfrowego CAN, każde na osobnej LDO. Do przemyślenia przy layoucie.
 

@@ -1,5 +1,15 @@
 # V3S — pełna rozpiska 128 pinów (LQFP128) i gałęzie zasilania
 
+> **Rozbieżności ze schematem (stan 2026-12-21)**
+>
+> Dokument powstał przed narysowaniem schematu. Źródłem prawdy jest schemat (`pcb/`) i netlista. Znane różnice:
+>
+> - **PB6 (pin 45) = `PWROK`** (sygnał z AXP209), nie IRQ STM32.
+> - **PB7 (pin 46) = IRQ STM32 → V3S** (`IRQ_V3S`, wariant VoIP), nie wolna rezerwa.
+> - Kontroler dotyku to **NS2009** (adres 0x48), nie TSC2007.
+> - TWI1 (PE21/PE22) obsługuje AXP209, NS2009 i STM32; TWI0 nie jest używany.
+> - Piny RGB666 LCD: siła wyjść 30 mA ustawiona w DTS (BSP), patrz uruchomienie płyty.
+
 Dokument uzupełniający do [`TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md`](TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md) —
 tam są decyzje koncepcyjne per-blok (AXP209, CAN, LCD, itd.), tu jest **pełna, płaska rozpiska
 wszystkich 128 ponumerowanych pinów** chipu Allwinner V3S w obudowie LQFP128, pin po pinie, z
@@ -11,7 +21,7 @@ AXP209 (drzewo DC/DC1-3 + LDO1-4, realne wartości L/C trzech zewnętrznych prze
 2026-07-24 zaktualizowana o **potwierdzone** tam mapowanie AXP209→V3S (wcześniej "do
 potwierdzenia"). Od 2026-07-25 zob. też
 [`STM32_AUDIO_BUTTONS_ROZPISKA.md`](STM32_AUDIO_BUTTONS_ROZPISKA.md) — kontroler audio/
-przycisków headsetu dodany na TWI1 + PB6 (sekcja 11 dok. nadrzędnego), zmienił przydział pinów
+przycisków headsetu dodany na TWI1 + PB7 w schemacie (w tym dokumencie pierwotnie PB6; sekcja 11 dok. nadrzędnego), zmienił przydział pinów
 45/46 (Port B) oraz status pinów audio (113-125) niżej.
 
 Stan na 2026-07-25 (piny 45/46/113-125 zaktualizowane o dodanie audio+STM32; reszta z
@@ -169,8 +179,8 @@ inverted (aktywne nisko).
 | 42 | PB3/UART2_CTS/PB_EINT3 | we/wy | Port B / EINT | VCC-IO | **EINT: TSC2007 nPENIRQ** (dotyk, CTS niepotrzebny) |
 | 43 | PB4/PWM0/PB_EINT4 | we/wy | Port B / PWM | VCC-IO | **PWM0 → PT4101 EN** (podświetlenie LCD) |
 | 44 | PB5/PWM1/PB_EINT5 | we/wy | Port B / EINT | VCC-IO | **EINT: AXP209 IRQ/WAKEUP** (PWM1 nieużywany) |
-| 45 | PB6/TWI0_SCK/PB_EINT6 | we/wy | Port B / EINT | VCC-IO | **EINT: STM32 IRQ** (kontroler audio/przycisków headsetu, sekcja 11 dok. nadrzędnego — dodane 2026-07-25); TWI0 nadal nieużywany jako magistrala, pin tylko jako EINT |
-| 46 | PB7/TWI0_SDA/PB_EINT7 | we/wy | Port B / rezerwa | VCC-IO | wolny — **ostatnia rezerwa EINT** |
+| 45 | PB6/TWI0_SCK/PB_EINT6 | we | Port B | VCC-IO | **`PWROK` z AXP209** (wg schematu; pierwotnie planowane IRQ STM32). TWI0 nieużywany |
+| 46 | PB7/TWI0_SDA/PB_EINT7 | we | Port B / EINT | VCC-IO | **EINT: IRQ STM32 → V3S** (`IRQ_V3S`, VoIP; wg schematu). W wariancie Can wolny |
 | 47 | VDD-CPU5 | zas.we | Zasilanie rdzenia | **VDD-CPU** | rdzeń CPU |
 | 48 | PB8/TWI1_SCK/UART0_TX/PB_EINT8 | we/wy | Port B / UART0 | VCC-IO | **UART0_TX** (debug console, sekcja 10) — mimo nazwy "TWI1_SCK" tutaj, TWI1 fizycznie na PE21/22, nie tu |
 | 49 | PB9/TWI1_SDA/UART0_RX/PB_EINT9 | we/wy | Port B / UART0 | VCC-IO | **UART0_RX** — jw. |

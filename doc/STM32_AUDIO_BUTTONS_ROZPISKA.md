@@ -34,7 +34,7 @@ co jest faktycznie narysowane**, nie pierwotny plan. Kluczowe różnice względe
   złączem `J14` — sterowany z STM32 (`PA10`=`EN`, `PA11`=`G0`, `PA12`=`G1`, wybór wzmocnienia w
   runtime). To nie było przewidziane w pierwotnej wersji tego dokumentu.
 - **`STM32_IRQ` jest na `PB5`, nie `PA8`**, i idzie do V3S **`PB7`**, nie `PB6` (`PB6` jest już
-  zajęte przez `PWROK`, patrz `TODO.md`) — `PA8` należy teraz do breakoutu GPIO (`STM.IO8`).
+  zajęte przez `PWROK`) — `PA8` należy teraz do breakoutu GPIO (`STM.IO8`).
 
 ## Źródła i metoda
 

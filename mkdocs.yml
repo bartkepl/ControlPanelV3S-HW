@@ -1,0 +1,74 @@
+site_name: ControlPanelV3S-HW — płyta V3S
+site_description: >-
+  Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.
+site_author: bartkepl
+repo_url: https://github.com/bartkepl/ControlPanelV3S-HW
+repo_name: bartkepl/ControlPanelV3S-HW
+edit_uri: edit/master/doc/
+copyright: Copyright &copy; 2026 Bartek — licencja MIT
+docs_dir: doc
+use_directory_urls: true
+
+theme:
+  name: material
+  language: pl
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.tracking
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Tryb ciemny
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Tryb jasny
+
+nav:
+  - Start: README.md
+  - Rozpiska pinów V3S: V3S_PINOUT_ROZPISKA.md
+  - AXP209 i zasilanie: AXP209_PINOUT_ROZPISKA.md
+  - STM32 audio/przyciski: STM32_AUDIO_BUTTONS_ROZPISKA.md
+  - Decyzje projektowe: TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md
+  - Przegląd projektowy: DESIGN_REVIEW.md
+  - Uwagi do rewizji B: REV_B_UWAGI.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search:
+      lang: pl

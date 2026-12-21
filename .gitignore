@@ -22,3 +22,6 @@ pcb/ibom.config.ini
 
 ## Lokalne: eksport historii rozmow Claude Code i inne pliki tylko na tym komputerze
 /.local/
+
+# strona dokumentacji (zensical/mkdocs build)
+/site/

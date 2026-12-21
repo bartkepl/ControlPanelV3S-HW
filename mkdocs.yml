@@ -2,6 +2,7 @@ site_name: ControlPanelV3S-HW — płyta V3S
 site_description: >-
   Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.
 site_author: bartkepl
+site_url: https://bartkepl.github.io/ControlPanelV3S-HW/
 repo_url: https://github.com/bartkepl/ControlPanelV3S-HW
 repo_name: bartkepl/ControlPanelV3S-HW
 edit_uri: edit/master/doc/

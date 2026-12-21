@@ -322,6 +322,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#stan-i-zrodo-prawdy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stan i źródło prawdy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trwae-decyzje-projektowe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -348,17 +359,6 @@
     <span class="md-ellipsis">
       
         Referencje
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#todomd-poza-doc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TODO.md (poza doc/)
       
     </span>
   </a>
@@ -562,6 +562,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#stan-i-zrodo-prawdy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stan i źródło prawdy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trwae-decyzje-projektowe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -594,17 +605,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#todomd-poza-doc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TODO.md (poza doc/)
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -626,8 +626,15 @@
 
 
 <h1 id="dokumentacja-hardware-controlpanelv3s-co-gdzie-jest">Dokumentacja Hardware ControlPanelV3S — co gdzie jest<a class="headerlink" href="#dokumentacja-hardware-controlpanelv3s-co-gdzie-jest" title="Permanent link">&para;</a></h1>
-<p>Indeks katalogu <code>doc/</code>. Firmware ma swój analogiczny indeks w repo <code>ControlPanelV3S-TerminalCan</code>
-(<code>firmware/doc/README.md</code>).</p>
+<p>Indeks katalogu <code>doc/</code>. Oprogramowanie jest w osobnych repozytoriach: <code>ControlPanelV3S-BSP</code> (system,
+procedura uruchomienia płyt), <code>ControlPanelV3S-TerminalCan</code> i <code>ControlPanelV3S-TerminalVoIP</code> (aplikacje).</p>
+<h2 id="stan-i-zrodo-prawdy">Stan i źródło prawdy<a class="headerlink" href="#stan-i-zrodo-prawdy" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Źródłem prawdy o połączeniach jest schemat KiCad</strong> (<code>pcb/</code>). Dokumenty poniżej powstawały w większości
+  przed schematem. Znane rozbieżności są opisane na początku każdego z nich.</li>
+<li>Płyty rev. A są w uruchamianiu (od 2026-12-20). Wyniki pomiarów i procedura uruchomienia są w repo BSP
+  (<code>docs/URUCHOMIENIE_PLYT.md</code>). Błędy rev. A i zmiany na rev. B: <a href="REV_B_UWAGI/">REV_B_UWAGI.md</a>.</li>
+</ul>
 <h2 id="trwae-decyzje-projektowe">Trwałe decyzje projektowe<a class="headerlink" href="#trwae-decyzje-projektowe" title="Permanent link">&para;</a></h2>
 <p>Te dokumenty rosną i się nie starzeją — nowa praca dopisuje kolejne sekcje, a nie zastępuje starych.</p>
 <table>
@@ -640,11 +647,15 @@
 <tbody>
 <tr>
 <td><a href="TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/">TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</a></td>
-<td>terminal ręczny V3S: hardware i firmware, decyzje i ich uzasadnienie. Kopia tego samego pliku jest też w repo firmware (<code>firmware/doc/</code>) — to tutaj jest źródło prawdy dla części hardware.</td>
+<td>terminal ręczny V3S: hardware i firmware, decyzje i ich uzasadnienie (z fazy przed schematem). <strong>Jedyna kopia</strong>: repo TerminalCan ma tylko odsyłacz pod tą samą nazwą.</td>
 </tr>
 <tr>
 <td><a href="DESIGN_REVIEW/">DESIGN_REVIEW.md</a></td>
-<td>przegląd projektowy płyty</td>
+<td>przegląd projektowy płyty z 2026-08-01 (zapis stanu przed zamówieniem)</td>
+</tr>
+<tr>
+<td><a href="REV_B_UWAGI/">REV_B_UWAGI.md</a></td>
+<td>błędy rev. A znalezione przy uruchamianiu i zmiany do rewizji B</td>
 </tr>
 </tbody>
 </table>
@@ -664,9 +675,6 @@
 <code>AXP209_PINOUT_ROZPISKA.md</code>) jako punkt odniesienia — ten sam SoC/PMIC co w tym projekcie — na
 podstawie publicznie dostępnej dokumentacji projektu FunKey, bez kopiowania jego plików źródłowych
 ani bibliotek do tego repo.</p>
-<h2 id="todomd-poza-doc">TODO.md (poza <code>doc/</code>)<a class="headerlink" href="#todomd-poza-doc" title="Permanent link">&para;</a></h2>
-<p><code>../TODO.md</code> — otwarte punkty z ostatniego przeglądu projektowego (blokery MPN, DRC itd.), datowane
-i nietrwałe, nie jest źródłem prawdy o decyzjach.</p>
 
 
 

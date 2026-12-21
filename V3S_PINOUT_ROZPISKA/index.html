@@ -694,6 +694,17 @@
 
 
 <h1 id="v3s-pena-rozpiska-128-pinow-lqfp128-i-gaezie-zasilania">V3S — pełna rozpiska 128 pinów (LQFP128) i gałęzie zasilania<a class="headerlink" href="#v3s-pena-rozpiska-128-pinow-lqfp128-i-gaezie-zasilania" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Rozbieżności ze schematem (stan 2026-12-21)</strong></p>
+<p>Dokument powstał przed narysowaniem schematu. Źródłem prawdy jest schemat (<code>pcb/</code>) i netlista. Znane różnice:</p>
+<ul>
+<li><strong>PB6 (pin 45) = <code>PWROK</code></strong> (sygnał z AXP209), nie IRQ STM32.</li>
+<li><strong>PB7 (pin 46) = IRQ STM32 → V3S</strong> (<code>IRQ_V3S</code>, wariant VoIP), nie wolna rezerwa.</li>
+<li>Kontroler dotyku to <strong>NS2009</strong> (adres 0x48), nie TSC2007.</li>
+<li>TWI1 (PE21/PE22) obsługuje AXP209, NS2009 i STM32; TWI0 nie jest używany.</li>
+<li>Piny RGB666 LCD: siła wyjść 30 mA ustawiona w DTS (BSP), patrz uruchomienie płyty.</li>
+</ul>
+</blockquote>
 <p>Dokument uzupełniający do <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/"><code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code></a> —
 tam są decyzje koncepcyjne per-blok (AXP209, CAN, LCD, itd.), tu jest <strong>pełna, płaska rozpiska
 wszystkich 128 ponumerowanych pinów</strong> chipu Allwinner V3S w obudowie LQFP128, pin po pinie, z
@@ -704,7 +715,7 @@ AXP209 (drzewo DC/DC1-3 + LDO1-4, realne wartości L/C trzech zewnętrznych prze
 2026-07-24 zaktualizowana o <strong>potwierdzone</strong> tam mapowanie AXP209→V3S (wcześniej "do
 potwierdzenia"). Od 2026-07-25 zob. też
 <a href="../STM32_AUDIO_BUTTONS_ROZPISKA/"><code>STM32_AUDIO_BUTTONS_ROZPISKA.md</code></a> — kontroler audio/
-przycisków headsetu dodany na TWI1 + PB6 (sekcja 11 dok. nadrzędnego), zmienił przydział pinów
+przycisków headsetu dodany na TWI1 + PB7 w schemacie (w tym dokumencie pierwotnie PB6; sekcja 11 dok. nadrzędnego), zmienił przydział pinów
 45/46 (Port B) oraz status pinów audio (113-125) niżej.</p>
 <p>Stan na 2026-07-25 (piny 45/46/113-125 zaktualizowane o dodanie audio+STM32; reszta z
 2026-07-24).</p>
@@ -1317,18 +1328,18 @@ inverted (aktywne nisko).</p>
 <tr>
 <td>45</td>
 <td>PB6/TWI0_SCK/PB_EINT6</td>
-<td>we/wy</td>
-<td>Port B / EINT</td>
+<td>we</td>
+<td>Port B</td>
 <td>VCC-IO</td>
-<td><strong>EINT: STM32 IRQ</strong> (kontroler audio/przycisków headsetu, sekcja 11 dok. nadrzędnego — dodane 2026-07-25); TWI0 nadal nieużywany jako magistrala, pin tylko jako EINT</td>
+<td><strong><code>PWROK</code> z AXP209</strong> (wg schematu; pierwotnie planowane IRQ STM32). TWI0 nieużywany</td>
 </tr>
 <tr>
 <td>46</td>
 <td>PB7/TWI0_SDA/PB_EINT7</td>
-<td>we/wy</td>
-<td>Port B / rezerwa</td>
+<td>we</td>
+<td>Port B / EINT</td>
 <td>VCC-IO</td>
-<td>wolny — <strong>ostatnia rezerwa EINT</strong></td>
+<td><strong>EINT: IRQ STM32 → V3S</strong> (<code>IRQ_V3S</code>, VoIP; wg schematu). W wariancie Can wolny</td>
 </tr>
 <tr>
 <td>47</td>

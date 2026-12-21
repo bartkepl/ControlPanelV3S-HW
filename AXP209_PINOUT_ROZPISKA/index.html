@@ -945,18 +945,20 @@ wyprowadzeń + 1 EP). EP (pin 49) — masa, lutować do płaszczyzny GND.</p>
 <tr>
 <td><strong>LDO3</strong></td>
 <td>3.3 V (typowo)</td>
-<td><strong>propozycja: GPS (MAX-M10C)</strong> — osobna, "cicha" domena liniowa z dala od przełączanych zakłóceń CAN/Ethernet, korzystne dla czułego frontendu RF GPS</td>
+<td><strong>w schemacie: <code>+3V3_GPS</code></strong> — MAX-M10S + LNA MAX2674 (Can). Pierwotne uzasadnienie: osobna, "cicha" domena liniowa z dala od przełączanych zakłóceń CAN/Ethernet, korzystne dla czułego frontendu RF GPS</td>
 <td>—</td>
 </tr>
 <tr>
 <td><strong>LDO4</strong></td>
 <td>3.3 V (typowo)</td>
-<td><strong>propozycja: logika CAN</strong> (MCP2518FD VDD + ATA6561 VIO, obie 3.3V, niski pobór)</td>
+<td><strong>w schemacie: <code>+3V3_PWR</code></strong> — Can: MCP2518FD, VIO ATA6561, TPS61240 (+5V dla ATA6561); VoIP: STM32L432</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<p>LDO3/LDO4 to <strong>propozycja, nie ostateczna decyzja</strong> — zgodnie z brifem ("do użycia według
+<p><strong>Rozstrzygnięte w schemacie</strong> (stan 2026-12-21): LDO3 = <code>+3V3_GPS</code>, LDO4 = <code>+3V3_PWR</code>, jak w propozycji
+poniżej. Obie LDO są po starcie AXP209 wyłączone i włącza je dopiero Linux (DTS w BSP). Dlatego STM32, CAN i
+GNSS nie mają zasilania, dopóki nie wystartuje system. Pierwotny opis: LDO3/LDO4 to <strong>propozycja, nie ostateczna decyzja</strong> — zgodnie z brifem ("do użycia według
 uznania, nie mam planu"). Podział wynika z chęci elektrycznego odseparowania czułego GPS od
 przełączanego cyfrowego CAN, każde na osobnej LDO. Do przemyślenia przy layoucie.</p>
 <p><strong>Rezerwa prądowa LDO2 (200mA)</strong>: obsługuje AVCC+VCC-PLL (pobór rzędu pojedynczych/kilkunastu mA)

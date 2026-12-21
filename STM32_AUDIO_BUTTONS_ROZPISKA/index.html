@@ -1,0 +1,1326 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/ControlPanelV3S-HW/STM32_AUDIO_BUTTONS_ROZPISKA/">
+      
+      
+        <link rel="prev" href="../AXP209_PINOUT_ROZPISKA/">
+      
+      
+        <link rel="next" href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>STM32 audio/przyciski - ControlPanelV3S-HW — płyta V3S</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#stm32l432kcu6-kontroler-audioprzyciskow-headsetu-pena-rozpiska-pinow" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-header__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ControlPanelV3S-HW — płyta V3S
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STM32 audio/przyciski
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-nav__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ControlPanelV3S-HW — płyta V3S
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../V3S_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AXP209_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa-i-zasilanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa i zasilanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nrst-i-boot0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. NRST i BOOT0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-pena-tabela-pinow-32-wg-faktycznego-schematu-2026-07-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Pełna tabela pinów (32) — wg faktycznego schematu (2026-07-29)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-obsuga-headsetu-stan-wg-schematu-2026-07-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Obsługa headsetu — stan wg schematu (2026-07-29)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Obsługa headsetu — stan wg schematu (2026-07-29)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kana-analogowy-pa1audio_adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Kanał analogowy — PA1/AUDIO_ADC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-kana-cyfrowy-dwufunkcyjny-pa2pa3-datadata-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Kanał cyfrowy dwufunkcyjny — PA2/PA3 (DATA+/DATA-)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-sterowanie-wzmacniaczem-pa10pa11pa12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Sterowanie wzmacniaczem — PA10/PA11/PA12
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-breakout-gpio-j15-stmio0-stmio9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Breakout GPIO — J15 / STM.IO0-STM.IO9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-status-rejestru-i2c-koncepcja-do-potwierdzenia-przy-pisaniu-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Status rejestru I2C (koncepcja, do potwierdzenia przy pisaniu firmware)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-strona-v3slinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Strona V3S/Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-otwarte-pytania-do-potwierdzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Otwarte pytania / do potwierdzenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REV_B_UWAGI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uwagi do rewizji B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa-i-zasilanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa i zasilanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nrst-i-boot0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. NRST i BOOT0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-pena-tabela-pinow-32-wg-faktycznego-schematu-2026-07-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Pełna tabela pinów (32) — wg faktycznego schematu (2026-07-29)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-obsuga-headsetu-stan-wg-schematu-2026-07-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Obsługa headsetu — stan wg schematu (2026-07-29)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Obsługa headsetu — stan wg schematu (2026-07-29)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kana-analogowy-pa1audio_adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Kanał analogowy — PA1/AUDIO_ADC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-kana-cyfrowy-dwufunkcyjny-pa2pa3-datadata-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Kanał cyfrowy dwufunkcyjny — PA2/PA3 (DATA+/DATA-)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-sterowanie-wzmacniaczem-pa10pa11pa12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Sterowanie wzmacniaczem — PA10/PA11/PA12
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-breakout-gpio-j15-stmio0-stmio9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Breakout GPIO — J15 / STM.IO0-STM.IO9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-status-rejestru-i2c-koncepcja-do-potwierdzenia-przy-pisaniu-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Status rejestru I2C (koncepcja, do potwierdzenia przy pisaniu firmware)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-strona-v3slinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Strona V3S/Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-otwarte-pytania-do-potwierdzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Otwarte pytania / do potwierdzenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="stm32l432kcu6-kontroler-audioprzyciskow-headsetu-pena-rozpiska-pinow">STM32L432KCU6 — kontroler audio/przycisków headsetu, pełna rozpiska pinów<a class="headerlink" href="#stm32l432kcu6-kontroler-audioprzyciskow-headsetu-pena-rozpiska-pinow" title="Permanent link">&para;</a></h1>
+<p>Dokument uzupełniający do <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/"><code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code></a>
+(sekcja 11) i <a href="../V3S_PINOUT_ROZPISKA/"><code>V3S_PINOUT_ROZPISKA.md</code></a> (piny 45/113-125) — pełna
+rozpiska 32 pinów <strong>STM32L432KCU6</strong> (UFQFPN32/QFN-32), dodanego 2026-07-25 jako koprocesor I2C
+obsługujący interfejs headsetu (przyciski/audio) i dodatkowe GPIO poza zakresem LRADC, w związku
+z tym, że ta sama płyta ma posłużyć też do budowy innego urządzenia wymagającego obsługi dźwięku
+(słuchawki + mikrofon).</p>
+<p>Stan na 2026-07-25, <strong>zaktualizowano 2026-07-29 wg faktycznego schematu</strong> (<code>stm.kicad_sch</code> +
+<code>audio.kicad_sch</code> + <code>ext_conn.kicad_sch</code>, zweryfikowane <code>kicad-happy:kicad</code>). Koncepcja
+przesunęła się od czasu pierwszej wersji tego dokumentu — sekcje 3-4 poniżej opisują teraz <strong>to,
+co jest faktycznie narysowane</strong>, nie pierwotny plan. Kluczowe różnice względem wersji z
+2026-07-25:</p>
+<ul>
+<li><strong>Nie ma osobnych linii <code>BTN_PTT</code>/<code>BTN_VOL_UP</code>/<code>BTN_VOL_DOWN</code>.</strong> Zamiast trzech dyskretnych
+  przycisków, headset dostaje <strong>dwie linie <code>DATA+</code>/<code>DATA-</code> w trybie dwufunkcyjnym</strong>: albo GPIO
+  (kodowanie 2-bitowe: spoczynek <code>00</code>, przyciski <code>01</code>/<code>10</code>/<code>11</code>, część zwiera do masy, część do
+  plusa), albo pełny UART, jeśli podłączony akcesorium jest "mądrzejsze" (ma własny mikrokontroler
+  po drugiej stronie). Wybór trybu jest w całości po stronie firmware STM32 (konfiguracja
+  kierunku/pull na GPIO vs peryferium USART2) — płytka nie narzuca żadnego z góry.</li>
+<li><strong>Nie ma <code>JACK_DETECT</code>.</strong> Ta koncepcja (mechaniczny styk wykrycia wtyku) została porzucona.
+  Zamiast tego złącze <code>J14</code> ma dodatkowy pin zasilający (<code>+3.3V</code> filtrowane przez ferryt+TVS) —
+  do zasilenia własnej elektroniki "mądrego" headsetu (spójne z opcją UART wyżej).</li>
+<li><strong>10 pinów (<code>PA0</code>, <code>PA4-PA9</code>, <code>PB0/PB1/PB4</code>) to teraz ogólny breakout GPIO</strong> wyprowadzony na
+  złącze <code>J15</code> (JST 12-pin) — do obsługi np. zewnętrznej klawiatury panelowej, ale też
+  wykorzystywalny jako UART lub SPI, w zależności od potrzeb finalnego urządzenia. To nie jest
+  już "rezerwa" w sensie niewykorzystanych pinów — są aktywnie wyprowadzone na złącze, tylko ich
+  funkcja nie jest zdefiniowana na poziomie schematu.</li>
+<li><strong>Magistrala I2C1 wylądowała na <code>PB6</code>/<code>PB7</code></strong> (współdzielona z AXP209+TSC2007), nie na
+  <code>PA9</code>/<code>PA10</code> jak pierwotnie zdecydowano — <code>PA9</code>/<code>PA10</code> są teraz częścią breakoutu GPIO /
+  sterowania wzmacniaczem.</li>
+<li><strong>Dodano wzmacniacz słuchawkowy <code>U11</code> (TI TPA6132A2RTE)</strong> między V3S <code>HPOUTR</code>/<code>HPOUTL</code> a
+  złączem <code>J14</code> — sterowany z STM32 (<code>PA10</code>=<code>EN</code>, <code>PA11</code>=<code>G0</code>, <code>PA12</code>=<code>G1</code>, wybór wzmocnienia w
+  runtime). To nie było przewidziane w pierwotnej wersji tego dokumentu.</li>
+<li><strong><code>STM32_IRQ</code> jest na <code>PB5</code>, nie <code>PA8</code></strong>, i idzie do V3S <strong><code>PB7</code></strong>, nie <code>PB6</code> (<code>PB6</code> jest już
+  zajęte przez <code>PWROK</code>, patrz <code>TODO.md</code>) — <code>PA8</code> należy teraz do breakoutu GPIO (<code>STM.IO8</code>).</li>
+</ul>
+<h2 id="zroda-i-metoda">Źródła i metoda<a class="headerlink" href="#zroda-i-metoda" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Pełny pinout, typ pinów, funkcje alternatywne, kanały ADC, wymagania zasilania/decoupling,
+  zachowanie NRST/BOOT0</strong> — z oficjalnego datasheetu ST <strong>DS11451 Rev 4</strong> ("STM32L432KB/KC —
+  Ultra-low-power Arm Cortex-M4 32-bit MCU+FPU"), Figura 5 (pinout UFQFPN32), Tabela 14 (pin
+  definitions), Tabela 15 (alternate functions), Figura 9 (power supply scheme), §6.3.15
+  (NRST), §3.7 (boot modes) — zweryfikowane bezpośrednio w PDF, nie z pamięci.</li>
+<li><strong>Przydział konkretnych pinów w tym projekcie</strong> (który GPIO robi co) — decyzja podjęta tu, na
+  bazie wolnych/zalecanych pinów z datasheetu (np. I2C1 na PA9/PA10 jako "primary", nie PB6/PB7
+  jako "alt.").</li>
+<li>Jak w poprzednich dokumentach: pozycje niepewne oznaczone <strong>(do potwierdzenia)</strong>.</li>
+</ul>
+<hr />
+<h2 id="1-obudowa-i-zasilanie">1. Obudowa i zasilanie<a class="headerlink" href="#1-obudowa-i-zasilanie" title="Permanent link">&para;</a></h2>
+<p><strong>UFQFPN32</strong> (QFN-32-podobny, 5×5mm, rozstaw 0.5mm). <strong>Tylko 1 domena I/O</strong> (VDDIO1=VDD, brak
+VDDIO2 — ten pakiet jest za mały na drugą domenę) — upraszcza zasilanie, wszystkie GPIO na tym
+samym poziomie logicznym 3.3V co reszta płyty.</p>
+<p><strong>Zasilanie</strong>: VDD 1.71-3.6V — zasilić z <strong>VCC-IO</strong> (domena 3.3V V3S/AXP209 DCDC3, sekcja 11.2
+dok. nadrzędnego), bez dodatkowej LDO. VDDA/VREF+ (pin 5, połączone w jeden pin w tym pakiecie)
+— zewrzeć z VDD przez mały ferryt/RC, bo jedyna funkcja analogowa użyta tu to ADC1 (żadnego
+DAC/OPAMP), co zgodnie z datasheet kwalifikuje się do prostego zasilenia z VDD.</p>
+<p><strong>Dekupling (wprost z Figury 9 datasheetu)</strong>:
+- VDD/VSS (piny 1,17 / 16,32): <strong>2× 100nF</strong> (po jednym przy każdym pinie VDD) + <strong>1× 4.7µF</strong>
+  bulk (jeden na cały chip).
+- VDDA/VREF+ (pin 5): <strong>10nF + 100nF + 1µF</strong> (role VDDA-decoupling i VREF-filtering łączą się
+  na tym samym fizycznym pinie w tym pakiecie).
+- Razem: <strong>~6 kondensatorów</strong>, umieszczone jak najbliżej odpowiednich pinów (zalecenie
+  datasheetu: najlepiej od spodu płytki, bezpośrednio pod pinem).</p>
+<p><strong>Zegar: brak zewnętrznego kwarca</strong> — ten pakiet <strong>nie ma w ogóle dedykowanych pinów HSE
+OSC_IN/OSC_OUT</strong> (HSE możliwe tylko przez zewnętrzny sygnał na PA0/CK_IN, bypass, nie kwarc).
+Wewnętrzny <strong>HSI16</strong> (16MHz RC) w pełni wystarcza dla I2C slave + ADC + debounce (żadna z tych
+funkcji nie wymaga precyzji krystalicznej) — <strong>zero-crystal design</strong>, mniejszy BOM. PC14/PC15
+(OSC32_IN/OUT, do opcjonalnego kwarca RTC 32.768kHz) <strong>nie są potrzebne</strong> — V3S ma już własny
+RTC (<code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code>, pkt. 1.2) — zostają jako zwykłe GPIO w rezerwie
+(z zastrzeżeniem: zasilane przez ograniczony prądowo przełącznik wewnętrzny, max 3mA, zalecana
+prędkość wyjścia ≤2MHz/30pF — nie używać do sterowania czymś prądożernym).</p>
+<hr />
+<h2 id="2-nrst-i-boot0">2. NRST i BOOT0<a class="headerlink" href="#2-nrst-i-boot0" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>NRST (pin 4)</strong>: STM32 ma <strong>wewnętrzny stały pull-up</strong> (typ. 40kΩ) — w odróżnieniu od pinu
+  RESET V3S (brak pull-up, wymaga zewnętrznego, patrz <code>V3S_PINOUT_ROZPISKA.md</code> pkt. 99),
+  <strong>STM32 nie wymaga zewnętrznego rezystora</strong>. Zalecany (opcjonalny, dla odporności na zakłócenia)
+  kondensator <strong>100nF do GND</strong> blisko pinu — warto dodać, biorąc pod uwagę sąsiedztwo z
+  przełączanymi obwodami (CAN, DC/DC) na tej samej płycie.</li>
+<li><strong>BOOT0 (pin 31, współdzielony z PH3)</strong>: zalecenie — <strong>pull-down 10kΩ do GND</strong> (gwarantuje
+  boot z Flash przy domyślnych option bytes, <code>nSWBOOT0=1</code> fabrycznie) + <strong>opcjonalna zworka/
+  punkt testowy do VDD</strong> równolegle, żeby serwisant mógł wymusić wejście w bootloader systemowy
+  (UART/I2C/SPI/USB DFU) do odzyskiwania firmware w polu, bez utraty tej ścieżki na stałe.</li>
+</ul>
+<hr />
+<h2 id="3-pena-tabela-pinow-32-wg-faktycznego-schematu-2026-07-29">3. Pełna tabela pinów (32) — wg faktycznego schematu (2026-07-29)<a class="headerlink" href="#3-pena-tabela-pinow-32-wg-faktycznego-schematu-2026-07-29" title="Permanent link">&para;</a></h2>
+<p>Legenda: <strong>I2C1</strong> = magistrala do V3S (TWI1, współdzielona z AXP209+TSC2007+STM32), <strong>STM.IOn</strong>
+= ogólny GPIO wyprowadzony na złącze <code>J15</code> (JST 12-pin, <code>ext_conn.kicad_sch</code>), <strong>audio</strong> = pin
+związany z interfejsem headsetu na <code>J14</code> (JST 8-pin, <code>audio.kicad_sch</code>) lub sterowaniem
+wzmacniacza <code>U11</code> (TPA6132A2).</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Nazwa</th>
+<th>Funkcje alt. (wybrane)</th>
+<th>Sieć w schemacie</th>
+<th>Przydział w tym projekcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>VDD</td>
+<td>—</td>
+<td><code>+3.3V</code></td>
+<td>zasilanie 3.3V</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PC14-OSC32_IN</td>
+<td>EVENTOUT</td>
+<td><em>(no-connect)</em></td>
+<td>jawnie oznaczone no-connect — wolne (brak kwarca LSE — V3S ma własny RTC)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PC15-OSC32_OUT</td>
+<td>EVENTOUT</td>
+<td><em>(no-connect)</em></td>
+<td>jawnie oznaczone no-connect — wolne</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NRST</td>
+<td>reset</td>
+<td><code>nRESET</code></td>
+<td>reset (wewn. pull-up; <code>C121</code> 100nF do GND obecny; też wyprowadzony na <code>J11</code> TC2030 SWD)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>VDDA/VREF+</td>
+<td>analog supply</td>
+<td>dedykowana sieć</td>
+<td>zasilanie analogowe z <code>+3.3V</code> przez ferryt <code>FB3</code> (100R@100MHz) + <code>C119</code>(100n)/<code>C120</code>(1µF)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PA0/CK_IN</td>
+<td>TIM2_CH1, USART2_CTS</td>
+<td><code>STM.IO3</code></td>
+<td><strong>breakout GPIO → J15</strong> (klawiatura zewn. / UART / SPI, do ustalenia w firmware)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PA1</td>
+<td>TIM2_CH2, I2C1_SMBA</td>
+<td><code>AUDIO_ADC</code></td>
+<td>analogowy odczyt węzła mic-bias/drabinki na <code>J14.pin4</code> (przez <code>R48</code> 47k)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>PA2</td>
+<td>TIM2_CH3, USART2_TX</td>
+<td><code>DATA+</code></td>
+<td><strong>headset, tryb dwufunkcyjny</strong> — GPIO (bit kodowania przycisków) lub USART2_TX; przez <code>R49</code> (100Ω) do <code>J14.pin6</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>PA3</td>
+<td>TIM2_CH4, USART2_RX</td>
+<td><code>DATA-/GPIO1</code></td>
+<td><strong>headset, tryb dwufunkcyjny</strong> — GPIO (bit kodowania przycisków) lub USART2_RX; przez <code>R50</code> (100Ω) do <code>J14.pin7</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>PA4</td>
+<td>SPI1_NSS, USART2_CK</td>
+<td><code>STM.IO4</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>PA5</td>
+<td>TIM2_CH1/ETR, SPI1_SCK</td>
+<td><code>STM.IO5</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>PA6</td>
+<td>TIM1_BKIN, SPI1_MISO</td>
+<td><code>STM.IO6</code></td>
+<td><strong>breakout GPIO → J15</strong> (JACK_DETECT porzucone — patrz uwaga wyżej)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PA7</td>
+<td>I2C3_SCL, SPI1_MOSI</td>
+<td><code>STM.IO7</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td>PB0</td>
+<td>SPI1_NSS, QUADSPI_BK1_IO1</td>
+<td><code>STM.IO0</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>PB1</td>
+<td>USART3_RTS_DE</td>
+<td><code>STM.IO1</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>VSS</td>
+<td>—</td>
+<td><code>GND</code></td>
+<td>masa</td>
+</tr>
+<tr>
+<td>17</td>
+<td>VDD</td>
+<td>—</td>
+<td><code>+3.3V</code></td>
+<td>zasilanie 3.3V</td>
+</tr>
+<tr>
+<td>18</td>
+<td>PA8</td>
+<td>MCO, TIM1_CH1</td>
+<td><code>STM.IO8</code></td>
+<td><strong>breakout GPIO → J15</strong> (IRQ do V3S przeniesiony na PB5, patrz niżej)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>PA9</td>
+<td>TIM1_CH2, I2C1_SCL (alt.)</td>
+<td><code>STM.IO9</code></td>
+<td><strong>breakout GPIO → J15</strong> (I2C1 wylądowało na PB6/PB7, nie tutaj)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>PA10</td>
+<td>TIM1_CH3, I2C1_SDA (alt.)</td>
+<td><code>EN</code></td>
+<td><strong>wzmacniacz <code>U11</code> TPA6132A2, pin 13 (EN)</strong> — włącz/wyłącz</td>
+</tr>
+<tr>
+<td>21</td>
+<td>PA11</td>
+<td>CAN1_RX, USB_DM</td>
+<td><code>GPIO_CTRL1</code></td>
+<td><strong>wzmacniacz <code>U11</code>, pin 6 (G0)</strong> — wybór wzmocnienia, bit 0</td>
+</tr>
+<tr>
+<td>22</td>
+<td>PA12</td>
+<td>CAN1_TX, USB_DP</td>
+<td><code>G1</code></td>
+<td><strong>wzmacniacz <code>U11</code>, pin 7 (G1)</strong> — wybór wzmocnienia, bit 1</td>
+</tr>
+<tr>
+<td>23</td>
+<td>PA13 (SWDIO)</td>
+<td>SWDIO</td>
+<td><code>SWDIO</code></td>
+<td>header programowania/debug (<code>J11</code> TC2030)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>PA14 (SWCLK)</td>
+<td>SWCLK</td>
+<td><code>SWCLK</code></td>
+<td>header programowania/debug (<code>J11</code> TC2030)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>PA15 (JTDI)</td>
+<td>JTDI, TIM2_CH1/ETR</td>
+<td><em>(single-pin, wolny)</em></td>
+<td>rezerwa GPIO — jedyny pin faktycznie jeszcze niewykorzystany</td>
+</tr>
+<tr>
+<td>26</td>
+<td>PB3 (JTDO)</td>
+<td>JTDO-TRACESWO, TIM2_CH2</td>
+<td><code>SWO</code></td>
+<td><strong>trace/SWO</strong> — wyprowadzone na <code>J11</code>, nie jest już rezerwą</td>
+</tr>
+<tr>
+<td>27</td>
+<td>PB4 (NJTRST)</td>
+<td>NJTRST, I2C3_SDA</td>
+<td><code>STM.IO2</code></td>
+<td><strong>breakout GPIO → J15</strong></td>
+</tr>
+<tr>
+<td>28</td>
+<td>PB5</td>
+<td>LPTIM1_IN1, I2C1_SMBA</td>
+<td><code>IRQ_V3S</code></td>
+<td><strong>STM32→V3S IRQ</strong>, idzie do V3S <strong><code>U2.pin46</code> / PB7</strong> (nie PA8/PB6 jak w pierwotnym planie — PB6 zajęte przez <code>PWROK</code>)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>PB6</td>
+<td>LPTIM1_ETR, I2C1_SCL (alt.)</td>
+<td><code>APX_SCL</code></td>
+<td><strong>I2C1_SCL</strong> → magistrala TWI1 współdzielona z AXP209+TSC2007 (pull-up <code>R11</code> 2.2kΩ do <code>+3V3</code>, już istniejący)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>PB7</td>
+<td>LPTIM1_IN2, I2C1_SDA (alt.)</td>
+<td><code>APX_SDA</code></td>
+<td><strong>I2C1_SDA</strong> → jw. (pull-up <code>R10</code> 2.2kΩ)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>PH3/BOOT0</td>
+<td>BOOT0</td>
+<td>dedykowana sieć</td>
+<td><strong>pull-down <code>R43</code> 10kΩ do GND obecny</strong> — zgodnie z zaleceniem; brak opcjonalnej zworki/testpointu do VDD (nice-to-have, nieobecne)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>VSS</td>
+<td>—</td>
+<td><code>GND</code></td>
+<td>masa</td>
+</tr>
+<tr>
+<td>33</td>
+<td>EP/VSS</td>
+<td>—</td>
+<td><code>GND</code></td>
+<td>pad termiczny/masa (numerowany jako osobny pin w symbolu KiCad)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Budżet rezerwy faktyczny</strong>: tylko <strong><code>PA15</code></strong> jest naprawdę wolny. <code>PC14</code>/<code>PC15</code> są jawnie
+no-connect (celowo, nie "do wykorzystania" bez przeróbki). Wszystkie pozostałe piny opisane
+wcześniej jako "rezerwa" (<code>PA0</code>, <code>PA4-PA9</code>, <code>PB0/PB1/PB4</code>) są teraz aktywnie wyprowadzone jako
+<code>STM.IO0</code>-<code>STM.IO9</code> na złącze <code>J15</code> — nie są to już piny "na przyszłość" w schemacie, tylko
+realny, uzbrojony breakout czekający na decyzję firmware/akcesorium.</p>
+<hr />
+<h2 id="4-obsuga-headsetu-stan-wg-schematu-2026-07-29">4. Obsługa headsetu — stan wg schematu (2026-07-29)<a class="headerlink" href="#4-obsuga-headsetu-stan-wg-schematu-2026-07-29" title="Permanent link">&para;</a></h2>
+<p>Fizyczny interfejs headsetu na <code>J14</code> (JST PH 8-pin) ma dziś <strong>6 linii sygnałowych + 2×GND</strong>:
+<code>OUTR</code>/<code>OUTL</code> (wyjście wzmacniacza <code>U11</code>), mic/ADC (pin 4, przez <code>R48</code> 47k do <code>PA1</code>), <code>DATA+</code>/
+<code>DATA-</code> (piny 6/7, przez <code>R49</code>/<code>R50</code> 100Ω do <code>PA2</code>/<code>PA3</code>), i pin zasilający (pin 8, <code>+3.3V</code>
+filtrowane <code>FB6</code>+TVS <code>D18</code> — zasila ewentualną własną elektronikę "mądrego" headsetu, nie jest
+to wejście detekcji). Wszystkie 6 linii + zasilanie mają TVS (<code>STN061050BL40</code>) na złączu.</p>
+<h3 id="41-kana-analogowy-pa1audio_adc">4.1 Kanał analogowy — <code>PA1</code>/<code>AUDIO_ADC</code><a class="headerlink" href="#41-kana-analogowy-pa1audio_adc" title="Permanent link">&para;</a></h3>
+<p>Czyta napięcie DC na węźle mic-bias (<code>J14.pin4</code>), zasilanym z V3S <code>HBIAS</code> (pin119) przez <code>R53</code>
+(2k) — klasyczny obwód bias dla wkładki elektretowej, z <code>C136</code> (470n) jako bypass i <code>R48</code> (47k)
+jako rezystor szeregowy/antyaliasingowy do wejścia ADC STM32. Może posłużyć do drabinki
+rezystorowej (rozróżnianie poziomów napięcia) albo po prostu do monitorowania obecności/poziomu
+sygnału na linii MIC — dokładna rola zależy od konkretnego akcesorium i jest do ustalenia w
+firmware (progi nieznane z góry, brak jednego standardu CTIA/OMTP).</p>
+<h3 id="42-kana-cyfrowy-dwufunkcyjny-pa2pa3-datadata-">4.2 Kanał cyfrowy dwufunkcyjny — <code>PA2</code>/<code>PA3</code> (<code>DATA+</code>/<code>DATA-</code>)<a class="headerlink" href="#42-kana-cyfrowy-dwufunkcyjny-pa2pa3-datadata-" title="Permanent link">&para;</a></h3>
+<p>Te dwie linie (przez <code>R49</code>/<code>R50</code> 100Ω + TVS do <code>J14.pin6</code>/<code>pin7</code>) obsługują <strong>dwa niezależne
+tryby pracy, wybierane w firmware</strong>, nie na sztywno w sprzęcie:</p>
+<ul>
+<li><strong>Tryb GPIO (headset z przyciskami)</strong>: <code>PA2</code>/<code>PA3</code> jako cyfrowe wejścia z <strong>wewnętrznym
+  pull-STM32</strong> (kierunek pull do ustalenia w firmware — patrz uwaga o pull-up/down niżej).
+  Kodowanie 2-bitowe: stan spoczynkowy <code>00</code>, przyciski dają <code>01</code>/<code>10</code>/<code>11</code> — część przycisków w
+  headsecie zwiera linię do masy, część do plusa (<code>+3.3V</code>), w zależności od konkretnego
+  akcesorium/konwencji producenta.</li>
+<li><strong>Tryb UART (headset "mądry")</strong>: <code>PA2</code>=<code>USART2_TX</code>, <code>PA3</code>=<code>USART2_RX</code> — dla akcesorium z
+  własnym mikrokontrolerem po drugiej stronie kabla. Pin zasilający na <code>J14.pin8</code> (patrz wyżej)
+  istnieje właśnie po to, żeby zasilić taką elektronikę.</li>
+<li>Płytka <strong>nie rozstrzyga, który tryb jest aktywny</strong> — <code>R49</code>/<code>R50</code> (100Ω) to tylko
+  zabezpieczenie prądowe/ESD-koordynacja z TVS, kompatybilne z obydwoma trybami. Wybór trybu i
+  ewentualna autodetekcja to w całości zadanie firmware STM32.</li>
+</ul>
+<p><strong>Uwaga o pull-up/pull-down (do zamknięcia w firmware, nie w sprzęcie):</strong> na płytce <strong>nie ma
+rezystorów podciągających</strong> na <code>DATA+</code>/<code>DATA-</code> — świadomie, bo stały pull-up/pull-down
+przeszkadzałby w trybie UART. To oznacza, że <strong>firmware musi jawnie skonfigurować wewnętrzny
+pull STM32</strong> (GPIO pull-up lub pull-down, zależnie od konwencji wybranego headsetu) zanim
+zacznie odczytywać stan przycisków w trybie GPIO — inaczej piny są elektrycznie pływające
+(floating) między resetem a inicjalizacją firmware, co przy dłuższym, nieekranowanym kablu do
+headsetu może dawać losowe odczyty/fałszywe zdarzenia w tym krótkim oknie. Do rozważenia:
+krótkie opóźnienie/maskowanie zdarzeń przycisków tuż po starcie, dopóki pull nie zostanie
+skonfigurowany.</p>
+<h3 id="43-sterowanie-wzmacniaczem-pa10pa11pa12">4.3 Sterowanie wzmacniaczem — <code>PA10</code>/<code>PA11</code>/<code>PA12</code><a class="headerlink" href="#43-sterowanie-wzmacniaczem-pa10pa11pa12" title="Permanent link">&para;</a></h3>
+<p><code>U11</code> (TPA6132A2) ma trzy cyfrowe wejścia sterujące z STM32: <code>EN</code> (<code>PA10</code>, pin13 — włącz/wyłącz
+wzmacniacz), <code>G0</code>/<code>G1</code> (<code>PA11</code>/<code>PA12</code>, piny 6/7 — wybór wzmocnienia). Są to zwykłe wyjścia
+push-pull STM32 — nie ma na nich rezystora podciągającego na płytce, co jest poprawne dla
+aktywnie sterowanego wyjścia w normalnej pracy. <strong>Jedyne ryzyko</strong>: domyślny stan GPIO STM32 po
+resecie to wejście bez pull (floating) — do czasu inicjalizacji firmware <code>EN</code> może być w stanie
+nieokreślonym, co teoretycznie mogłoby dać krótki trzask/pop na starcie. Nieobowiązkowe, ale
+tanie zabezpieczenie: zewnętrzny pull-down ~100kΩ na <code>EN</code> gwarantujący wzmacniacz wyłączony
+(wyciszony) do czasu, aż firmware go świadomie włączy — do rozważenia przy kolejnej rewizji
+płytki, nie blokuje obecnego etapu.</p>
+<h3 id="44-breakout-gpio-j15-stmio0-stmio9">4.4 Breakout GPIO — <code>J15</code> / <code>STM.IO0</code>-<code>STM.IO9</code><a class="headerlink" href="#44-breakout-gpio-j15-stmio0-stmio9" title="Permanent link">&para;</a></h3>
+<p>10 pinów (<code>PA0</code>, <code>PA4-PA9</code>, <code>PB0/PB1/PB4</code>) jest wyprowadzonych na złącze <code>J15</code> (JST 12-pin, w
+<code>ext_conn.kicad_sch</code>, razem z filtrowanym zasilaniem <code>+3.3V</code> na pinie 1 i wspólną masą na pinie
+12). Przeznaczenie: <strong>ogólny interfejs do zewnętrznego modułu</strong> — może to być klawiatura
+panelowa (matryca), ale piny nadają się też pod UART lub SPI, w zależności od finalnej
+architektury urządzenia. Żadna konkretna funkcja nie jest tu jeszcze przypisana na poziomie
+schematu — to świadomie otwarty punkt, nie brak. Ewentualne rezystory podciągające (np. do
+skanowania matrycy klawiszy) są sprawą modułu zewnętrznego, nie tej płytki.</p>
+<h3 id="45-status-rejestru-i2c-koncepcja-do-potwierdzenia-przy-pisaniu-firmware">4.5 Status rejestru I2C (koncepcja, do potwierdzenia przy pisaniu firmware)<a class="headerlink" href="#45-status-rejestru-i2c-koncepcja-do-potwierdzenia-przy-pisaniu-firmware" title="Permanent link">&para;</a></h3>
+<p>Poprzednia wersja tego dokumentu proponowała rejestr <code>STATUS</code> z bitami PTT/Vol+/Vol− na sztywno
+przypisanymi do konkretnych przycisków. Skoro <code>DATA+</code>/<code>DATA-</code> kodują teraz stan 2-bitowo (a nie
+3 oddzielne, nazwane przyciski), mapa rejestrów wymaga przeprojektowania pod nowe kodowanie —
+<strong>do zrobienia przy starcie prac nad firmware STM32</strong>, nie rozstrzygnięte w tym dokumencie.
+Ogólny szkielet (adres I2C dowolny wolny 7-bit, np. <code>0x20</code>, niekolidujący z AXP209 <code>0x34</code> ani
+TSC2007 <code>0x48/0x49</code>) pozostaje aktualny.</p>
+<p>IRQ do V3S jest teraz na <strong><code>PB5</code></strong> (nie <code>PA8</code>), i dochodzi do V3S <strong><code>PB7</code></strong> (<code>U2.pin46</code>, nie
+<code>PB6</code> — <code>PB6</code> zajęte przez <code>PWROK</code>).</p>
+<hr />
+<h2 id="5-strona-v3slinux">5. Strona V3S/Linux<a class="headerlink" href="#5-strona-v3slinux" title="Permanent link">&para;</a></h2>
+<p><strong>Bez własnego kernel drivera</strong> — zgodnie z już przyjętym wzorcem tego projektu (PWRON/dotyk
+obsługiwane w userspace, nie przez dedykowany driver kernela):
+- Odczyt rejestrów przez <code>/dev/i2c-X</code> (standardowy i2c-dev) z poziomu aplikacji/małego demona.
+- Przerwanie (V3S <strong>PB7</strong>, nie PB6 — patrz sekcja 3/4) budzi proces przez linię GPIO
+  skonfigurowaną jako edge-triggered w <code>/dev/gpiochipN</code> (<code>libgpiod</code>), zamiast pollingu I2C w
+  pętli.
+- Zdarzenia (kody przycisków zdekodowane z <code>DATA+</code>/<code>DATA-</code>, AUX z <code>J15</code>) mapowane na kody
+  klawiszy (<code>KEY_*</code>/<code>BTN_*</code>) analogicznie do już istniejącej obsługi evdev dotyku/PWRON w
+  <code>CanSensorHub-v3s</code>.</p>
+<hr />
+<h2 id="6-otwarte-pytania-do-potwierdzenia">6. Otwarte pytania / do potwierdzenia<a class="headerlink" href="#6-otwarte-pytania-do-potwierdzenia" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Kierunek pull na <code>DATA+</code>/<code>DATA-</code> w trybie GPIO</strong> (pull-up czy pull-down, zależnie od
+  konwencji konkretnego headseta) — nie ma na to odpowiedzi na poziomie sprzętu, płytka
+  celowo nie narzuca kierunku (patrz sekcja 4.2); firmware musi to jawnie skonfigurować.</li>
+<li><strong>Tryb pracy <code>DATA+</code>/<code>DATA-</code> (GPIO vs UART) i ewentualna autodetekcja</strong> — do ustalenia przy
+  wyborze konkretnego akcesorium/BOM, podobnie jak poprzednio "wariant A/B".</li>
+<li><strong>Zewnętrzny pull-down na <code>EN</code> wzmacniacza <code>U11</code></strong> (sekcja 4.3) — nice-to-have przeciw
+  potencjalnemu trzaskowi na starcie, nieobecny na obecnej rewizji, niski priorytet.</li>
+<li><strong>Dokładne progi ADC na <code>PA1</code></strong> (jeśli używane do rozróżniania poziomów) — zależą od
+  konkretnego modelu headsetu, nie z góry znane.</li>
+<li><strong>Funkcja breakoutu <code>J15</code></strong> (klawiatura / UART / SPI) — świadomie otwarta, do decyzji przy
+  projektowaniu konkretnego modułu zewnętrznego (sekcja 4.4).</li>
+<li><strong>Adres I2C STM32</strong> — dowolny wolny, do ustalenia przy pisaniu firmware.</li>
+<li><strong>BOOT0 default (<code>nSWBOOT0</code>)</strong> — założono fabryczny domyślny stan (<code>nSWBOOT0=1</code>, pin
+  kontroluje boot) zgodnie ze standardową konwencją ST (np. płytki Nucleo) — nie zweryfikowane
+  wprost w tym datasheet (szczegóły w RM0394, nie DS11451), oznaczone tam jako "likely", nie
+  "confirmed" — potwierdzić przed poleganiem na tym przy BOM.</li>
+<li><strong>VBAT</strong> — ten pakiet prawdopodobnie nie ma osobnego pinu VBAT (zbindowany wewnętrznie do
+  VDD) — nieistotne funkcjonalnie tutaj (RTC STM32 nieużywany, V3S ma własny), ale odnotowane
+  jako "likely", nie "confirmed" w źródle.</li>
+<li><strong>Firmware framework</strong> — HAL/LL (STM32Cube) czy Zephyr — nie zdecydowane, osobna decyzja przy
+  starcie prac nad firmware STM32.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Bartek — licencja MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

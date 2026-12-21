@@ -1,0 +1,3690 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/ControlPanelV3S-HW/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/">
+      
+      
+        <link rel="prev" href="../STM32_AUDIO_BUTTONS_ROZPISKA/">
+      
+      
+        <link rel="next" href="../DESIGN_REVIEW/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Decyzje projektowe - ControlPanelV3S-HW — płyta V3S</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#terminal-reczny-v3s-decyzje-projektowe-hardware-firmware" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-header__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ControlPanelV3S-HW — płyta V3S
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decyzje projektowe
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-nav__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ControlPanelV3S-HW — płyta V3S
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../V3S_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AXP209_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STM32_AUDIO_BUTTONS_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#numeracja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numeracja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-rozbieznosci-miedzy-obydwoma-dokumentami-rozstrzygniete-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Rozbieżności między obydwoma dokumentami — rozstrzygnięte 2026-07-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Rozbieżności między obydwoma dokumentami — rozstrzygnięte 2026-07-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-vbus-axp209-port-usb-debug-pene-odaczenie-czy-arbitraz-przez-pmic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 VBUS AXP209 / port USB debug — pełne odłączenie czy arbitraż przez PMIC?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-transceiver-can-ata6561-2026-07-23-vs-rodzina-can-fd-rated-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Transceiver CAN — ATA6561 (2026-07-23) vs rodzina "CAN FD-rated" (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-rtc-wbudowany-w-v3s-czy-zewnetrzny-mcp79410-czy-oba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 RTC — wbudowany w V3S czy zewnętrzny MCP79410 (czy oba)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-nazewnictwo-przycisku-zasilania-pwron-vs-pek-terminologia-nie-sprzecznosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 Nazewnictwo przycisku zasilania: PWRON vs PEK (terminologia, nie sprzeczność)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-rdzen-zasilania-axp209" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rdzeń zasilania — AXP209
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Rdzeń zasilania — AXP209">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-interfejs-komunikacyjny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0 Interfejs komunikacyjny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-zasilanie-z-lipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Zasilanie z LiPo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bateria-rezerwowa-3v-dla-ldo1-backup-rtc-i-wybor-ktory-rtc-ona-zasila" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Bateria rezerwowa 3V dla LDO1 (backup RTC) — i wybór, KTÓRY RTC ona zasila
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-zasilanie-zewnetrzne-tylko-z-acin-vbus-wyacznie-do-wykrywania-kabla-usb-decyzja-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Zasilanie zewnętrzne tylko z ACIN; VBUS wyłącznie do wykrywania kabla USB (decyzja 0.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-przycisk-zasilania-pwron-pek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Przycisk zasilania (PWRON / PEK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-axp203-vs-axp209-dlaczego-axp209-nie-inny-pmic-z-tej-rodziny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 AXP203 vs AXP209 — dlaczego AXP209, nie inny PMIC z tej rodziny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-mainline-linux-podsumowanie-axp209" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Mainline Linux — podsumowanie AXP209
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-zasilanie-terminala-8-3240-v-5-v-acin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Zasilanie terminala 8-32(40) V → 5 V (ACIN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sy8088-ddr-pt4101-podswietlenie-led" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SY8088 (DDR) + PT4101 (podświetlenie LED)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wyswietlacz-lcd-57-800480-dotyk-rezystancyjny-i2c-klawisze-lradc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Wyświetlacz LCD 5"/7" 800×480, dotyk rezystancyjny I2C, klawisze LRADC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Wyświetlacz LCD 5&#34;/7&#34; 800×480, dotyk rezystancyjny I2C, klawisze LRADC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dotyk-rezystancyjny-przez-i2c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Dotyk rezystancyjny przez I2C
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-klawisze-funkcyjne-przez-lradc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Klawisze funkcyjne przez LRADC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-can-20b-rozszerzalne-do-can-fd-mcp2518fd-transceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CAN 2.0B (rozszerzalne do CAN-FD) — MCP2518FD + transceiver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. CAN 2.0B (rozszerzalne do CAN-FD) — MCP2518FD + transceiver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-kontroler-i-transceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Kontroler i transceiver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-izolowany-czy-nieizolowany-transceiver-zaprzeciw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Izolowany czy nieizolowany transceiver — za/przeciw
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-stby-i-terminacja-cyfrowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 STBY i terminacja cyfrowa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-zasilanie-magistrali-5v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Zasilanie magistrali 5V
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-historia-decyzji-dlaczego-mcp2518fd-nie-mcp2515mcp25625kombo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Historia decyzji: dlaczego MCP2518FD, nie MCP2515/MCP25625/kombo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-mainline-podsumowanie-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Mainline — podsumowanie CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pamieci-microsd-system-sdmicrosd-dane-bez-emmc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pamięci: microSD (system) + SD/microSD (dane) — bez eMMC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-gps-max-m10s-dwie-anteny-wewnetrzna-domyslna-zewnetrzna-opcjonalna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. GPS — MAX-M10S, dwie anteny (wewnętrzna domyślna + zewnętrzna opcjonalna)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. GPS — MAX-M10S, dwie anteny (wewnętrzna domyślna + zewnętrzna opcjonalna)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-dlaczego-nie-switched-sma-i-co-zamiast-tego-research-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Dlaczego nie switched SMA — i co zamiast tego (research 2026-07-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-antenna-supervisor-max-m10s-potwierdza-pin-lna_en" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Antenna supervisor MAX-M10S (potwierdza pin LNA_EN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-rozwiazanie-rekomendowane-dedykowany-chip-rf-switchlnabias-analog-devicesmaxim-max2674-max2676" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Rozwiązanie rekomendowane: dedykowany chip RF switch+LNA+bias (Analog Devices/Maxim MAX2674 / MAX2676)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-rozwiazanie-zapasowe-rf-switch-sterowany-z-gpio-odpytywanie-ubx-mon-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Rozwiązanie zapasowe: RF switch sterowany z GPIO + odpytywanie UBX-MON-RF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ethernet-10100m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Ethernet 10/100M
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-usb-debug-initial-flash-niski-priorytet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. USB — debug / initial flash (niski priorytet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-uart-debug-na-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. UART debug na PCB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-audio-suchawkimikrofon-i-stm32-kontroler-przyciskow-headsetu-dodatkowych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Audio (słuchawki/mikrofon) i STM32 — kontroler przycisków headsetu + dodatkowych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Audio (słuchawki/mikrofon) i STM32 — kontroler przycisków headsetu + dodatkowych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-sciezka-audio-suchawki-mikrofon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Ścieżka audio (słuchawki + mikrofon)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-stm32-wybor-i-podaczenie-do-v3s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 STM32 — wybór i podłączenie do V3S
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-obsuga-przyciskow-headsetu-ptt-vol-vol-i-przyciskow-dodatkowych-analiza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Obsługa przycisków headsetu (PTT, Vol+, Vol−) i przycisków dodatkowych — analiza
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-mainlineryzyko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Mainline/ryzyko
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przerwania-eint-i-magistrale-i2c-analiza-konfliktow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przerwania (EINT) i magistrale I2C — analiza konfliktów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tabela-alokacji-zasobow-v3s-podsumowanie-sekcji-1-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabela alokacji zasobów V3S (podsumowanie sekcji 1-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mainline-linux-zbiorcze-podsumowanie-ryzyka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mainline Linux — zbiorcze podsumowanie ryzyka
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decyzje-stan-na-2026-07-23-uzupenione-przy-scaleniu-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decyzje (stan na 2026-07-23, uzupełnione przy scaleniu 2026-07-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-migracja-kernela-52y-61295-lts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: migracja kernela 5.2.y → 6.12.95 LTS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dodatek: migracja kernela 5.2.y → 6.12.95 LTS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wynik-zrobione-i-potwierdzone-na-sprzecie-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wynik: zrobione i potwierdzone na sprzęcie (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-aktualizacje-systemu-schemat-ab-rauc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: aktualizacje systemu — schemat A/B (RAUC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-panel-7-porownanie-40-pin-obecny-vs-50-pin-np-at070tn92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: panel 7" — porównanie 40-pin (obecny) vs 50-pin (np. AT070TN92)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#otwarte-tematy-do-dalszego-rozpracowania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otwarte tematy / do dalszego rozpracowania
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-realizacji-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan realizacji projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REV_B_UWAGI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uwagi do rewizji B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#numeracja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numeracja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-rozbieznosci-miedzy-obydwoma-dokumentami-rozstrzygniete-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Rozbieżności między obydwoma dokumentami — rozstrzygnięte 2026-07-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Rozbieżności między obydwoma dokumentami — rozstrzygnięte 2026-07-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-vbus-axp209-port-usb-debug-pene-odaczenie-czy-arbitraz-przez-pmic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 VBUS AXP209 / port USB debug — pełne odłączenie czy arbitraż przez PMIC?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-transceiver-can-ata6561-2026-07-23-vs-rodzina-can-fd-rated-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Transceiver CAN — ATA6561 (2026-07-23) vs rodzina "CAN FD-rated" (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-rtc-wbudowany-w-v3s-czy-zewnetrzny-mcp79410-czy-oba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 RTC — wbudowany w V3S czy zewnętrzny MCP79410 (czy oba)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-nazewnictwo-przycisku-zasilania-pwron-vs-pek-terminologia-nie-sprzecznosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 Nazewnictwo przycisku zasilania: PWRON vs PEK (terminologia, nie sprzeczność)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-rdzen-zasilania-axp209" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rdzeń zasilania — AXP209
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Rdzeń zasilania — AXP209">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-interfejs-komunikacyjny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0 Interfejs komunikacyjny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-zasilanie-z-lipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Zasilanie z LiPo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bateria-rezerwowa-3v-dla-ldo1-backup-rtc-i-wybor-ktory-rtc-ona-zasila" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Bateria rezerwowa 3V dla LDO1 (backup RTC) — i wybór, KTÓRY RTC ona zasila
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-zasilanie-zewnetrzne-tylko-z-acin-vbus-wyacznie-do-wykrywania-kabla-usb-decyzja-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Zasilanie zewnętrzne tylko z ACIN; VBUS wyłącznie do wykrywania kabla USB (decyzja 0.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-przycisk-zasilania-pwron-pek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Przycisk zasilania (PWRON / PEK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-axp203-vs-axp209-dlaczego-axp209-nie-inny-pmic-z-tej-rodziny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 AXP203 vs AXP209 — dlaczego AXP209, nie inny PMIC z tej rodziny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-mainline-linux-podsumowanie-axp209" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Mainline Linux — podsumowanie AXP209
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-zasilanie-terminala-8-3240-v-5-v-acin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Zasilanie terminala 8-32(40) V → 5 V (ACIN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sy8088-ddr-pt4101-podswietlenie-led" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. SY8088 (DDR) + PT4101 (podświetlenie LED)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wyswietlacz-lcd-57-800480-dotyk-rezystancyjny-i2c-klawisze-lradc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Wyświetlacz LCD 5"/7" 800×480, dotyk rezystancyjny I2C, klawisze LRADC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Wyświetlacz LCD 5&#34;/7&#34; 800×480, dotyk rezystancyjny I2C, klawisze LRADC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-dotyk-rezystancyjny-przez-i2c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Dotyk rezystancyjny przez I2C
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-klawisze-funkcyjne-przez-lradc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Klawisze funkcyjne przez LRADC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-can-20b-rozszerzalne-do-can-fd-mcp2518fd-transceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CAN 2.0B (rozszerzalne do CAN-FD) — MCP2518FD + transceiver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. CAN 2.0B (rozszerzalne do CAN-FD) — MCP2518FD + transceiver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-kontroler-i-transceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Kontroler i transceiver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-izolowany-czy-nieizolowany-transceiver-zaprzeciw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Izolowany czy nieizolowany transceiver — za/przeciw
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-stby-i-terminacja-cyfrowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 STBY i terminacja cyfrowa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-zasilanie-magistrali-5v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Zasilanie magistrali 5V
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-historia-decyzji-dlaczego-mcp2518fd-nie-mcp2515mcp25625kombo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Historia decyzji: dlaczego MCP2518FD, nie MCP2515/MCP25625/kombo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-mainline-podsumowanie-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Mainline — podsumowanie CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pamieci-microsd-system-sdmicrosd-dane-bez-emmc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pamięci: microSD (system) + SD/microSD (dane) — bez eMMC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-gps-max-m10s-dwie-anteny-wewnetrzna-domyslna-zewnetrzna-opcjonalna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. GPS — MAX-M10S, dwie anteny (wewnętrzna domyślna + zewnętrzna opcjonalna)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. GPS — MAX-M10S, dwie anteny (wewnętrzna domyślna + zewnętrzna opcjonalna)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-dlaczego-nie-switched-sma-i-co-zamiast-tego-research-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Dlaczego nie switched SMA — i co zamiast tego (research 2026-07-24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-antenna-supervisor-max-m10s-potwierdza-pin-lna_en" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Antenna supervisor MAX-M10S (potwierdza pin LNA_EN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-rozwiazanie-rekomendowane-dedykowany-chip-rf-switchlnabias-analog-devicesmaxim-max2674-max2676" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Rozwiązanie rekomendowane: dedykowany chip RF switch+LNA+bias (Analog Devices/Maxim MAX2674 / MAX2676)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-rozwiazanie-zapasowe-rf-switch-sterowany-z-gpio-odpytywanie-ubx-mon-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Rozwiązanie zapasowe: RF switch sterowany z GPIO + odpytywanie UBX-MON-RF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ethernet-10100m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Ethernet 10/100M
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-usb-debug-initial-flash-niski-priorytet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. USB — debug / initial flash (niski priorytet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-uart-debug-na-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. UART debug na PCB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-audio-suchawkimikrofon-i-stm32-kontroler-przyciskow-headsetu-dodatkowych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Audio (słuchawki/mikrofon) i STM32 — kontroler przycisków headsetu + dodatkowych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Audio (słuchawki/mikrofon) i STM32 — kontroler przycisków headsetu + dodatkowych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-sciezka-audio-suchawki-mikrofon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Ścieżka audio (słuchawki + mikrofon)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-stm32-wybor-i-podaczenie-do-v3s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 STM32 — wybór i podłączenie do V3S
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-obsuga-przyciskow-headsetu-ptt-vol-vol-i-przyciskow-dodatkowych-analiza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Obsługa przycisków headsetu (PTT, Vol+, Vol−) i przycisków dodatkowych — analiza
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-mainlineryzyko" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Mainline/ryzyko
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przerwania-eint-i-magistrale-i2c-analiza-konfliktow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przerwania (EINT) i magistrale I2C — analiza konfliktów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tabela-alokacji-zasobow-v3s-podsumowanie-sekcji-1-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabela alokacji zasobów V3S (podsumowanie sekcji 1-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mainline-linux-zbiorcze-podsumowanie-ryzyka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mainline Linux — zbiorcze podsumowanie ryzyka
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decyzje-stan-na-2026-07-23-uzupenione-przy-scaleniu-2026-07-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decyzje (stan na 2026-07-23, uzupełnione przy scaleniu 2026-07-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-migracja-kernela-52y-61295-lts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: migracja kernela 5.2.y → 6.12.95 LTS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dodatek: migracja kernela 5.2.y → 6.12.95 LTS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wynik-zrobione-i-potwierdzone-na-sprzecie-2026-07-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wynik: zrobione i potwierdzone na sprzęcie (2026-07-19)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-aktualizacje-systemu-schemat-ab-rauc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: aktualizacje systemu — schemat A/B (RAUC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dodatek-panel-7-porownanie-40-pin-obecny-vs-50-pin-np-at070tn92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dodatek: panel 7" — porównanie 40-pin (obecny) vs 50-pin (np. AT070TN92)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#otwarte-tematy-do-dalszego-rozpracowania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otwarte tematy / do dalszego rozpracowania
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-realizacji-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan realizacji projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="terminal-reczny-v3s-decyzje-projektowe-hardware-firmware">Terminal ręczny V3S — decyzje projektowe (hardware + firmware)<a class="headerlink" href="#terminal-reczny-v3s-decyzje-projektowe-hardware-firmware" title="Permanent link">&para;</a></h1>
+<p>Dokument referencyjny dla oddzielnej płyty "terminala polowego" (battery-powered field
+terminal) opartej o Allwinner V3S + AXP209, odróżnionej od obecnej płyty deweloperskiej
+LicheePi Zero (bez PMIC), na której działa <code>firmware/CanSensorHub-v3s</code>. Kod aplikacji już
+odwołuje się do tego pliku (<code>core/include/csh/config.h</code>, <code>core/include/csh/power_info.h</code>) —
+te odwołania zostały zaktualizowane pod numerację sekcji użytą tutaj (patrz "Numeracja"
+niżej).</p>
+<p><strong>Historia tego dokumentu</strong>: to scalenie dwóch wcześniejszych, równolegle prowadzonych
+dokumentów:</p>
+<ol>
+<li><code>doc/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> (stan na 2026-07-23) — bardziej sformalizowany
+   dokument decyzji, 10 sekcji 1:1 odpowiadających punktom brifu użytkownika, z analizą
+   przydziału pinów/EINT/I2C i planem realizacji. Zachowany w archiwum jako
+   <code>firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_hardware_2026-07-23_przed_polaczeniem.md</code>.</li>
+<li><code>firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> (stan na 2026-07-19) —
+   wcześniejszy notatnik pytanie-odpowiedź z fazy koncepcyjnej, obejmujący też tematy
+   nieobecne w dokumencie (1): wybór AXP209 vs AXP203, szczegóły przycisku PWRON, RTC
+   wbudowany w V3S vs zewnętrzny MCP79410, historia wyboru kontrolera CAN (MCP2515 →
+   MCP25625 → CAN FD), migrację kernela 5.2.y → 6.12.95 LTS, schemat aktualizacji A/B
+   (RAUC), porównanie panelu 5" vs 7". Zachowany w archiwum jako
+   <code>firmware/LicheePi-support/TERMINAL_RECZNY_DECYZJE_PROJEKTOWE_ARCHIWUM_notatnik_2026-07-19_przed_polaczeniem.md</code>.</li>
+</ol>
+<p>Scalono 2026-07-24. Numeracja sekcji 1-10 (patrz niżej) pochodzi z dokumentu (1) i została
+zachowana bez zmian, bo odwołują się do niej po numerze zarówno kod firmware
+(<code>config.h</code>/<code>power_info.h</code>, "point 1" = AXP209), jak i <code>doc/V3S_PINOUT_ROZPISKA.md</code> (sekcja
+8 = Ethernet). Treści unikalne dla dokumentu (2) dodano jako nowe podsekcje tam, gdzie
+tematycznie pasują, oraz jako osobne "Dodatki" na końcu, żeby nie zaburzyć tej numeracji.
+Miejsca, w których oba dokumenty się rozjeżdżały, zebrano w sekcji 0 poniżej — do
+świadomego uzgodnienia, nie rozstrzygnięte tu jednostronnie.</p>
+<p>Stan na 2026-07-23 (bez zmian od poprzedniej wersji): schemat KiCad (<code>pcb/</code>) jest we
+wczesnym, w dużej mierze pustym stanie (pojedynczy nieopisany symbol V3S, stub AXP209,
+szkic CAN bez połączeń) — ten dokument <strong>nie</strong> opisuje stanu schematu, tylko decyzje
+koncepcyjne do wdrożenia. Traktować jako specyfikację wejściową do rysowania schematu, nie
+jako opis tego, co już narysowane.</p>
+<h2 id="numeracja">Numeracja<a class="headerlink" href="#numeracja" title="Permanent link">&para;</a></h2>
+<p>Sekcje 1-10 odpowiadają 1:1 dziesięciu punktom z briefu użytkownika (2026-07-23). Gdziekolwiek
+w kodzie firmware pojawia się odwołanie "point 3" do AXP209 — to była numeracja robocza
+sprzed powstania tego dokumentu; poprawiona na "point 1" (patrz commit wprowadzający ten
+plik). Ta sama numeracja robocza ("3. AXP203 vs AXP209", "4. Zewnętrzny RTC", "5. CAN bus",
+"6. Upgrade kernela", ...) jest też używana w notatniku 2026-07-19 cytowanym wyżej — to
+inna, chronologiczna numeracja pytań z fazy koncepcyjnej, nieużywana już nigdzie w kodzie;
+zachowana tylko wewnątrz cytowanych fragmentów niżej dla czytelności historii decyzji.</p>
+<hr />
+<h2 id="0-rozbieznosci-miedzy-obydwoma-dokumentami-rozstrzygniete-2026-07-24">0. Rozbieżności między obydwoma dokumentami — rozstrzygnięte 2026-07-24<a class="headerlink" href="#0-rozbieznosci-miedzy-obydwoma-dokumentami-rozstrzygniete-2026-07-24" title="Permanent link">&para;</a></h2>
+<p>Poniższe punkty były miejscami, gdzie notatnik 2026-07-19 i dokument decyzji 2026-07-23
+mówiły co innego (albo gdzie 2026-07-23 milczał na temat czegoś, co 2026-07-19 zostawił jako
+jawnie otwarte). <strong>Wszystkie trzy zostały rozstrzygnięte przez użytkownika 2026-07-24</strong> —
+historia obu wcześniejszych stanowisk zachowana niżej dla kontekstu, decyzja końcowa
+wprowadzona też do właściwych sekcji dokumentu (1.2, 1.3, 5.1, 9) i do listy "Decyzje".</p>
+<h3 id="01-vbus-axp209-port-usb-debug-pene-odaczenie-czy-arbitraz-przez-pmic">0.1 VBUS AXP209 / port USB debug — pełne odłączenie czy arbitraż przez PMIC?<a class="headerlink" href="#01-vbus-axp209-port-usb-debug-pene-odaczenie-czy-arbitraz-przez-pmic" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Notatnik 2026-07-19 (pkt. 1)</strong>: "VBUS zostaje wolne pod USB serwisowe/debug — oba
+  źródła (24V i USB) mogą być podłączone jednocześnie, PMIC sam arbitrażuje (ACIN ma
+  priorytet)" — czyli VBUS AXP209 <strong>podłączony</strong> do portu USB debug, PMIC robi Intelligent
+  Power Select między ACIN/VBUS/baterią.</li>
+<li><strong>Dokument decyzji 2026-07-23 (pkt. 1.3)</strong>: "VBUS AXP209 nie jest używane w ogóle... Port
+  USB opisany w punkcie 9 jest elektrycznie niezależny od AXP209... potrzebuje jedynie
+  D+/D-/GND... To rozdzielenie eliminuje pętlę powrotną, która w obecnym szkicu WIP wiąże
+  VBUS z <code>+VUSB</code>."</li>
+<li><strong>Decyzja (2026-07-24)</strong>: pośrodku obu stanowisk, nie żadne z nich w całości. Port USB
+  debug pozostaje <strong>wyłącznie do celów serwisowych</strong> (D+/D-/GND), <strong>bez</strong> pełnego
+  arbitrażu ACIN/VBUS/bateria z notatnika 2026-07-19 (system nadal zasilany wyłącznie z
+  ACIN, VBUS nie zasila ani nie ładuje) — ale VBUS <strong>jest</strong> doprowadzone do AXP209
+  wyłącznie jako sygnał wykrycia podłączenia kabla (insert/remove IRQ), nie jako ścieżka
+  zasilania. Mechanizm: VBUS pin AXP209 podłączony fizycznie, ale power-path pozostaje
+  wyłączony (<code>N_VBUSEN</code> nieaktywny) — AXP209 nadal widzi obecność napięcia na VBUS i zgłasza
+  zdarzenie insert/remove, ale nic z tego napięcia nie trafia do systemu ani do ładowania.
+  Pełny opis w sekcjach 1.3 i 9 niżej.</li>
+</ul>
+<h3 id="02-transceiver-can-ata6561-2026-07-23-vs-rodzina-can-fd-rated-2026-07-19">0.2 Transceiver CAN — ATA6561 (2026-07-23) vs rodzina "CAN FD-rated" (2026-07-19)<a class="headerlink" href="#02-transceiver-can-ata6561-2026-07-23-vs-rodzina-can-fd-rated-2026-07-19" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Dokument decyzji 2026-07-23 (pkt. 5.1)</strong>: wybiera konkretnie <strong>ATA6561-GAQW-N</strong>.</li>
+<li><strong>Notatnik 2026-07-19</strong> (końcowa część pkt. 5, po decyzji o osobnym kontrolerze+transceiverze):
+  rekomenduje <strong>ATA6563</strong> (ten sam rdzeń co w kombo MCP251863, więc "zero niespodzianek"),
+  albo MCP2542FD/MCP2562FD, albo TCAN1042 — dobór <strong>explicite pod kątem transceivera
+  wspierającego CAN FD</strong> (bo kontroler MCP2518FD ma pracować w trybie Mixed CAN 2.0B/FD).</li>
+<li><strong>Decyzja (2026-07-24)</strong>: wymóg na transceiver złagodzony — wystarczy dowolny transceiver
+  wspierający klasyczny CAN 2.0B, z opcjonalnym, "najlepiej jak coś" wsparciem dla CAN FD
+  (nie twardy wymóg certyfikowanego FD-rated chipu jak ATA6563). <strong>ATA6561 zostaje wybraną
+  częścią na razie</strong> — nie ma potrzeby wymiany na ATA6563 ani weryfikacji pełnej zgodności z
+  fazą danych CAN FD, dopóki magistrala faktycznie pracuje w trybie klasycznym. Jeśli
+  protokół MPSWP/MPCC kiedyś realnie przejdzie na FD, dobór transceivera do tamtej
+  przepustowości będzie osobną decyzją w tamtym momencie, nie teraz.</li>
+</ul>
+<h3 id="03-rtc-wbudowany-w-v3s-czy-zewnetrzny-mcp79410-czy-oba">0.3 RTC — wbudowany w V3S czy zewnętrzny MCP79410 (czy oba)?<a class="headerlink" href="#03-rtc-wbudowany-w-v3s-czy-zewnetrzny-mcp79410-czy-oba" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Notatnik 2026-07-19 (pkt. 4 i 7)</strong>: zaczyna od założenia "V3S nie ma RTC", projektuje
+  pełne podłączenie MCP79410 (I2C, adresy 0x6F/0x57, kwarc 6-9pF, zasilanie VCC z LDO1
+  AXP209). Potem (pkt. 7) odkrywa, że <strong>V3S ma jednak wbudowany RTC</strong> (<code>VCC-RTC</code>, ball 98,
+  zasilany tym samym LDO1) i zostawia to jako <strong>jawnie otwartą decyzję operacyjną</strong>: RTC
+  wbudowany (zero dodatkowego BOM, ale ~25-30µA poboru backup → tygodnie/miesiące
+  podtrzymania na małym ogniwie) vs MCP79410 (dodatkowy chip, ale ~1µA → lata podtrzymania) —
+  zależnie od tego, jak długo terminal może realnie leżeć bez ładowania.</li>
+<li><strong>Dokument decyzji 2026-07-23 (pkt. 1.2)</strong>: opisuje mechanizm AXP209 BACKUP+LDO1 ogólnie
+  ("domena RTC"), <strong>nie wspomina MCP79410 ani jednym słowem</strong>, i nie precyzuje, czy LDO1
+  zasila VCC-RTC V3S, VCC MCP79410, czy oba jednocześnie.</li>
+<li><strong>Decyzja (2026-07-24)</strong>: <strong>wbudowany RTC V3S</strong>, nie MCP79410 — niższy koszt (zero
+  dodatkowego chipu w BOM) i mniej routingu (brak dodatkowej magistrali I2C-drop, brak
+  dodatkowego kwarcu poza tym, który i tak jest potrzebny dla VCC-RTC). LDO1 AXP209
+  (strapowany na 3.3V) podłączony wyłącznie do <strong>VCC-RTC V3S</strong> (ball 98). MCP79410 <strong>nie
+  wchodzi do BOM terminala</strong> — zostaje udokumentowany niżej jako rozważona, ale nieużyta
+  alternatywa (przydatna gdyby w przyszłości pojawiła się potrzeba wielomiesięcznego
+  podtrzymania RTC bez ładowania).</li>
+</ul>
+<h3 id="04-nazewnictwo-przycisku-zasilania-pwron-vs-pek-terminologia-nie-sprzecznosc">0.4 Nazewnictwo przycisku zasilania: PWRON vs PEK (terminologia, nie sprzeczność)<a class="headerlink" href="#04-nazewnictwo-przycisku-zasilania-pwron-vs-pek-terminologia-nie-sprzecznosc" title="Permanent link">&para;</a></h3>
+<p>Notatnik 2026-07-19 nazywa pin/funkcję "PWRON" (nazwa fizycznego pinu AXP209 w datasheecie),
+dokument 2026-07-23 nazywa ją "PEK" (Power Enable Key, nazwa funkcjonalna używana przez
+driver <code>axp20x-pek</code>). To ten sam mechanizm opisywany dwoma nazwami z dwóch różnych warstw
+(pin krzemu vs nazwa w mainline). Ujednolicone w sekcji 1.4 niżej — nie wymaga decyzji.</p>
+<hr />
+<h2 id="1-rdzen-zasilania-axp209">1. Rdzeń zasilania — AXP209<a class="headerlink" href="#1-rdzen-zasilania-axp209" title="Permanent link">&para;</a></h2>
+<h3 id="10-interfejs-komunikacyjny">1.0 Interfejs komunikacyjny<a class="headerlink" href="#10-interfejs-komunikacyjny" title="Permanent link">&para;</a></h3>
+<p>AXP209 komunikuje się z V3S po <strong>I2C (TWI)</strong>, nie SPI — standardowy <code>axp20x-i2c</code> w mainline
+(pkt. 1.6), na jednej wspólnej magistrali z TSC2007 (dotyk, pkt. 4.2). Przydział konkretnej
+magistrali TWI i pinów, oraz uzasadnienie konsolidacji na jedną magistralę — zob. sekcja
+"Przerwania (EINT) i magistrale I2C" niżej, gdzie rozstrzygnięty jest też ewentualny konflikt
+z UART0.</p>
+<h3 id="11-zasilanie-z-lipo">1.1 Zasilanie z LiPo<a class="headerlink" href="#11-zasilanie-z-lipo" title="Permanent link">&para;</a></h3>
+<p>Pojemność ogniwa 1S LiPo zależy od obudowy — <strong>do ustalenia po finalizacji mechaniki</strong>, ale
+poniżej metoda liczenia, żeby nie zgadywać na ślepo, gdy wymiary będą znane:</p>
+<table>
+<thead>
+<tr>
+<th>Blok</th>
+<th>Typowy pobór</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V3S rdzeń (1 GHz, obciążenie lekkie/średnie)</td>
+<td>~0.3–0.6 W</td>
+</tr>
+<tr>
+<td>DDR (SY8088, 1.8 V)</td>
+<td>~0.1–0.2 W</td>
+</tr>
+<tr>
+<td>Panel 5"/7" TFT + podświetlenie LED (pełna jasność)</td>
+<td>~1.0–2.5 W (dominujący blok)</td>
+</tr>
+<tr>
+<td>EPHY + magnetyka Ethernet (link aktywny)</td>
+<td>~0.2–0.4 W</td>
+</tr>
+<tr>
+<td>MCP2518FD + ATA6561 (aktywna transmisja)</td>
+<td>~0.05–0.1 W</td>
+</tr>
+<tr>
+<td>MAX-M10S (tracking)</td>
+<td>~0.05–0.1 W</td>
+</tr>
+<tr>
+<td><strong>Razem, working</strong></td>
+<td><strong>~1.7–3.9 W</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Przy sprawności DC-DC ~85% i napięciu ogniwa ~3.7 V nominalnie, prąd z baterii to
+ok. 0.55–1.25 A. Jeśli bateria ma pełnić funkcję UPS/pomostu (a nie głównego źródła —
+docelowo terminal zasilany z 8-40 V), 2–3 h podtrzymania to <strong>~1500–3500 mAh 1S</strong>. Jeśli ma
+być realnym źródłem do pracy przenośnej przez zmianę, potrzeba więcej (5000+ mAh) — kwestia
+do ustalenia z użytkownikiem końcowym, nie tylko z obudową (patrz też "Sizing baterii" w
+sekcji "Otwarte tematy" niżej — to samo pytanie zadane już w notatniku 2026-07-19). Zostawić
+na złączu JST-SH 2-pin (już przyjęte w szkicu: <code>SM02B-SRSS-TB</code>) margines prądowy i pamiętać
+o zabezpieczeniu ogniwa (PCM/BMS wbudowany w pakiet LiPo — standard dla gotowych pakietów,
+nie projektować własnego li-ion protection od zera).</p>
+<h3 id="12-bateria-rezerwowa-3v-dla-ldo1-backup-rtc-i-wybor-ktory-rtc-ona-zasila">1.2 Bateria rezerwowa 3V dla LDO1 (backup RTC) — i wybór, KTÓRY RTC ona zasila<a class="headerlink" href="#12-bateria-rezerwowa-3v-dla-ldo1-backup-rtc-i-wybor-ktory-rtc-ona-zasila" title="Permanent link">&para;</a></h3>
+<p>Z datasheetu AXP209 (<a href="https://linux-sunxi.org/images/8/89/AXP209_Datasheet_v1.0en.pdf">X-Powers AXP209 v1.0</a>):</p>
+<ul>
+<li>Pin <strong>BACKUP</strong> (pin 30) to dedykowane wejście/wyjście dla baterii podtrzymania RTC.</li>
+<li>LDO1 to <em>zawsze włączony</em> regulator domeny RTC. Gdy brak głównego zasilania (BAT/ACIN/VBUS),
+  AXP209 <strong>automatycznie</strong> przełącza źródło LDO1 na baterię BACKUP.</li>
+<li>AXP209 potrafi też <strong>ładować</strong> baterię BACKUP z głównego zasilania: <code>REG35H[7]</code> włącza
+  ładowanie, docelowe napięcie 3.0 V domyślnie (konfigurowalne <code>REG35H[6:5]</code>), prąd ładowania
+  <strong>200 µA</strong>.</li>
+<li>Napięcie LDO1 ustawia się <strong>sprzętowym strapem</strong> pinu <code>LDO1SET</code>: do GND → 1.3V, do VINT →
+  3.3V. <strong>Strapować do VINT (3.3V)</strong> — 1.3V byłoby poniżej minimalnego VCC MCP79410 (1.8V,
+  patrz niżej) i wystarczające dla VCC-RTC V3S tylko marginalnie (V3S wymaga min. 3.0V na
+  VCC-RTC, patrz niżej) — 3.3V jest właściwym wyborem niezależnie od tego, która opcja RTC
+  zostanie ostatecznie wybrana.</li>
+</ul>
+<p><strong>Decyzja: LIR2032</strong> (Li-ion, doładowywalne, ~3.6 V nominalnie). To poprawny wybór pod kątem
+bezpieczeństwa — AXP209 domyślnie <em>ładuje</em> BACKUP (<code>REG35H[7]</code>), więc zwykłe pierwotne CR2032
+(nie do ładowania) byłoby tu niebezpieczne, gdyby ładowanie zostało włączone. Domyślny target
+ładowania AXP209 to <strong>3.0 V</strong> — poniżej typowego napięcia ładowania LIR2032 (zwykle ~4.2 V
+max), więc ogniwo będzie systematycznie niedoładowane względem swojej pełnej pojemności. To
+nie jest problem: pobór RTC to mikroamperowe rzędy wielkości, a niedoładowanie w tę stronę jest
+bezpieczne (nie ryzyko przeładowania). Pin BACKUP musi być <strong>realnie podłączony</strong> (nie NC) —
+dopilnować przy rysowaniu schematu zasilania. Konkretny model/pojemność ogniwa (np. czy
+zwykłe LIR2032 ~40mAh wystarczy, czy potrzeba supercapa o innej charakterystyce) — wciąż
+otwarte, patrz "Otwarte tematy".</p>
+<p><strong>Co dokładnie wisi na LDO1 — zdecydowane 2026-07-24, patrz 0.3</strong>: mechanizm BACKUP+LDO1
+opisany wyżej jest ustalony i pewny niezależnie od tego, co go konsumuje downstream. Poniżej
+obie opcje, które były rozważane, z jasnym wskazaniem, która została wybrana:</p>
+<ul>
+<li><strong>Opcja A — RTC wbudowany w V3S. WYBRANA (decyzja 2026-07-24): niższy koszt (zero
+  dodatkowego chipu w BOM) i mniej routingu (brak dodatkowej magistrali/drop I2C, brak
+  osobnego footprintu MSOP-8).</strong> V3S ma wewnętrzny RTC (sekcja 4.12 datasheetu Allwinner,
+  rejestr bazowy <code>0x01c20400</code>): 30-bitowy licznik kalendarza YY-MM-DD/HH-MM-SS z generatorem
+  lat przestępnych, alarm ogólny + tygodniowy, 8×32-bit rejestrów General Purpose z retencją
+  gdy <code>VDD_RTC &gt; 1.0V</code>. Cytat z datasheetu: <em>"The unit can be operated by the backup battery
+  while the system power is off."</em></li>
+<li><strong>Zasilanie — uwaga o niespójności w datasheecie Allwinner</strong>: proza sekcji 4.12 datasheetu
+    nazywa niezależny pin zasilania "RTC_VIO", ale <strong>czysta tabela pinów w sekcji 3.3</strong>
+    ("Table 3-3. Detailed Pin Description") jest jednoznaczna i inna — i to jej ufamy, nie
+    niechlujnej prozie:<ul>
+<li><strong>VCC-RTC</strong> (ball 98): opis "<strong>RTC Power Supply</strong>", typ P (zasilanie). To jest
+  prawdziwy, niezależny pin zasilania RTC. Abs. max -0.3…3.6V, zalecane <strong>3.0V min /
+  3.3V typ / 3.6V max</strong>.</li>
+<li><strong>RTC-VIO</strong> (ball 97): opis "<strong>Internal LDO Output Bypass</strong>", typ P. To NIE jest
+  wejście na baterię backup — to wyprowadzenie wewnętrznego LDO (regulowanego rejestrem
+  <code>VDD_RTC_REG</code>, 0.7-1.4V) wyłącznie pod kondensator odsprzęgający do masy.</li>
+</ul>
+</li>
+<li>VCC-RTC pasuje 1:1 do LDO1 AXP209 strapowanego na 3.3V.</li>
+<li>Kwarc: X32KIN/X32KOUT (ball 96/95, typ AI/AO), zewnętrzny 32.768kHz dla dokładności.
+    Driver ma fallback na wewnętrzny oscylator RC (<code>rc_osc_rate = 32000</code>) z automatycznym
+    przełączaniem (<code>has_auto_swt</code>), gdyby kwarca nie było — RTC "działa" nawet bez niego,
+    tylko mniej dokładnie.</li>
+<li>Mainline: <code>drivers/rtc/rtc-sun6i.c</code>, <code>compatible = "allwinner,sun8i-v3-rtc"</code> —
+    zweryfikowane dokładnie na tagu <code>v6.12</code> (realna baza projektu, patrz Dodatek "Migracja
+    kernela"), pełny, kompletny driver (<code>sun6i_rtc_probe()</code>, obsługa alarmu/przerwań).</li>
+<li><strong>Pobór w trybie backup</strong>: brak w datasheecie Allwinner tabeli poboru prądu (nie
+    publikują takich liczb). Znaleziony realny raport z listy mailingowej linux-sunxi dla
+    <strong>A20</strong> (ten sam rdzeń IP RTC co w rodzinie V3/V3s/S3, więc rozsądne przybliżenie, <strong>nie
+    zweryfikowana specyfikacja dla samego V3S</strong>): przy pełnym wyłączeniu zasilania pobór z
+    VCC-RTC/baterii to <strong>~25-30µA</strong>.</li>
+<li>Koszt: <strong>zero dodatkowego BOM</strong> poza kwarcem, który i tak byłby potrzebny niezależnie od
+    wyboru (patrz opcja B).</li>
+<li><strong>Opcja B — MCP79410-I/MS. ROZWAŻONA, NIEUŻYTA (patrz decyzja 2026-07-24 wyżej)</strong> —
+  udokumentowana tu w całości jako alternatywa na przyszłość, gdyby operacyjnie okazało się
+  potrzebne dłuższe podtrzymanie RTC bez ładowania niż daje wbudowany RTC V3S (patrz
+  porównanie poniżej). (Microchip, rodzina MCP794xx) — ten sam układ jest już użyty w
+  firmware węzłów czujnikowych MPSWP tego projektu (<code>wsc_mcp79410_write_time</code>), więc
+  reużywamy istniejącą wiedzę/protokół. Sprawdzone w datasheecie Microchip DS20002266J:</li>
+<li>VCC: 1.8-5.5V (wersja <code>-I</code> = Industrial, -40…+85°C — pasuje do terminala polowego).
+    Podłączenie: LDO1 → pin <strong>VCC</strong> MCP79410 (nie VBAT!). Pin <strong>VBAT</strong> MCP79410 spiąć do
+    masy (sam datasheet MCP79410 tak zaleca, gdy nie używa się jego własnego backupu — bo w
+    tej architekturze to LDO1/BACKUP AXP209 pełni funkcję zasilania podtrzymującego, nie
+    osobna bateria na VBAT MCP79410).</li>
+<li>VBAT (backup): 1.3-5.5V, osobny pin, tylko podtrzymanie oscylatora/rejestrów
+    (<strong>~0.85-1.2µA</strong>), <strong>bez obsługi I2C</strong> na tym pinie — nieużywany w tej architekturze
+    (patrz wyżej).</li>
+<li>Adresy I2C: <code>0x6F</code> (RTCC/SRAM/rejestry czasu), <code>0x57</code> (EEPROM 1Kbit) — brak konfliktu z
+    AXP209 (<code>0x34</code>) ani TSC2007 (<code>0x48/0x49</code>).</li>
+<li>Kwarc 32.768kHz <strong>musi mieć load capacitance 6-9pF</strong> — kwarce 12.5pF datasheet wprost
+    odradza. Standardowy layout: krótkie ścieżki, guard-ring. Ten sam typ/koszt komponentu,
+    który i tak byłby potrzebny dla wbudowanego RTC V3S (opcja A) — nie jest to różnica
+    kosztowa między opcjami, tylko dodatkowy chip + jego własny footprint.</li>
+<li>Pakiet MSOP-8, nic egzotycznego w dostępności.</li>
+<li>Mainline: rodzina "z EEPROM" (<code>mcp7941x</code>, w odróżnieniu od <code>mcp7940x</code> bez EEPROM), w
+    pełni obsługiwana przez uniwersalny driver <code>drivers/rtc/rtc-ds1307.c</code>: DT compatible
+    <code>"microchip,mcp7941x"</code>, pełna obsługa alarmu/wybudzania (<code>mcp794xx_irq</code>,
+    <code>mcp794xx_rtc_ops</code>), battery-backed SRAM wystawiane jako <strong>NVMEM</strong>.</li>
+<li>Jedyny scenariusz, w którym miałby sens inny chip zamiast MCP79410: potrzeba dokładności
+    bez kalibracji (np. DS3231 z TCXO ±2ppm vs zwykły kwarc + trim w MCP79410 rzędu
+    dziesiątek ppm) — nieistotne dla terminala polowego, który i tak ma okazję
+    zsynchronizować czas przy dokowaniu/ładowaniu.</li>
+<li><strong>Porównanie decydujące</strong> (to samo ogniwo LIR2032 na pinie BACKUP obsługuje obie opcje —
+  różni się tylko czas podtrzymania): wbudowany RTC V3S (~25-30µA, tygodnie/dwa miesiące
+  podtrzymania na małym ogniwie ~40mAh) vs MCP79410 (~1µA, wiele lat podtrzymania na tym
+  samym ogniwie).</li>
+<li><strong>Zdecydowane 2026-07-24</strong>: wbudowany RTC V3S, zasadą "niższy koszt, mniej routingu" —
+  patrz decyzja 0.3. Pytanie operacyjne z notatnika ("jak długo terminal może leżeć bez
+  ładowania?") pozostaje więc rozstrzygnięte na "wystarczająco krótko, że tygodnie/miesiące
+  podtrzymania na LIR2032 są akceptowalne" — jeśli w praktyce (np. sezonowe magazynowanie)
+  okaże się to niewystarczające, MCP79410 (opcja B wyżej) zostaje udokumentowany jako gotowa
+  do wdrożenia ścieżka odwrotu, elektrycznie kompatybilna z tym samym LDO1.</li>
+</ul>
+<p><strong>Analiza (nie decyzja): rozważana zamiana LIR2032 → MS621FE-FL11E (2026-07-30)</strong></p>
+<p>Rozważana zamiana ogniwa BACKUP z LIR2032 (20mm, w uchwycie) na <strong>MS621FE-FL11E</strong> (Seiko
+Instruments, doładowywalne Li/MnO2, SMD 6.8mm × 2.1mm) — motywacja to najpewniej rozmiar/montaż
+(SMD zamiast uchwytu na ogniwo guzikowe), nie chemia czy bezpieczeństwo ładowania.</p>
+<p>Dane z datasheetu MS621FE-FL11E (zweryfikowane, nie z pamięci):
+- Pojemność nominalna: <strong>5.5 mAh</strong> (vs ~40mAh przyjęte dla LIR2032 — ok. <strong>7.3× mniej</strong>).
+- Napięcie nominalne: 3.0V. Zalecane napięcie ładowania: 3.1V (zakres 2.8-3.3V).
+- Max prąd ładowania: <strong>0.5mA</strong> przy napięciu ogniwa ~3.1V (rośnie przy głębszym rozładowaniu,
+  do 10mA przy 0V); standardowy/nominalny prąd ładowania rzędu <strong>15µA</strong>.
+- AXP209 domyślnie ładuje BACKUP prądem <strong>200µA</strong> do target <strong>3.0V</strong> (<code>REG35H</code>, patrz wyżej) —
+  mieści się w max 0.5mA specyfikacji MS621FE-FL11E, więc <strong>elektrycznie kompatybilne bez zmian
+  rejestrów</strong>, ten sam argument bezpieczeństwa co przy LIR2032 (ogniwo doładowywalne, więc
+  domyślne ładowanie AXP209 nie jest zagrożeniem).</p>
+<p>Obliczenie czasu podtrzymania (przy poborze wbudowanego RTC V3S ~25-30µA przyjętym wyżej —
+szacunek zapożyczony z A20, <strong>niezweryfikowany wprost dla V3S</strong>, więc obie liczby niżej mają tę
+samą niepewność wejściową):
+- LIR2032 (~40mAh): 40000µAh / 27.5µA ≈ 1454h ≈ <strong>~60 dni (~2 miesiące)</strong>.
+- MS621FE-FL11E (5.5mAh): 5500µAh / 27.5µA ≈ 200h ≈ <strong>~8 dni (~tydzień)</strong>.</p>
+<p>Spadek czasu podtrzymania: <strong>~7.3×</strong>, wprost proporcjonalny do stosunku pojemności (pobór RTC
+nie zależy od wybranego ogniwa, tylko od tego, co konsumuje LDO1).</p>
+<p><strong>Wniosek:</strong> MS621FE-FL11E jest elektrycznie bezpiecznym zamiennikiem (kompatybilny z domyślnym
+ładowaniem AXP209), ale realny czas przetrwania RTC bez zasilania głównego skraca się z ~2
+miesięcy do ~1 tygodnia. Akceptowalne tylko jeśli terminal realnie nie leży bez ładowania dłużej
+niż pojedyncze dni — w przeciwnym razie LIR2032 (albo, przy jeszcze dłuższym wymaganiu,
+MCP79410 z opcji B wyżej) pozostaje lepszym wyborem. <strong>Status: analiza, nie zmiana decyzji</strong> —
+LIR2032 wciąż jest wybranym ogniwem (patrz "Decyzja: LIR2032" wyżej i lista decyzji, poz. 5);
+MS621FE-FL11E udokumentowany tu jako rozważana alternatywa pod kątem rozmiaru/footprintu,
+kosztem czasu podtrzymania, do rozstrzygnięcia dopiero razem z wyborem obudowy/montażu.</p>
+<p><strong>TODO przy bringupie (kernel/DT)</strong> — dla wybranej opcji A (wbudowany RTC V3S):
+- potwierdzić, że <code>CONFIG_RTC_DRV_SUNXI</code>/<code>rtc-sun6i</code> jest włączone w konfiguracji jądra
+  Buildroot (<code>buildroot-mainline</code>),
+- rozważyć <code>CONFIG_RTC_HCTOSYS</code>, żeby zegar systemowy ustawiał się automatycznie z RTC przy
+  boocie,
+- węzeł DT <code>compatible = "allwinner,sun8i-v3-rtc"</code> — potwierdzić obecność/poprawność w DT
+  tej płyty.</p>
+<p>Gdyby w przyszłości padła decyzja o dodaniu MCP79410 (opcja B wyżej), dodatkowe TODO:
+<code>CONFIG_RTC_DRV_DS1307=y</code>, węzeł DT <code>compatible = "microchip,mcp7941x";</code> pod adresem <code>0x6f</code>.</p>
+<h3 id="13-zasilanie-zewnetrzne-tylko-z-acin-vbus-wyacznie-do-wykrywania-kabla-usb-decyzja-01">1.3 Zasilanie zewnętrzne tylko z ACIN; VBUS wyłącznie do wykrywania kabla USB (decyzja 0.1)<a class="headerlink" href="#13-zasilanie-zewnetrzne-tylko-z-acin-vbus-wyacznie-do-wykrywania-kabla-usb-decyzja-01" title="Permanent link">&para;</a></h3>
+<ul>
+<li>ACIN to wejście dla zasilacza/ładowarki "systemowej" (tu: buck 24V→5V z sekcji 2). <strong>System
+  jest zasilany i ładowany wyłącznie z ACIN</strong> — VBUS AXP209 nie zasila systemu ani nie ładuje
+  baterii (<code>N_VBUSEN</code> nieaktywny, power-path VBUS wyłączony; <code>PWR_FLAG</code>/<code>+VUSB</code> z obecnego
+  szkicu do usunięcia z sieci ACIN/ładowania przy rysowaniu na czysto). To odrzuca wariant z
+  notatnika 2026-07-19, w którym PMIC miał arbitrażować ACIN/VBUS/baterię jak Intelligent
+  Power Select w telefonie (patrz historia decyzji 0.1).</li>
+<li><strong>VBUS pozostaje jednak fizycznie podłączone do AXP209 — wyłącznie jako sygnał wykrywania
+  obecności kabla USB</strong> (decyzja 2026-07-24, rozstrzygająca sprzeczność 0.1). AXP209 monitoruje
+  napięcie na VBUS niezależnie od stanu <code>N_VBUSEN</code> i generuje zdarzenie insert/remove przez
+  ten sam mechanizm przerwań co PEK (pkt. 1.4/1.6) — więc firmware/aplikacja może wiedzieć,
+  że serwisant podłączył kabel debug, bez żadnego dodatkowego układu detekcji i bez oddawania
+  VBUS jakiejkolwiek roli zasilającej. Zero napięcia z VBUS trafia do systemu ani do
+  ładowania baterii — to czysto sygnałowe wykorzystanie tego pinu.</li>
+<li>Port USB opisany w punkcie 9 (debug/FEL) niesie więc: D+/D-/GND (dane/OTG device-only) +
+  VBUS doprowadzone do AXP209 tylko po sygnał obecności kabla, jak wyżej. To wciąż eliminuje
+  pętlę powrotną, która w obecnym szkicu WIP wiązała VBUS z <code>+VUSB</code> w sposób zasilający.</li>
+</ul>
+<h3 id="14-przycisk-zasilania-pwron-pek">1.4 Przycisk zasilania (PWRON / PEK)<a class="headerlink" href="#14-przycisk-zasilania-pwron-pek" title="Permanent link">&para;</a></h3>
+<p>AXP209 ma sprzętową funkcję na pinie <strong>PWRON</strong> (nazwa pinu w datasheecie), funkcjonalnie
+nazywaną <strong>PEK</strong> (Power Enable Key) w mainline — zwykły przycisk NO do GND, debounce robi
+układ w krzemie, nie trzeba RC na płytce. Rejestrowo konfigurowalne czasy power-on/power-off
+pokrywają cały scenariusz "jak w telefonie":</p>
+<ul>
+<li><strong>Boot z wyłączonego stanu</strong>: system martwy → przytrzymanie PWRON dłużej niż skonfigurowany
+  próg (typowo 1-3s, rejestr) → PMIC sam włącza szyny DCDC → boot.</li>
+<li><strong>Krótkie/długie przyciśnięcie w działającym systemie</strong>: PWRON generuje przerwania na
+  zbocze wciśnięcia/puszczenia. W Linuksie: <code>axp20x-pek</code> (<code>drivers/input/misc/axp20x-pek.c</code>,
+  input driver, część <code>drivers/mfd/axp20x.c</code> MFD) → zwykłe zdarzenie <code>KEY_POWER</code> w
+  <code>/dev/input/eventX</code>. <strong>W pełni wspierane mainline</strong> — nie trzeba własnej logiki
+  power-button w firmware na poziomie kernela. <strong>Rozróżnienie krótkie vs długie to jednak
+  zadanie userspace'u</strong> (mierzysz czas między press/release z evdev) — projekt jest na
+  Buildroot bez systemd, więc potrzebny mały fragment kodu w aplikacji (lub osobny daemon)
+  czytający ten event: krótkie = wygaszenie ekranu/wybudzenie, długie (np. &gt;2s) =
+  zainicjowanie czystego <code>poweroff</code>. Prościej: kiosk app łapie <code>KEY_POWER</code> bezpośrednio z
+  evdev, tak jak już robi to z touchem.</li>
+<li><strong>Twardy wyłącznik awaryjny</strong>: osobny rejestr PMIC konfiguruje czas wymuszonego odcięcia
+  zasilania (typowo 4-10s), niezależny od softu — działa nawet gdy system się zawiesi.</li>
+</ul>
+<p><strong>Zastrzeżenie (wciąż otwarte, patrz "Otwarte tematy")</strong>: prawdziwy "sleep" jak w telefonie
+(błyskawiczne wybudzenie, RAM w self-refresh) wymaga wsparcia suspend-to-RAM w mainline'owym
+jądrze sun8i-v3s, co bywa niepewne dla tego SoC — nie zweryfikowane w żadnym z dwóch
+dokumentów źródłowych. Na start: krótkie przyciśnięcie = wygaszenie LCD/podświetlenia (bez
+ryzyka), długie = pełne kontrolowane wyłączenie przez PMIC.</p>
+<h3 id="15-axp203-vs-axp209-dlaczego-axp209-nie-inny-pmic-z-tej-rodziny">1.5 AXP203 vs AXP209 — dlaczego AXP209, nie inny PMIC z tej rodziny<a class="headerlink" href="#15-axp203-vs-axp209-dlaczego-axp209-nie-inny-pmic-z-tej-rodziny" title="Permanent link">&para;</a></h3>
+<p>Sprawdzone bezpośrednio w datasheetach i źródłach jądra Linux (nie z pamięci): sprzętowo
+AXP203 i AXP209 to niemal bliźniacze układy — ten sam pakiet QFN-48-EP 6×6mm, ta sama
+architektura (2× DCDC buck, 5× LDO, 4× GPIO, 12-bit ADC, coulomb counter, ładowanie baterii
+backup, IPS z 3 wejściami adapter/USB/bateria), zgodna mapa rejestrów.</p>
+<p><strong>Decydująca różnica</strong>: mainline Linux (<code>drivers/mfd/axp20x-i2c.c</code>) wspiera AXP202 i AXP209
+(<code>x-powers,axp202</code> / <code>x-powers,axp209</code>) — <strong>AXP203 nie jest tam wspierany wcale</strong>. Bez tego:
+brak gotowego drivera regulatorów, ADC/baterii, i <strong>brak drivera <code>axp20x-pek</code> od przycisku
+power</strong> opisanego w pkt. 1.4.</p>
+<p><strong>Decyzja: AXP209</strong>, nie AXP203. Ten sam footprint/architektura, zero pracy nad driverami w
+kernelu. AXP203 miałby sens tylko przy wyraźnej przewadze kosztowej/dostępności i gotowości
+samodzielnie dopisać wsparcie w jądrze.</p>
+<h3 id="16-mainline-linux-podsumowanie-axp209">1.6 Mainline Linux — podsumowanie AXP209<a class="headerlink" href="#16-mainline-linux-podsumowanie-axp209" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Funkcja</th>
+<th>Driver</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2C MFD core</td>
+<td><code>drivers/mfd/axp20x-i2c.c</code> + <code>drivers/mfd/axp20x-core.c</code></td>
+<td>mainline, dojrzały</td>
+</tr>
+<tr>
+<td>Regulatory (DCDC2/3, LDO1-4)</td>
+<td><code>drivers/regulator/axp20x-regulator.c</code></td>
+<td>mainline</td>
+</tr>
+<tr>
+<td>Power button (PWRON/PEK)</td>
+<td><code>drivers/input/misc/axp20x-pek.c</code></td>
+<td>mainline</td>
+</tr>
+<tr>
+<td>ADC (bateria, ACIN, temperatura, GPIO ADC)</td>
+<td><code>drivers/iio/adc/axp20x_adc.c</code></td>
+<td>mainline (IIO)</td>
+</tr>
+<tr>
+<td>power_supply (battery/ac/usb)</td>
+<td><code>drivers/power/supply/axp20x_*.c</code></td>
+<td>mainline — dokładnie te</td>
+</tr>
+<tr>
+<td>nody, które <code>core/include/csh/power_info.h</code> już czyta</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td><code>drivers/gpio/gpio-axp209.c</code> (część mfd)</td>
+<td>mainline</td>
+</tr>
+</tbody>
+</table>
+<p>Cały AXP209 jest jednym z najlepiej wspieranych PMIC-ów w mainline (rodzina sunxi/A20 go
+używa od lat) — brak ryzyka na tej liście.</p>
+<hr />
+<h2 id="2-zasilanie-terminala-8-3240-v-5-v-acin">2. Zasilanie terminala 8-32(40) V → 5 V (ACIN)<a class="headerlink" href="#2-zasilanie-terminala-8-3240-v-5-v-acin" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Złącze: M12, 5-pin, PWR + CAN łącznie</strong> (decyzja podjęta, pinout wewnętrzny, ostateczny):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Sygnał</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>VCC (8-40V)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CAN_H</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CAN_L</td>
+</tr>
+<tr>
+<td>5</td>
+<td>EARTH/PE</td>
+</tr>
+</tbody>
+</table>
+<p>Jedno złącze niesie zarówno zasilanie, jak i magistralę CAN, zamiast dwóch osobnych złączy.
+  Brak osobnego pinu CAN_GND — CAN_H/CAN_L referencjonują tę samą masę (pin 2), co dodatkowo
+  wzmacnia zasadność nieizolowanego transceivera CAN z sekcji 5 (wspólna masa jest tu wymuszona
+  przez samo złącze, nie tylko przez wybór projektowy).
+  <strong>EARTH/PE (pin 5) to osobny sygnał od GND (pin 2)</strong> — nie łączyć ich bezpośrednio na PCB.
+  Standardowa praktyka: PE idzie do obudowy/masy ochronnej (chassis), a połączenie z masą
+  sygnałową/zasilającą PCB — jeśli w ogóle potrzebne — tylko w jednym punkcie (np. przez
+  kondensator/warystor albo bezpośrednio przy złączu), żeby uniknąć pętli masy między obudową
+  a elektroniką. Do ustalenia przy layoucie, czy PE w ogóle musi się stykać z GND obwodu, czy
+  zostaje wyłącznie na obudowie.
+- <strong>Przetwornica buck 24V(8-40V)→5V: TPS54360B</strong> (decyzja podjęta) — TI, wejście 4.5–60 V, do
+  3.5 A, sync buck, dojrzała, dużo referencyjnych projektów, dostępna u DigiKey/Mouser/LCSC,
+  spory zapas ponad 40 V na transienty bez dodatkowego stopnia ochrony napięciowej.
+  (Kontekst z fazy koncepcyjnej: realne szyny przemysłowe 24V bywają specyfikowane szerzej
+  niż nominał, typowo 18-32V + transienty wyżej — stąd dobór z zapasem na Vin_max, nie na
+  "24V nominalnie".)
+- <strong>Ochrona wejścia</strong> (rekomendacja, nie ma tego jeszcze w brief): dioda/ideal-diode lub
+  P-MOSFET do ochrony przed odwrotną polaryzacją, TVS (np. SMBJ36A dobrany pod 40 V roboczych
+  + margines na load-dump jeśli źródłem może być instalacja pojazdowa), bezpiecznik/PTC
+  szeregowo. To samo podejście "TVS + pulseproof" co już zaplanowane dla CAN (pkt. 5) powinno
+  objąć też wejście zasilania — ryzyko transientów jest tu większe niż na samej magistrali CAN.
+  Rozważyć też filtrację/ferryt na wejściu przetwornicy, skoro 24V dzieli złącze z przewodem
+  CAN (to samo złącze M12, pkt. wyżej) — żeby szum przełączania buck nie wracał na magistralę.
+- <strong>Pomiar napięcia wejściowego przez AXP209 GPIO ADC</strong>: GPIO0/GPIO1 AXP209 mogą pracować jako
+  wejścia ADC 12-bit (<code>REG85H</code> ustawia zakres wejściowy, rząd wielkości ok. 0.7–2.8 V — <strong>do
+  zweryfikowania dokładnych progów w datasheet przy projektowaniu dzielnika</strong>, nie zakładać
+  na pamięć). Dzielnik rezystorowy z 8-40 V trzeba przeskalować w dół do tego okna, z
+  zapasem na górny limit 40 V (nie na nominalne 24 V!). W mainline eksponowane przez
+  <code>drivers/iio/adc/axp20x_adc.c</code> jako kanał IIO — proste odczytanie z userspace
+  (<code>/sys/bus/iio/devices/iio:deviceX/in_voltageY_raw</code>), bez potrzeby własnego sterownika.</p>
+<hr />
+<h2 id="3-sy8088-ddr-pt4101-podswietlenie-led">3. SY8088 (DDR) + PT4101 (podświetlenie LED)<a class="headerlink" href="#3-sy8088-ddr-pt4101-podswietlenie-led" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>SY8088AAC z IPSOUT → +1.8 V DDR</strong>: zgodne z dobrą praktyką V3S (DDR wymaga solidnego,
+  osobnego od reszty cyfrowej trackingu zasilania) — Silergy SY8088 to sync buck do 1.2 A/3 A
+  (wariant zależny od sufiksu), sprawdzony wybór, używany też w referencyjnych projektach V3S
+  (np. FunKey S). Brak potrzeby sterownika — to zwykły fixed-output buck, w DT reprezentowany
+  jako <code>regulator-fixed</code> bez żadnej kontroli software'owej.</li>
+<li><strong>PT4101 — driver LED backlight (boost, białe LED)</strong>: EN pin steruje PWM bezpośrednio
+  (chip włącza/wyłącza wyjście na poziomie EN, typowe dla tej klasy driverów). Rekomendacje:</li>
+<li>Wyprowadzić EN z <strong>PWM0 (pin PB4)</strong> — jedyny kanał PWM użyty w tym projekcie (PWM1/PB5
+    jest zajęty pod przerwanie AXP209, zob. "Przerwania (EINT) i magistrale I2C" niżej) —
+    przez prosty tranzystor bufor jeśli poziomy logiczne wymagają (PT4101 EN zwykle akceptuje
+    3.3V CMOS bezpośrednio — do potwierdzenia w konkretnym datasheet wariancie).</li>
+<li>Częstotliwość PWM: 200 Hz–1 kHz to typowy zakres dla tej rodziny driverów przy
+    dimming-przez-EN; poniżej ~200 Hz ryzyko widocznego migotania, zbyt wysoko (&gt;kilka kHz)
+    driver może nie nadążać z narastaniem prądu cewki przy krótkich duty cycle. Docelową
+    wartość dobrać eksperymentalnie na prototypie.</li>
+<li>W mainline: żaden dedykowany driver nie jest potrzebny — to klasyczny <code>pwm-backlight</code>
+    (DT: <code>compatible = "pwm-backlight"</code>, <code>pwms = &lt;&amp;pwm0 ...&gt;</code>), już standardowa, dojrzała
+    ścieżka w jądrze.</li>
+<li>Dobrać PT4101 pod konkretny string LED panelu (napięcie/prąd LED z datasheet panelu 5"/7"
+    — typowe podświetlenia 5-7" to 4-6 LED w serii, Vf łącznie ~16-24V, prąd ~15-20 mA/gałąź;
+    PT4101 (boost) musi pokrywać ten zakres wyjściowy z wejścia 3.3V/5V — potwierdzić przy
+    wyborze konkretnego panelu, patrz sekcja 4).</li>
+</ul>
+<hr />
+<h2 id="4-wyswietlacz-lcd-57-800480-dotyk-rezystancyjny-i2c-klawisze-lradc">4. Wyświetlacz LCD 5"/7" 800×480, dotyk rezystancyjny I2C, klawisze LRADC<a class="headerlink" href="#4-wyswietlacz-lcd-57-800480-dotyk-rezystancyjny-i2c-klawisze-lradc" title="Permanent link">&para;</a></h2>
+<h3 id="41-panel">4.1 Panel<a class="headerlink" href="#41-panel" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Decyzja: 5"</strong> (panel już posiadany). Rozdzielczość 800×480, pinout złącza 40-pin FPC
+  zgodny z panelem już używanym i zweryfikowanym na dev-boardzie: <strong>BL050S061-17 /
+  T050SWV012T</strong> (zob. <code>core/include/csh/config.h</code>) — gotowy, zweryfikowany punkt startowy,
+  routing złącza LCD może iść wprost pod ten model.</li>
+<li>Gdyby w przyszłości pojawiła się potrzeba 7" (inna obudowa, większe cele dotykowe pod
+  rękawice robocze): <strong>pinout FPC innego panelu (np. rodziny Innolux AT070TN9x) różni się</strong> od
+  BL050S061-17 nawet przy tej samej rozdzielczości 800×480 — to osobna rewizja złącza LCD, nie
+  coś do przewidzenia "na zapas" jednym uniwersalnym footprintem. Pełne porównanie
+  40-pin/RGB666 (obecny panel) vs 50-pin/RGB888 (rodzina AT070TN9x) — patrz "Dodatek: panel
+  7" (40-pin vs 50-pin)" na końcu tego dokumentu; decyzja 5" powyżej czyni to porównanie na
+  razie odłożonym, nie blokującym.</li>
+<li>Sterownik obrazu: DE2 (Display Engine 2.0, jeden TCON, wyjście RGB) — <strong>mainline od kernela
+  4.13+</strong> (<code>sun8i-v3s-display-engine</code>, <code>sun8i-v3s-tcon</code>), potwierdzone też praktycznie: obecny
+  projekt już renderuje przez <code>/dev/fb0</code> na kernelu mainline 6.12.95 LTS na rzeczywistym
+  sprzęcie (zob. <code>firmware/CanSensorHub-v3s/README.md</code>). Zero ryzyka na tej pozycji. Historia
+  migracji na ten kernel (z forka 5.2.y) i wszystko, co się przy tym wydarzyło — patrz
+  "Dodatek: migracja kernela 5.2.y → 6.12.95 LTS" na końcu tego dokumentu.</li>
+</ul>
+<h3 id="42-dotyk-rezystancyjny-przez-i2c">4.2 Dotyk rezystancyjny przez I2C<a class="headerlink" href="#42-dotyk-rezystancyjny-przez-i2c" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rekomendowany kontroler: <strong>TSC2007</strong> (TI) — 4-drutowy rezystancyjny, I2C, 12-bit ADC.
+  <strong>Mainline</strong>: <code>drivers/input/touchscreen/tsc2007.c</code> + <code>Documentation/devicetree/bindings/
+  input/touchscreen/ti,tsc2007.yaml</code>, dojrzały, prosty DT node (<code>compatible =
+  "ti,tsc2007"</code>). Aplikacja <code>CanSensorHub-v3s</code> już ma własny raw-evdev reader
+  (<code>app/src/evdev_touch.c</code>) + kalibrację 4-punktową w runtime (<code>app/src/touch_calib.h</code>) — nie
+  wymaga zmian po stronie firmware poza device-tree.</li>
+<li><strong>To inny chip niż na obecnej płycie deweloperskiej LicheePi Zero</strong> — tamta używa <strong>NS2009</strong>
+  (też rezystancyjny, I2C), dla którego sterownik musiał zostać ręcznie sportowany do
+  współczesnego API kernela, bo mainline nigdy nie scalił samego pliku drivera (patrz
+  "Dodatek: migracja kernela", punkt o NS2009). To, że rezystancyjny dotyk po I2C w ogóle
+  dobrze działa na tym SoC (potwierdzone na sprzęcie z NS2009 na LicheePi Zero), daje dodatkową
+  pewność co do wyboru TSC2007 na nowej płycie terminala — sama kategoria rozwiązania
+  (rezystancyjny + I2C + evdev + kalibracja w runtime) jest już zweryfikowana praktycznie,
+  zmienia się tylko konkretny chip (TSC2007 ma gotowy driver w mainline, NS2009 nie miał).</li>
+<li><strong>Wspólna magistrala I2C z AXP209</strong> (TWI1, zob. "Przerwania (EINT) i magistrale I2C" niżej) —
+  brak konfliktu adresowego (AXP209 domyślnie 0x34, TSC2007 domyślnie 0x48/0x49), a
+  konsolidacja na jedną magistralę uwalnia 2 dodatkowe piny EINT na przyszłość. Kompromis: zawis
+  jednego urządzenia na wspólnym I2C teoretycznie może chwilowo zablokować drugie — patrz
+  omówienie i mitygacja w sekcji EINT/I2C.</li>
+<li>Przerwanie dotyku (nPENIRQ): przypisane do PB3 — patrz tabela alokacji.</li>
+<li>Alternatywa, gdyby TSC2007 był trudny do zdobycia: ADS7846/XPT2046 (SPI, nie I2C — <strong>niezgodne
+  z wymaganiem I2C</strong>, pomijamy) lub STMPE811 (I2C, ale to bardziej "touch controller +
+  GPIO expander", overkill tutaj). TSC2007 pozostaje pierwszym wyborem.</li>
+</ul>
+<h3 id="43-klawisze-funkcyjne-przez-lradc">4.3 Klawisze funkcyjne przez LRADC<a class="headerlink" href="#43-klawisze-funkcyjne-przez-lradc" title="Permanent link">&para;</a></h3>
+<ul>
+<li>V3S ma <strong>LRADC</strong> (<code>allwinner,sun4i-a10-lradc-keys</code>, mainline <code>drivers/input/keyboard/
+  sun4i-lradc-keys.c</code>), sprawdzone na LicheePi Zero i podobnych płytkach. Zasada: drabinka
+  rezystorowa na jednym kanale koduje który klawisz wciśnięty jako poziom napięcia,
+  każdy klawisz to sub-node DT (<code>label</code>, <code>linux,code</code>, <code>channel</code>, <code>voltage</code>).</li>
+<li><strong>Ograniczenie do zaakceptowania świadomie</strong>: drabinka rezystorowa na jednym kanale
+  wykrywa <strong>jedno naciśnięcie naraz</strong> — nie nadaje się do kombinacji klawiszy (np.
+  Shift+F1) ani do wykrywania diagonali jak w D-pad. Dla "klawiszy funkcyjnych" (F1-F5,
+  soft-keys) to zwykle akceptowalne (obsługa jednym palcem, jak na urządzeniu z
+  ekranem dotykowym jako głównym interfejsem). Jeśli jakikolwiek klawisz musi działać
+  jednocześnie z innym (np. modyfikator), przenieść <strong>ten konkretny</strong> klawisz na zwykłe
+  GPIO+EINT zamiast LRADC.</li>
+<li>Do potwierdzenia w layout: ile kanałów LRADC V3S faktycznie wyprowadza w tym pakiecie
+  (potwierdzony na pewno LRADC0 — drugi kanał, jeśli obecny, podwaja budżet klawiszy per
+  drabinka; zweryfikować w <code>doc/V3S_CDR_STD_V1_0_20150514.pdf</code> przy przydziale pinów, nie
+  zakładać z pamięci).</li>
+</ul>
+<hr />
+<h2 id="5-can-20b-rozszerzalne-do-can-fd-mcp2518fd-transceiver">5. CAN 2.0B (rozszerzalne do CAN-FD) — MCP2518FD + transceiver<a class="headerlink" href="#5-can-20b-rozszerzalne-do-can-fd-mcp2518fd-transceiver" title="Permanent link">&para;</a></h2>
+<h3 id="51-kontroler-i-transceiver">5.1 Kontroler i transceiver<a class="headerlink" href="#51-kontroler-i-transceiver" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>MCP2518FD</strong> (SPI CAN-FD controller) — <strong>mainline</strong>: <code>drivers/net/can/spi/mcp251xfd/</code>
+  (<code>compatible = "microchip,mcp2518fd"</code>), dojrzały, używany szeroko (Raspberry Pi CAN-FD
+  HATy, Jetson, itd.). DT wymaga m.in. <code>spi-max-frequency</code>, <code>interrupts</code>, <code>microchip,osc-freq</code>
+  dopasowanego do rzeczywistego kwarcu (typowo 20 MHz albo 40 MHz).</li>
+<li><strong>Transceiver: ATA6561-GAQW-N</strong> (decyzja potwierdzona 2026-07-24, rozstrzyga sprzeczność
+  0.2) — nieizolowany, zgodny ISO 11898-2/-5, ma pin <strong>STBY</strong> (aktywny nisko = tryb
+  normalny), zasilany logicznie z VIO (podłączyć do 3.3V V3S, nie do 5V) — poziomy TXD/RXD/
+  STBY dopasowują się automatycznie do VIO. Wymóg na transceiver złagodzony przy tej decyzji:
+  wystarczy wsparcie klasycznego CAN 2.0B, z ewentualnym częściowym wsparciem CAN FD jako
+  bonusem, nie twardym wymogiem — więc <strong>nie ma potrzeby wymiany na dedykowaną rodzinę
+  "FD-rated" (ATA6563 i podobne)</strong>, o czym mówiła wcześniejsza analiza koncepcyjna (notatnik
+  2026-07-19, patrz historia w 0.2). Jeśli magistrala kiedyś realnie przejdzie na CAN FD,
+  dobór transceivera pod tamtą przepustowość będzie osobną decyzją w tamtym momencie.</li>
+</ul>
+<h3 id="52-izolowany-czy-nieizolowany-transceiver-zaprzeciw">5.2 Izolowany czy nieizolowany transceiver — za/przeciw<a class="headerlink" href="#52-izolowany-czy-nieizolowany-transceiver-zaprzeciw" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Nieizolowany (ATA6561, jak zaplanowano)</th>
+<th>Izolowany (np. ISO1042, ADM3054 + izolowane 5V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zalety</td>
+<td>prosto, tanio, mało miejsca na PCB, niski pobór, transceiver już auto-grade (odporny na transienty magistrali)</td>
+<td>odcina masę hosta od masy magistrali CAN — chroni przed prądami wyrównawczymi i skokami potencjału masy przy długich wiązkach/różnych sekcjach pojazdu</td>
+</tr>
+<tr>
+<td>Wady</td>
+<td>brak izolacji galwanicznej — potencjał masy terminala i magistrali CAN musi być wspólny/bliski</td>
+<td>dodatkowa izolowana zasilaczyk DC-DC dla strony bus, więcej BOM, większa płytka, dodatkowe opóźnienie propagacji</td>
+</tr>
+<tr>
+<td>Kiedy wybrać</td>
+<td>terminal zasilany z <strong>tego samego</strong> systemu 8-40V co węzły CAN (typowy przypadek: maszyna/pojazd z jedną wspólną instalacją)</td>
+<td>terminal i węzły CAN montowane na fizycznie różnych sekcjach z osobnymi masami/długim przewodem (np. ciągnik-przyczepa)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rekomendacja na v1: pozostać przy nieizolowanym ATA6561</strong> — terminal i tak zasila się z tej
+samej szyny 8-40 V co magistrala (pkt. 2), więc korzyść z izolacji jest marginalna, a ochrona
+PCB (TVS + terminacja cyfrowa, niżej) adresuje realne ryzyko (transienty), nie różnicę
+potencjałów masy. Zostawić <strong>świadomie</strong> miejsce/split w warstwie masy pod złączem CAN, żeby
+w v2 dało się bez przeprojektowania całej płyty wstawić wariant izolowany, jeśli pojawi się
+przypadek użycia z długą wiązką między sekcjami.</p>
+<h3 id="53-stby-i-terminacja-cyfrowa">5.3 STBY i terminacja cyfrowa<a class="headerlink" href="#53-stby-i-terminacja-cyfrowa" title="Permanent link">&para;</a></h3>
+<ul>
+<li>MCP2518FD ma 3 osobne piny w tej roli: <strong>INT</strong> (pin 4, zawsze aktywny jako główne przerwanie
+  do hosta, active-low — to on idzie do V3S na <strong>PB2</strong>, patrz tabela alokacji), <strong>INT0/GPIO0/
+  XSTBY</strong> (pin 9) i <strong>INT1/GPIO1</strong> (pin 8, oba konfigurowalne jako GPIO przez bity PM0/PM1).
+  Bit <code>XSTBYEN</code> konfiguruje INT0/GPIO0/XSTBY tak, by <em>automatycznie</em> sterował pinem STBY
+  zewnętrznego transceivera (wysoki w Sleep, niski poza Sleep) — <strong>to jest właściwy mechanizm</strong>,
+  nie bit-bangowanie GPIO w firmware. Zostawia <strong>GPIO1</strong> (pin 8) wolny pod sterowanie
+  terminacją (zapis rejestru SPI z firmware).</li>
+<li>Terminacja: 2× fotoMOS (np. CPC1006N) załączane z GPIO1 przez firmware (zapis rejestru SPI)
+  — cyfrowo włączana/wyłączana terminacja 120Ω. Przy terminacji dzielonej (split, 2×60Ω) dobrą
+  praktyką EMC jest kondensator (np. 4.7 nF) z punktu środkowego do masy — tłumi zakłócenia
+  common-mode, warto uwzględnić przy layoucie (ISO 11898-2, rekomendacja ogólna, nie wymóg
+  formalny).</li>
+<li><strong>Zabezpieczenia PCB</strong>: TVS na CANH/CANL (np. para dedykowanych diod TVS do magistrali CAN,
+  rated na napięcia robocze busa), ferryt/common-mode choke na wejściu do transceivera, ESD
+  na złączu zewnętrznym — zgodnie z założeniem z briefu, żadnych dodatkowych decyzji
+  potrzebnych poza wyborem konkretnych referencji przy BOM.</li>
+</ul>
+<h3 id="54-zasilanie-magistrali-5v">5.4 Zasilanie magistrali 5V<a class="headerlink" href="#54-zasilanie-magistrali-5v" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>TPS61240DRVT</strong> (TI, boost, wejście nawet &lt;1V, tu z 3.3V) → 5V dla VCC transceivera.
+  Sprawdzony, prosty wybór, brak potrzeby sterownika (fixed regulator z punktu widzenia
+  software).</li>
+</ul>
+<h3 id="55-historia-decyzji-dlaczego-mcp2518fd-nie-mcp2515mcp25625kombo">5.5 Historia decyzji: dlaczego MCP2518FD, nie MCP2515/MCP25625/kombo<a class="headerlink" href="#55-historia-decyzji-dlaczego-mcp2518fd-nie-mcp2515mcp25625kombo" title="Permanent link">&para;</a></h3>
+<p>Ta ścieżka decyzyjna przeszła przez kilka etapów w fazie koncepcyjnej (notatnik 2026-07-19),
+warto ją zachować jako uzasadnienie, nie tylko wynik:</p>
+<ol>
+<li><strong>Punkt wyjścia</strong>: V3S nie ma własnego kontrolera CAN, potrzebny bridge SPI-CAN. W
+   momencie pierwszej analizy kernel projektu to był jeszcze fork Lichee-Pi <code>zero-5.2.y</code>
+   (Linux 5.2, połowa 2019), co mocno ograniczało dostępność nowszych sterowników.</li>
+<li><strong>MCP2515</strong> — potwierdzony jako dobry, "kuloodporny" wybór: mainline
+   <code>drivers/net/can/spi/mcp251x.c</code>, <code>compatible = "microchip,mcp2515"</code>, bardzo dojrzały,
+   ~15 lat historii. Wymaga osobnego transceivera (np. SN65HVD230, TJA1050/1051).</li>
+<li><strong>MCP25625</strong> — lepsza alternatywa dla klasycznego CAN: ten sam rdzeń/rejestry i ten sam
+   driver co MCP2515, ale transceiver zintegrowany w jednym IC (mniej BOM). Wsparcie w
+   kernelu od wersji 5.2 — dokładnie tyle, ile było w Buildroot wtedy. Czysty drop-in, zero
+   ryzyka backportu.</li>
+<li><strong>CAN FD jako temat osobny</strong>: rozważono <code>mcp25xxfd</code>/<code>mcp251xfd</code> (MCP2517FD/MCP2518FD/
+   MCP251863, mainline ok. Linux 5.9/5.10) i <code>tcan4x5x</code> (TCAN4550 i pochodne, rdzeń Bosch
+   M_CAN, mainline od Linux 5.4) — oba nowsze niż <code>zero-5.2.y</code>, więc na starym kernelu
+   wymagałyby backportu (realna dodatkowa praca/ryzyko). Rekomendacja pierwotna: zostać przy
+   MCP2515/MCP25625, odłożyć CAN FD jako świadomy temat na przyszłość — protokół sensorów
+   MPSWP/MPCC to i tak czysty CAN 2.0B (29-bit ID), więc brak pilnej potrzeby.</li>
+<li><strong>UPDATE po migracji na kernel 6.12.95</strong> (patrz "Dodatek: migracja kernela" niżej,
+   wykonana i potwierdzona na sprzęcie 2026-07-19): sprawdzone bezpośrednio na tagu <code>v6.12</code>
+   przez GitHub API — <code>tcan4x5x-core.c</code> kompletny, <code>drivers/net/can/spi/mcp251xfd/</code> ma 14
+   plików źródłowych (core, chip-fifo, crc16, dump, ethtool, ram, regmap, ring, rx, tef,
+   timestamp, tx), dojrzały. <strong>Jedyny powód unikania CAN FD (backport drivera) zniknął.</strong>
+   Nowa rekomendacja: MCP251863 (kombo MCP2518FD+ATA6563) albo TCAN4550, uruchomione na
+   razie czysto w trybie klasycznego CAN 2.0B, bez przepisywania protokołu MPSWP/MPCC na FD.</li>
+<li><strong>Decyzja architektoniczna użytkownika</strong>: osobny kontroler + osobny transceiver, nie kombo
+   (MCP251863/TCAN4550) — stąd MCP2518FD (kontroler) + ATA6561 (transceiver, sekcja 5.1) jako
+   dwa oddzielne IC.</li>
+<li><strong>MCP2518FD konkretnie, nie MCP2517FD</strong>: sprawdzone w kodzie drivera na <code>v6.12</code>
+   (<code>mcp251xfd_of_match[]</code>) i w datasheecie Microchip DS20006027B. Microchip sam rekomenduje
+   MCP2518FD nad MCP2517FD dla nowych projektów (AN4808, migration guide) — pin-/funkcjonalnie
+   kompatybilne, ale MCP2518FD dokłada: prawdziwy Low Power Mode (<code>LPMEN</code>, <strong>max 10µA</strong>,
+   nieobecny w MCP2517FD — realny plus dla bateryjnego terminala), kilka poprawek erraty
+   (Listen Only Mode przy TX, TX/RX MAB) przypisanych w kodzie drivera specyficznie do
+   MCP2517FD, i pakiet "step-cut wettable flanks" (lepszy pod AOI). Bonus: tabela testowanych
+   kombinacji SPI w kodzie drivera zawiera wprost <code>allwinner,sun8i-h3</code> z MCP2518FD przy 20MHz
+   i 40MHz zegara CAN — H3 to bliski krewniak V3S (ta sama rodzina Allwinner), dobry sygnał
+   zgodności (nie 1:1 potwierdzenie na V3S).</li>
+<li>Dane do płytki: VDD 2.7-5.5V (działa wprost na 3.3V), wymagany zewnętrzny kwarc/rezonator
+     4/20/40MHz (wewnętrzny oscylator nie wystarcza dla CAN FD — zbyt ścisły timing fazy
+     danych), SPI do 20MHz tryby 0,0 i 1,1 z CRC na komendach SPI, pakiet SOIC-14 (łatwy do
+     ręcznego lutowania) albo VDFN-14.</li>
+<li>Tryb: kontroler ma osobno "CAN 2.0B Mode" i "Mixed CAN 2.0B and CAN FD Mode" — dla planu
+     "na razie klasyczny CAN 2.0B, gotowość na FD później" sensowniej ustawić <strong>Mixed</strong> już
+     teraz (w Linuksie to <code>ip link ... fd on</code>/<code>fd off</code> na poziomie SocketCAN), zero kosztu,
+     nic nie trzeba przełączać w kontrolerze później. Tryb Mixed na kontrolerze nie wymaga,
+     żeby transceiver był formalnie "FD-rated" — magistrala i tak pracuje dziś w trybie
+     klasycznym; stąd decyzja 0.2 pozostawiająca ATA6561 (patrz 5.1) bez wymogu wymiany.</li>
+<li>Zastrzeżenie: rodzina MCP251xFD/TCAN4x5x jest młodsza niż "kuloodporny" MCP2515 i ma
+     bardziej złożony driver (FIFO/ring, CRC16 po SPI, timestamping) — margines ryzyka
+     odrobinę większy, choć niski przy tej dojrzałości drivera. Realna różnica cenowa vs
+     MCP25625 nieoceniona jeszcze przy finalizacji BOM.</li>
+</ol>
+<h3 id="56-mainline-podsumowanie-can">5.6 Mainline — podsumowanie CAN<a class="headerlink" href="#56-mainline-podsumowanie-can" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Sterownik/wsparcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP2518FD</td>
+<td><code>mcp251xfd</code>, mainline, dojrzały</td>
+</tr>
+<tr>
+<td>ATA6561</td>
+<td>brak sterownika potrzebnego (czysto analogowy transceiver)</td>
+</tr>
+<tr>
+<td>SocketCAN (<code>can0</code>)</td>
+<td>już zweryfikowane w architekturze firmware (<code>core/src/socketcan.c</code>) — patrz <code>firmware/CanSensorHub-v3s/README.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Zakładam <strong>jeden kanał CAN</strong> zgodnie z opisem w brifie. Jeśli w KiCad pojawiają się dwie
+instancje ATA6561 — to poza zakresem tej decyzji koncepcyjnej; jeśli ma to być redundantny/
+drugi kanał CAN, to osobna decyzja do podjęcia jawnie, nie domyślna.</p>
+<hr />
+<h2 id="6-pamieci-microsd-system-sdmicrosd-dane-bez-emmc">6. Pamięci: microSD (system) + SD/microSD (dane) — bez eMMC<a class="headerlink" href="#6-pamieci-microsd-system-sdmicrosd-dane-bez-emmc" title="Permanent link">&para;</a></h2>
+<p><strong>Zmiana decyzji (2026-07-24)</strong>: <strong>eMMC odrzucone</strong> — trudna dostępność i wysoka cena (ok.
+<strong>2-4× droższe</strong> niż odpowiednik gniazdo microSD + karta), bez wyraźnej korzyści dla tego
+zastosowania na tyle dużej, żeby to uzasadnić. Architektura logiczna zostaje <strong>bez zmian</strong>
+względem pierwotnej decyzji: jedna pamięć <strong>wewnętrzna</strong> na system + aplikację, jedna
+<strong>zewnętrzna</strong> na dane — zmienia się tylko fizyczna realizacja pamięci wewnętrznej (karta
+zamiast układu lutowanego), nie podział ról.</p>
+<table>
+<thead>
+<tr>
+<th>Kontroler</th>
+<th>Piny</th>
+<th>Szerokość</th>
+<th>Przeznaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SDC0</strong></td>
+<td>PF0-PF5</td>
+<td>4-bit</td>
+<td><strong>microSD "systemowa"</strong> w gnieździe z <strong>pokrywką blokującą</strong> (system + aplikacja)</td>
+</tr>
+<tr>
+<td><strong>SDC1</strong></td>
+<td>PG0-PG5</td>
+<td>4-bit</td>
+<td><strong>SD/microSD wymienna</strong> (logi, dane aplikacji)</td>
+</tr>
+</tbody>
+</table>
+<p>SPI dla CAN (pkt. 5) jest na osobnych pinach (SDC2/port C) i nie wchodzi w grę z SDC0/SDC1 —
+zgodnie z pierwotnym przydziałem z briefu.</p>
+<p><strong>Dlaczego gniazdo z pokrywką blokującą na SDC0, a nie zwykłe push-push</strong>: skoro pamięć
+systemowa jest teraz kartą, a nie lutowanym układem, traci część naturalnej odporności
+mechanicznej eMMC (wibracje, przypadkowe wysunięcie, zabrudzenie styków). Gniazdo z
+mechaniczną pokrywką/blokadą (tzw. push-pull z zatrzaskiem lub gniazdo z klapką dociskową)
+częściowo to kompensuje — karta nie wypadnie przy wstrząsach ani nie da się jej wysunąć bez
+celowego działania. To wciąż nie dorównuje w pełni lutowanemu eMMC pod względem
+odporności na wibracje/pył/wilgoć — świadomy kompromis przyjęty w zamian za koszt i
+dostępność. Karta "danych" na SDC1 może zostać w zwykłym, prostszym gnieździe (push-push
+bez blokady), bo jej przypadkowe wysunięcie nie zatrzymuje bootu systemu (patrz niżej).</p>
+<p>Kilka właściwości tego układu wartych odnotowania:</p>
+<ul>
+<li><strong>Kolejność szukania bootloadera w BROM V3S</strong>: SD/MMC na SDC0 → eMMC na SDC2 → SD na SDC2 →
+  SPI NOR → SPI NAND. Karta microSD na SDC0 jest więc <strong>pierwszym urządzeniem sprawdzanym
+  przy starcie</strong> — dokładnie tak samo dobre pod initial flash/recovery, jak wcześniej
+  planowany eMMC (BROM nie rozróżnia "eMMC vs SD" na SDC0, obu widzi jako urządzenie
+  SD/MMC). (<a href="https://doc.funkey-project.com/developer_guide/software_reference/boot_process/boot_rom/">FunKey Project boot ROM docs</a>)</li>
+<li>SDC1 (karta wymienna, dane) <strong>nie jest w ogóle na liście BROM</strong> — karta SD włożona w polu
+  nie może przypadkowo stać się wektorem bootowania obcego systemu. Ta właściwość była i
+  jest niezależna od tego, czy SDC0 to eMMC czy microSD — utrzymana bez zmian.</li>
+<li>microSD w trybie 4-bit (SDC0) jest wolniejsza niż eMMC w 8-bit, ale przy pojedynczym
+  rdzeniu Cortex-A7 @ 1GHz i lekkiej aplikacji LVGL (nie wideo/streaming) to nie jest wąskie
+  gardło — ta ocena nie zależy od tego, czy nośnik jest lutowany czy wymienny.</li>
+<li>SDC0 współdzieli piny z <strong>JTAG</strong> i z <strong>jedną z dwóch lokalizacji UART0</strong> — używając SDC0 pod
+  microSD systemową, JTAG przestaje być dostępny (akceptowalne — nieużywane w produkcji), a
+  UART0 wyprowadzony jest z <strong>drugiej lokalizacji</strong> (PB8/PB9) — patrz sekcja 10 i "Przerwania
+  (EINT) i magistrale I2C" niżej. Bez zmian względem wersji z eMMC.</li>
+<li><strong>Wybór klasy karty (do BOM)</strong>: rekomendacja to karta przemysłowa/wysokiej wytrzymałości
+  (np. rodzina "industrial"/pseudo-SLC, wyższa liczba cykli zapisu i szerszy zakres
+  temperatur niż konsumencka karta) na SDC0, ze względu na cykle zapisu generowane przez
+  aktualizacje A/B (patrz "Dodatek: aktualizacje systemu" niżej) — zwykła karta konsumencka
+  ma dużo niższą trwałość zapisu niż eMMC tej samej klasy, więc ten wybór częściowo
+  rekompensuje utratę wytrzymałości eMMC. Karta "danych" na SDC1 może być zwykłą kartą
+  konsumencką, bo profil zapisu (logi/CSV) jest inny i łatwiej ją wymienić w polu.</li>
+</ul>
+<p><strong>Skutek dla pkt. 9 (USB) — zmieniony względem wersji z eMMC</strong>: przy eMMC initial-flash
+wymagał USB <strong>FEL</strong> (<code>sunxi-fel</code>), bo układ lutowany nie da się wyjąć i zaprogramować na
+zewnątrz. <strong>Z kartą microSD na SDC0 to się upraszcza</strong> — kartę systemową da się wyjąć z
+gniazda i zapisać obrazem na zwykłym czytniku kart z poziomu PC (workflow znany np. z
+Raspberry Pi), bez potrzeby FEL do pierwszego flashowania. FEL pozostaje <strong>drugorzędną
+ścieżką recovery</strong> — przydatną, gdy karta nie jest fizycznie dostępna bez demontażu obudowy,
+albo gdy karta jest uszkodzona/skorumpowana w sposób niewykrywalny bez sprzętu diagnostycznego
+— ale nie jest już jedyną praktyczną metodą initial-flash, jak było zaplanowane dla eMMC.</p>
+<p><strong>Warstwa softwarowa nad tym storage'em (aktualizacje A/B przez RAUC)</strong> — zaprojektowana
+niezależnie w fazie koncepcyjnej, w pełni zgodna z powyższym przydziałem pinów/BROM: patrz
+"Dodatek: aktualizacje systemu — schemat A/B (RAUC)" na końcu tego dokumentu, zaktualizowany
+pod microSD zamiast eMMC (pojemność/wytrzymałość karty, nie zmiana logiki A/B), w tym wymóg
+osobnej, niededuplikowanej partycji danych poza slotami A/B.</p>
+<hr />
+<h2 id="7-gps-max-m10s-dwie-anteny-wewnetrzna-domyslna-zewnetrzna-opcjonalna">7. GPS — MAX-M10S, dwie anteny (wewnętrzna domyślna + zewnętrzna opcjonalna)<a class="headerlink" href="#7-gps-max-m10s-dwie-anteny-wewnetrzna-domyslna-zewnetrzna-opcjonalna" title="Permanent link">&para;</a></h2>
+<p><strong>Zmiana decyzji (2026-07-24)</strong>: moduł zmieniony z MAX-M10C na <strong>MAX-M10S</strong> (ta sama rodzina
+u-blox M10, pakiet MAX LCC 18-pin, ta sama architektura interfejsów — zmiana nie wpływa na
+resztę tej sekcji poza tym, co niżej). Dodatkowo: <strong>dwie anteny zamiast jednej</strong> — wewnętrzna
+(pasywna, używana domyślnie) oraz zewnętrzna (aktywna, przez złącze SMA panelowe + pigtail
+U.FL do PCB), z automatycznym przełączaniem między nimi. Poniżej pełne uzasadnienie i
+research przeprowadzony w tej sesji (2026-07-24).</p>
+<ul>
+<li>Zasilanie: 3.3V (rodzina MAX-M10 akceptuje typowo 1.71-3.6V VCC — <strong>do potwierdzenia
+  dokładnie dla wariantu M10S</strong> w jego integration manual przy BOM, nie zakładać 1:1 z M10C
+  bez sprawdzenia). Backup RTC/almanach: pin <strong>V_BCKP</strong> modułu podłączony do tej samej domeny
+  co AXP209 BACKUP/LDO1 (pkt. 1.2) — jedna bateria/supercap zapasowa obsługuje RTC hosta <em>i</em>
+  RTC GPS jednocześnie, mniej BOM, spójne z "backup jak RTC" z briefu.</li>
+<li>Interfejs: UART (rekomendacja: <strong>UART2</strong>, TX/RX na PB0/PB1 — RTS/CTS, fizycznie na PB2/PB3,
+  świadomie NC i przeznaczone zamiast tego pod EINT, zob. "Przerwania (EINT) i magistrale I2C"
+  niżej). Zero specjalnego sterownika kernela — moduł mówi
+  NMEA/UBX po zwykłym <code>/dev/ttySx</code>, obsługa w userspace (<code>gpsd</code> + <code>ubxtool</code>/<code>gpsctl</code> do
+  konfiguracji binarnego protokołu UBX jeśli potrzebne strojenie, np. wybór constellations).</li>
+</ul>
+<h3 id="71-dlaczego-nie-switched-sma-i-co-zamiast-tego-research-2026-07-24">7.1 Dlaczego nie switched SMA — i co zamiast tego (research 2026-07-24)<a class="headerlink" href="#71-dlaczego-nie-switched-sma-i-co-zamiast-tego-research-2026-07-24" title="Permanent link">&para;</a></h3>
+<p>Pierwotna rekomendacja tego dokumentu (2026-07-23, patrz historia niżej) była złącze SMA z
+mechanicznym przełączaniem (styk wewnętrzny fizycznie odcinający antenę wbudowaną po
+włożeniu wtyczki zewnętrznej) — prostsze niż aktywny RF switch, bez dodatkowego IC czy
+sygnału sterującego. <strong>Sprawdzone w tej sesji</strong>: taki mechanizm przełączający jest cechą
+fizyczną korpusu złącza montowanego bezpośrednio na PCB (przez styk stykający się z
+laminatem) — nie występuje w praktyce w wersji <strong>pigtail/bulkhead</strong> (złącze SMA na panelu
+obudowy połączone krótkim kablem koncentrycznym + U.FL do płytki), bo styk przełączający
+musiałby być wyprowadzony osobnym przewodem obok samego kabla RF, czego dostawcy typowo nie
+oferują w gotowych zestawach pigtail. To potwierdza to, czego nie udało ci się znaleźć —
+<strong>switched SMA w formie pigtail nie jest realną opcją</strong> dla tej architektury obudowy
+(złącze na panelu, płytka w środku). Rozwiązanie zamiast tego: przełącznik RF sterowany
+elektronicznie, jak zaproponowałeś.</p>
+<h3 id="72-antenna-supervisor-max-m10s-potwierdza-pin-lna_en">7.2 Antenna supervisor MAX-M10S (potwierdza pin LNA_EN)<a class="headerlink" href="#72-antenna-supervisor-max-m10s-potwierdza-pin-lna_en" title="Permanent link">&para;</a></h3>
+<p>Sprawdzone bezpośrednio w Integration Manual u-blox MAX-M10S (UBX-20053088): moduł ma
+wbudowany <strong>antenna supervisor</strong> z dwoma wariantami konfiguracji:
+- <strong>2-pinowy</strong>: <code>ANT_OFF_N</code> (sterowanie zasilaniem/biasem anteny aktywnej) + <code>ANT_SHORT_N</code>
+  (sygnalizacja zwarcia),
+- <strong>3-pinowy</strong>: jak wyżej + <code>ANT_DETECT</code> (dodatkowo wykrywa obwód otwarty, czyli brak anteny).</p>
+<p><strong>Kluczowe potwierdzenie Twojego pytania</strong>: sygnał <code>ANT_OFF_N</code> jest <strong>domyślnie przypisany
+właśnie do fizycznego pinu <code>LNA_EN</code></strong> modułu — to dokładnie pin, o którym pytałeś. <code>ANT_SHORT_N</code>
+i <code>ANT_DETECT</code> można przypisać do dowolnych wolnych PIO modułu. Sterowanie napięciem anteny
+włącza się konfiguracyjnie przez <code>CFG-HW-ANT_CFG_VOLTCTRL</code> (domyślnie <code>true</code>), a
+<code>CFG-HW-ANT_CFG_PWRDOWN</code> automatycznie odcina zasilanie anteny po wykryciu zwarcia (ochrona).
+Status supervisora jest też czytelny programowo przez komunikat <strong>UBX-MON-RF</strong>: pole
+<code>antStatus</code> (<code>INIT</code>/<code>DONTKNOW</code>/<code>OK</code>/<code>SHORT</code>/<code>OPEN</code>) i <code>antPower</code> (<code>OFF</code>/<code>ON</code>/<code>DONTKNOW</code>).</p>
+<p><strong>Ograniczenie ważne dla architektury dwuantenowej</strong>: ten wbudowany supervisor monitoruje
+<strong>jedno</strong> wejście <code>RF_IN</code> modułu — sam z siebie nie potrafi przełączać między dwiema
+fizycznie osobnymi antenami. To wciąż wymaga zewnętrznego przełącznika RF; supervisor
+dostarcza tylko diagnostykę/ochronę na torze, który akurat jest wybrany.</p>
+<h3 id="73-rozwiazanie-rekomendowane-dedykowany-chip-rf-switchlnabias-analog-devicesmaxim-max2674-max2676">7.3 Rozwiązanie rekomendowane: dedykowany chip RF switch+LNA+bias (Analog Devices/Maxim MAX2674 / MAX2676)<a class="headerlink" href="#73-rozwiazanie-rekomendowane-dedykowany-chip-rf-switchlnabias-analog-devicesmaxim-max2674-max2676" title="Permanent link">&para;</a></h3>
+<p>Znaleziony w tej sesji dokładnie pod ten scenariusz: <strong>"GPS/GNSS LNAs with Antenna Switch and
+Bias"</strong> (MAX2674 — wariant wysokiego wzmocnienia, MAX2676 — wariant wysokiej liniowości).
+To <strong>w pełni sprzętowe, automatyczne rozwiązanie</strong> — zero logiki firmware/GPIO potrzebne do
+samej decyzji przełączania:</p>
+<ul>
+<li><strong>Mechanizm autodetekcji</strong>: chip stale monitoruje pobór prądu na pinie <code>ANT</code> (ten sam pin
+  dostarcza bias/zasilanie do ewentualnej anteny aktywnej podłączonej zewnętrznie). Brak
+  poboru prądu (nic zewnętrznego podłączone) → chip domyślnie kieruje sygnał przez własny,
+  wbudowany LNA zasilany z toru <strong>wewnętrznej anteny pasywnej</strong> — dokładnie "wewnętrzna
+  domyślna", o którą pytałeś. Wykryty pobór prądu (aktywna antena zewnętrzna podłączona i
+  pobierająca zasilanie z tego samego pinu) → automatyczny bypass wewnętrznego LNA, sygnał
+  idzie wprost z toru zewnętrznego (bo aktywna antena ma już własny LNA na pokładzie) — efekt
+  uboczny: <strong>poprawiona ochrona przed zwarciem</strong> na porcie zewnętrznym, bo chip i tak monitoruje
+  ten prąd.</li>
+<li>Zasilanie: pojedyncze 1.6-3.6V (pasuje wprost do 3.3V płyty).</li>
+<li>Pakiet: bardzo mały WLP (0.86×1.26×0.64mm) — <strong>sprawdzić przy zamawianiu płytek możliwość
+  montażu/AOI</strong> (np. u JLCPCB) ze względu na rozmiar, zanim trafi do BOM.</li>
+<li>Pin <strong>SHDN</strong> (shutdown, &lt;10µA w stanie wyłączonym) — opcjonalnie podłączalny do <strong>wolnego
+  GPIO V3S</strong> (tego dodatkowego pinu, o którym wspomniałeś) dla programowego wyłączenia całego
+  toru RF GPS w celu oszczędności energii, gdy GPS nieużywany. To jedyna rola, jaką miałby
+  wolny GPIO w tej architekturze — sama decyzja "która antena" go nie wymaga.</li>
+<li>Skutek dla antenna supervisora modułu (7.2): w tej architekturze staje się drugorzędny —
+  MAX2674/76 dostarcza gotowy sygnał do <code>RF_IN</code> modułu niezależnie od tego, która antena jest
+  aktywna, więc <code>CFG-HW-ANT_CFG_VOLTCTRL</code> modułu można zostawić wyłączone (moduł nie musi już
+  sam zasilać żadnej anteny — robi to chip przed nim).</li>
+<li><strong>Dostępność (flaga do sprawdzenia przy BOM)</strong>: część nieco starsza (Maxim, obecnie pod
+  marką Analog Devices po przejęciu) — na 2026-07 wciąż widoczna w katalogu ADI i u DigiKey,
+  ale ten projekt już raz trafił na problem dostępności/ceny przy podobnie niszowym wyborze
+  (eMMC, patrz pkt. 6) — <strong>potwierdzić realny lead-time/cenę przy finalizacji BOM</strong>, nie
+  zakładać dostępności tylko na podstawie obecności w katalogu producenta.</li>
+<li><strong>Walidacja koncepcji w branży</strong>: automatyczne przełączanie antena-wewnętrzna-pasywna /
+  antena-zewnętrzna-aktywna jest znaną, ugruntowaną funkcją w innych modułach GPS (np.
+  Quectel L80 reklamuje wprost "automatic antenna switching" między anteną wbudowaną a
+  zewnętrzną) — to nie jest rozwiązanie eksperymentalne, tylko established wzorzec, tu
+  zrealizowany osobnym chipem RF zamiast wbudowaną funkcją modułu (bo MAX-M10S jej nie ma
+  wbudowanej — stąd potrzeba osobnego IC).</li>
+</ul>
+<h3 id="74-rozwiazanie-zapasowe-rf-switch-sterowany-z-gpio-odpytywanie-ubx-mon-rf">7.4 Rozwiązanie zapasowe: RF switch sterowany z GPIO + odpytywanie UBX-MON-RF<a class="headerlink" href="#74-rozwiazanie-zapasowe-rf-switch-sterowany-z-gpio-odpytywanie-ubx-mon-rf" title="Permanent link">&para;</a></h3>
+<p>Gdyby MAX2674/MAX2676 okazał się niedostępny/zbyt drogi przy BOM — wariant DIY korzystający
+właśnie z tego wolnego GPIO V3S, o którym wspomniałeś:</p>
+<ul>
+<li><strong>Switch</strong>: kandydat sprawdzony w tej sesji — <strong>pSemi PE4259</strong> (SPDT, zakres 10 MHz-3000
+  MHz — pokrywa GPS L1 1575.42 MHz z dużym zapasem, wtrącenie 0.35 dB @ 1000 MHz, izolacja
+  30 dB @ 1000 MHz, sterowanie <strong>pojedynczym pinem</strong> logiki CMOS, pakiet SC-70). <strong>Zastrzeżenie
+  wymagające weryfikacji przed BOM</strong>: bias zasilający antenę aktywną musi popłynąć przez
+  switch do portu zewnętrznego — część switchy RF ma szeregowe kondensatory blokujące DC i
+  <strong>nie przepuszczają zasilania stałoprądowego</strong>; nie potwierdzono w tej sesji, czy PE4259
+  konkretnie to robi (zakres podany jako "10 MHz-3000 MHz", nie "DC-3000 MHz", co jest sygnałem
+  ostrzegawczym, nie potwierdzeniem problemu). Jeśli nie przepuszcza DC, potrzebny osobny
+  bias-tee wstrzykujący zasilanie anteny <strong>za</strong> switchem, po stronie zewnętrznej, zamiast
+  polegać na biasie modułu płynącym przez cały tor.</li>
+<li><strong>Logika (firmware)</strong>: domyślnie ścieżka wewnętrzna wybrana przez GPIO, bias antenowy
+  modułu (<code>ANT_OFF_N</code>/<code>LNA_EN</code>, patrz 7.2) wyłączony — antena wewnętrzna pasywna go nie
+  potrzebuje, a podanie biasu na tor, który może być zwarty do masy przez element pasywny,
+  ryzykowałoby fałszywe zgłoszenie <code>SHORT</code>. Firmware (np. przy starcie, ewentualnie okresowo)
+  przełącza GPIO na ścieżkę zewnętrzną, włącza bias, odczytuje <code>antStatus</code> z UBX-MON-RF —
+  <code>OK</code> → zostaje na zewnętrznej; <code>OPEN</code> → wraca na wewnętrzną, wyłącza bias. To realnie
+  automatyczne (nie wymaga ręcznej interwencji użytkownika poza fizycznym podłączeniem
+  anteny), ale wymaga własnej pętli firmware (analogicznie do już istniejącej obsługi
+  evdev/touch) i weryfikacji DC-pass w wybranym switchu.</li>
+</ul>
+<p><strong>Rekomendacja</strong>: <strong>opcja 7.3 (MAX2674/MAX2676) jako pierwszy wybór</strong> — purpose-built,
+sprzętowo automatyczne, brak ryzyka związanego z przepustowością DC switcha i brak potrzeby
+pętli firmware. <strong>Opcja 7.4 jako udokumentowany fallback</strong>, korzystający z wolnego GPIO V3S,
+na wypadek problemów z dostępnością/ceną dedykowanego chipu.</p>
+<ul>
+<li><strong>Antena zewnętrzna</strong>: SMA panelowe + pigtail U.FL do PCB, jak zaplanowano (bez zmian) —
+  tylko bez funkcji mechanicznego przełączania (patrz 7.1).</li>
+<li><strong>Antena wewnętrzna</strong>: dobrać pasywną antenę GPS (np. ceramic patch) dopasowaną do 50Ω,
+  montowaną wewnątrz obudowy — konkretny model do wyboru przy BOM.</li>
+</ul>
+<p><strong>Źródła (research 2026-07-24)</strong>: <a href="https://content.u-blox.com/sites/default/files/MAX-M10S_IntegrationManual_UBX-20053088.pdf">MAX-M10S Integration Manual (u-blox, UBX-20053088)</a> · <a href="https://www.psemi.com/pdf/datasheets/pe4259ds.pdf">PE4259 Product Specification (pSemi)</a> · <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX2674-MAX2676.pdf">MAX2674/MAX2676 GPS/GNSS LNAs with Antenna Switch and Bias (Analog Devices)</a> · <a href="https://ez.analog.com/amplifiers/w/documents/22617/can-you-provide-detailed-explanation-on-autodetect-antenna-conenction-feature-in-max2674-max2676">Autodetect antenna connection explanation (Analog Devices EngineerZone)</a>.</p>
+<hr />
+<h2 id="8-ethernet-10100m">8. Ethernet 10/100M<a class="headerlink" href="#8-ethernet-10100m" title="Permanent link">&para;</a></h2>
+<ul>
+<li>EPHY (PHY 10/100) jest <strong>zintegrowany w V3S</strong> — nie potrzeba zewnętrznego układu PHY, tylko
+  magnetyka (transformator, osobny lub zintegrowany z gniazdem RJ45 — "RJ45 z magnetyką"
+  upraszcza layout), ESD na linii, rezystory bias.</li>
+<li><strong>Mainline</strong>: <code>dwmac-sun8i</code> / <code>sun8i-emac</code> — <strong>już zweryfikowane na rzeczywistym sprzęcie</strong>
+  w tym projekcie (kernel mainline 6.12.95 LTS, potwierdzony DHCP + ping z zewnętrznej
+  maszyny, zob. <code>firmware/CanSensorHub-v3s/README.md</code>, sekcja "Verified on hardware"). To
+  jedyny punkt z całej dziesiątki, który ma już dowód działania na prawdziwym V3S w tym
+  konkretnym projekcie — zero ryzyka softwarowego, tylko standardowy layout magnetyki/RJ45.
+  Ta weryfikacja pochodzi z migracji kernela opisanej w "Dodatku: migracja kernela" niżej —
+  Ethernet został tam <strong>włączony po raz pierwszy w ogóle</strong> (na starym forku 5.2.y nigdy nie
+  był aktywny w DT), celowo jako hotplug/nieblokujący start (<code>ip link up</code> + <code>udhcpc -b</code> w
+  tle), żeby terminal polowy nie czekał na kabel przy starcie.</li>
+</ul>
+<hr />
+<h2 id="9-usb-debug-initial-flash-niski-priorytet">9. USB — debug / initial flash (niski priorytet)<a class="headerlink" href="#9-usb-debug-initial-flash-niski-priorytet" title="Permanent link">&para;</a></h2>
+<ul>
+<li>V3S ma <strong>jeden port USB OTG</strong> (brak hosta jako osobnej instancji). Rekomendacja: podłączyć
+  jako <strong>device-only</strong> (Micro-USB lub USB-C okablowany jako zwykłe urządzenie, bez logiki PD/
+  roli — CC1/CC2 przez rezystory 5.1kΩ do GND jeśli USB-C, żeby hosty USB-C rozpoznały
+  urządzenie jako device).</li>
+<li>Zastosowania: (a) <strong>FEL mode</strong> — sprzętowy bootloader Allwinner w ROM, pozwala wgrać
+  SPL/U-Boot/obraz bezpośrednio przez USB z PC (<code>sunxi-fel</code>) bez potrzeby wyjmowania karty —
+  od zmiany decyzji na microSD zamiast eMMC (pkt. 6) to już nie jedyna praktyczna ścieżka
+  initial-flash (kartę systemową da się teraz też wyjąć i zaprogramować zewnętrznie), ale
+  zostaje przydatną drugorzędną ścieżką recovery, gdy karta nie jest fizycznie dostępna bez
+  demontażu obudowy; (b) USB gadget (serial/mass storage) do debugu z poziomu działającego
+  systemu.</li>
+<li><strong>Rozdzielone od zasilania systemu, zgodnie z pkt. 1.3 (decyzja 0.1, 2026-07-24)</strong> — ten
+  port nie zasila systemu ani nie jest zasilany z systemu do PMIC; niesie D+/D-/GND (dane) +
+  VBUS doprowadzone do AXP209 wyłącznie jako sygnał wykrycia podłączenia kabla (insert/remove
+  IRQ, <code>N_VBUSEN</code> nieaktywny) — bez żadnej roli zasilającej.</li>
+<li>Brak potrzeby dodatkowego mostka USB-UART na tym złączu — pokrywa się funkcjonalnie z
+  punktem 10 (patrz niżej), nie dublować.</li>
+<li><strong>Złącze: JST</strong>, wyłącznie do celów serwisowych/debug (nie panelowe gniazdo USB-A/Micro/C) —
+  pasuje do niskiego priorytetu tego punktu z briefu (decyzja 7 w podsumowaniu niżej).</li>
+</ul>
+<hr />
+<h2 id="10-uart-debug-na-pcb">10. UART debug na PCB<a class="headerlink" href="#10-uart-debug-na-pcb" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Rekomendacja: <strong>UART0</strong> wyprowadzone na prosty 3-pinowy header TTL (TX/RX/GND, 3.3V logic)
+  — <strong>lokalizacja PB8/PB9</strong> (druga z dwóch dostępnych, bo PF-lokalizacja zajęta przez microSD
+  systemową na SDC0, pkt. 6). PB8/PB9 fizycznie dzielą pin z TWI1, ale w tym projekcie nie ma to znaczenia
+  — TWI1 celowo poprowadzony przez swoją drugą lokalizację (PE21/PE22), zob. "Przerwania
+  (EINT) i magistrale I2C" niżej. Brak wbudowanego mostka USB-UART na płycie (np. CH340/
+  CP2102) — użytkownik/serwisant podłącza zewnętrzny adapter FTDI, zgodnie ze standardową
+  konwencją urządzeń przemysłowych i tak, by nie dublować funkcji z portem USB debug (pkt. 9).</li>
+<li>Budżet UART: <strong>UART0 → debug console</strong>, <strong>UART2 → GPS</strong> (pkt. 7). V3S w tym pakiecie ma
+  faktycznie <strong>trzy</strong> UART-y (UART0, UART1, UART2 — UART1 widoczny na PE21/PE22, tych samych
+  pinach zajętych tu pod TWI1), ale tylko dwa są potrzebne w tym projekcie; UART1 zostaje
+  nieużyty (świadomie, bo jego pinów potrzebuje TWI1) — nie jest to ograniczenie SoC, tylko
+  wynik przydziału zasobów w tym konkretnym projekcie.</li>
+</ul>
+<hr />
+<h2 id="11-audio-suchawkimikrofon-i-stm32-kontroler-przyciskow-headsetu-dodatkowych">11. Audio (słuchawki/mikrofon) i STM32 — kontroler przycisków headsetu + dodatkowych<a class="headerlink" href="#11-audio-suchawkimikrofon-i-stm32-kontroler-przyciskow-headsetu-dodatkowych" title="Permanent link">&para;</a></h2>
+<p><strong>Nowy wymóg (2026-07-25)</strong>: ta sama płyta ma też posłużyć do budowy innego, pokrewnego
+urządzenia, które wymaga obsługi dźwięku (słuchawki + mikrofon) oraz obsługi przycisków w
+zestawie słuchawkowym (headset: PTT, Vol+, Vol-) i dodatkowych przycisków panelowych <strong>poza
+zakresem LRADC</strong> — sekcja 4.3 już wcześniej flagowała dokładnie to ograniczenie ("jeśli
+jakikolwiek klawisz musi działać jednocześnie z innym... przenieść ten konkretny klawisz na
+zwykłe GPIO+EINT zamiast LRADC"); ten wymóg to systematyczna, generalizowana wersja tamtego
+zastrzeżenia, nie coś nowego jakościowo. <strong>Decyzja</strong>: dodać osobny mikrokontroler <strong>STM32</strong>
+(kandydat: <strong>STM32L432KCU6</strong>, ARM Cortex-M4, pakiet UFQFPN32/QFN-32, ≤32 piny) jako
+koprocesor I2C obsługujący przyciski i (opcjonalnie) sygnalizację audio, podłączony do V3S po
+I2C (współdzielona magistrala TWI1) + jeden EINT (żądanie komunikacji).</p>
+<h3 id="111-sciezka-audio-suchawki-mikrofon">11.1 Ścieżka audio (słuchawki + mikrofon)<a class="headerlink" href="#111-sciezka-audio-suchawki-mikrofon" title="Permanent link">&para;</a></h3>
+<p>Audio <strong>nie</strong> idzie przez STM32 — V3S ma <strong>wbudowany kodek audio</strong> (potwierdzone w pełnej
+rozpisce pinów, <code>V3S_PINOUT_ROZPISKA.md</code>): piny <code>HPOUTL</code>/<code>HPOUTR</code> (wyjście słuchawkowe),
+<code>HPCOM</code>/<code>HPCOMFB</code> (common-mode feedback wzmacniacza słuchawkowego), <code>HBIAS</code> (bias), <code>HPVCCIN</code>/
+<code>HPVCCBP</code> (zasilanie analogowe wzmacniacza słuchawkowego), <code>MICIN1P</code>/<code>MICIN1N</code> (wejście
+mikrofonowe różnicowe), <code>AVCC</code>/<code>AGND</code> (zasilanie analogowe kodeka), <code>VRA1</code>/<code>VRA2</code> (wewnętrzne
+referencje audio) — wszystkie te piny były dotąd oznaczone jako "nieużywane" (brak audio w
+zakresie pierwotnego brifu); <strong>teraz aktywowane</strong>. <code>V3S_PINOUT_ROZPISKA.md</code> zaktualizowany
+odpowiednio.</p>
+<ul>
+<li><strong>Złącze</strong>: standardowe gniazdo audio TRRS 3.5mm (słuchawka L/R lub mono + mikrofon + masa),
+  z mechanicznym stykiem detekcji wpięcia (jack-detect) wyprowadzonym na GPIO STM32 — patrz
+  11.3.</li>
+<li><strong>Dokładne wartości komponentów aplikacyjnych kodeka V3S</strong> (kondensatory sprzęgające DC na
+  MICIN1P/N, dokładna wartość bias, dopasowanie HPVCCIN/HPVCCBP) — <strong>poza zakresem tej sesji,
+  otwarte</strong> — wymaga pełnego application circuit z datasheetu V3S/Allwinner dla sekcji audio
+  (nie sprawdzone tu wprost), patrz "Otwarte tematy".</li>
+</ul>
+<h3 id="112-stm32-wybor-i-podaczenie-do-v3s">11.2 STM32 — wybór i podłączenie do V3S<a class="headerlink" href="#112-stm32-wybor-i-podaczenie-do-v3s" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Kandydat: STM32L432KCU6</strong> (ST, Cortex-M4, 256KB flash, UFQFPN32/QFN-32 5×5mm) — pasuje do
+  wymogu "≤32 pin, QFN-32". Zasoby wystarczające z dużym zapasem na to zadanie: I2C (master/
+  slave), ADC 12-bit (kilka kanałów zewnętrznych — potrzebny do drabinki rezystorowej
+  headsetu, patrz 11.3), wiele GPIO z EXTI (debounce/IRQ), działa na wewnętrznym oscylatorze
+  HSI16 bez potrzeby zewnętrznego kwarca (I2C slave + ADC + debounce nie wymagają precyzji
+  krystalicznej) — mniejszy BOM. Pełna rozpiska pinów: <code>STM32_AUDIO_BUTTONS_ROZPISKA.md</code>.</li>
+<li><strong>I2C</strong>: STM32 jako <strong>slave</strong> na już istniejącej wspólnej magistrali <strong>TWI1 (PE21/PE22)</strong>,
+  razem z AXP209 (0x34) i TSC2007 (0x48/0x49) — trzecie urządzenie, adres do wyboru bez
+  konfliktu (konfigurowalny w firmware STM32, np. <code>0x20</code>). Nie zakładać nowej magistrali —
+  Port E i tak nie ma EINT (patrz sekcja EINT niżej), więc dokładanie kolejnego urządzenia na
+  TWI1 nie kosztuje nic w budżecie przerwań; jedyny koszt to zwiększone ryzyko, że zawis
+  jednego urządzenia chwilowo zablokuje <strong>trzy</strong> peryferia zamiast dwóch (patrz zaktualizowany
+  akapit "kompromis" w sekcji EINT/I2C niżej).</li>
+<li><strong>IRQ (żądanie komunikacji)</strong>: STM32 GPIO skonfigurowany jako open-drain, aktywny nisko,
+  zewnętrzny pull-up (~10kΩ do 3.3V) → <strong>V3S PB6</strong> (<code>PB_EINT6</code>) — konsumuje <strong>jeden z dwóch
+  wolnych pinów rezerwy EINT</strong> (sekcja "Przerwania EINT" niżej), analogicznie do IRQ AXP209 na
+  PB5. Budżet EINT spada z 2 wolnych do <strong>1 wolnego (PB7)</strong> — patrz zaktualizowana tabela.</li>
+<li><strong>Zasilanie</strong>: 3.3V z domeny VCC-IO (ta sama szyna 3.3V co reszta cyfrowej logiki V3S/AXP209
+  DCDC3) — brak potrzeby dodatkowej LDO, poziomy logiczne I2C/GPIO od razu zgodne z V3S.</li>
+<li><strong>Programowanie/debug</strong>: SWD (SWDIO/SWCLK) + NRST wyprowadzone na mały header serwisowy
+  (analogicznie do UART0 debug, sekcja 10) — nie wchodzi do BOM produkcyjnego, tylko punkt
+  programowania/debugowania firmware STM32 w produkcji/serwisie.</li>
+</ul>
+<h3 id="113-obsuga-przyciskow-headsetu-ptt-vol-vol-i-przyciskow-dodatkowych-analiza">11.3 Obsługa przycisków headsetu (PTT, Vol+, Vol−) i przycisków dodatkowych — analiza<a class="headerlink" href="#113-obsuga-przyciskow-headsetu-ptt-vol-vol-i-przyciskow-dodatkowych-analiza" title="Permanent link">&para;</a></h3>
+<p><strong>Niepewność co do fizycznego interfejsu headsetu</strong> (świadomie nierozstrzygnięta na sztywno,
+żeby nie blokować architektury jednym założeniem — do potwierdzenia z konkretnym produktem):
+dwa powszechne wzorce różnią się elektrycznie i mechanicznie:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TRRS z drabinką rezystorową (styl telefoniczny/CTIA)</th>
+<th>Dedykowane, dyskretne przewody (styl radiotelefonu/PTT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mechanizm</td>
+<td>PTT/Vol+/Vol− każdy zwiera inny rezystor między linią MIC a masą — różne napięcie DC na wspólnej linii MIC, nałożone na sygnał audio</td>
+<td>Każdy przycisk to osobny przewód, zwierany do masy niezależnie</td>
+</tr>
+<tr>
+<td>Wykrywanie</td>
+<td>1 kanał ADC STM32 czyta napięcie DC na linii MIC (przez separujący filtr od sygnału audio), progi rozróżniają przyciski</td>
+<td>Zwykłe GPIO z pull-up, stan cyfrowy wprost</td>
+</tr>
+<tr>
+<td>Zalety</td>
+<td>tani, powszechnie dostępny standard (zwykłe słuchawki z pilotem)</td>
+<td>bardziej niezawodne w hałaśliwym/przemysłowym środowisku, jednoznaczny stan cyfrowy</td>
+</tr>
+<tr>
+<td>Wady</td>
+<td>progi napięciowe różnią się między producentami/modelami (brak jednego uniwersalnego standardu CTIA/OMTP) — wymaga kalibracji</td>
+<td>niestandardowe złącze/kabel, mniej dostępnych gotowych akcesoriów</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decyzja projektowa: zaprojektować STM32 tak, by obsługiwał oba warianty jednocześnie</strong>, nie
+wybierać jednego na sztywno:
+- <strong>1 kanał ADC</strong> STM32 podłączony (przez filtr/dzielnik dopasowujący zakres) do linii MIC
+  gniazda TRRS — obsługuje wariant z drabinką rezystorową; progi napięciowe <strong>konfigurowalne
+  przez rejestr I2C</strong> (nie zaszyte na sztywno w firmware), bo różnią się między modelami
+  headsetów.
+- <strong>3 zapasowe GPIO</strong> STM32 z wewnętrznym pull-up — obsługują wariant z dyskretnymi przewodami
+  (PTT/Vol+/Vol− każdy osobno do masy) <strong>albo</strong>, jeśli finalnie wybrany zostanie wariant TRRS,
+  służą jako "inne dodatkowe przyciski poza zakresem LRADC" z pierwotnego wymogu.
+- <strong>1 GPIO</strong> dla detekcji wpięcia gniazda (jack-detect, styk mechaniczny w gnieździe).
+- <strong>Debounce</strong>: realizowany w firmware STM32 (licznik/timer, rząd 20-50ms), nie sprzętowo —
+  nie wymaga dodatkowych RC na płytce.</p>
+<p><strong>Proponowana mapa rejestrów I2C</strong> (własny protokół tego projektu, nie z żadnego datasheetu —
+firmware STM32 pisany od zera w tym projekcie):</p>
+<table>
+<thead>
+<tr>
+<th>Rejestr</th>
+<th>Nazwa</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td>CHIP_ID/VERSION</td>
+<td>RO, identyfikacja + wersja firmware STM32</td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td>STATUS/EVENT</td>
+<td>bit0 PTT, bit1 Vol+, bit2 Vol−, bit3-5 AUX1-3, bit6 headset_inserted, bit7 rezerwa — czyszczone przy odczycie (read-to-clear)</td>
+</tr>
+<tr>
+<td><code>0x02-03</code></td>
+<td>RAW_ADC</td>
+<td>16-bit, surowy odczyt linii MIC — do kalibracji progów z poziomu hosta, nie tylko debugowania</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td>CONFIG</td>
+<td>progi ADC dla PTT/Vol+/Vol− w trybie drabinki rezystorowej + czas debounce — konfigurowalne z V3S, nie zaszyte na sztywno w STM32</td>
+</tr>
+</tbody>
+</table>
+<p>IRQ (PB6, patrz 11.2) sygnalizuje zmianę <code>STATUS</code> — host (V3S) czyta przez I2C i zeruje flagę.</p>
+<p><strong>Strona V3S/Linux</strong>: <strong>bez własnego kernel drivera</strong> — odczyt przez <code>/dev/i2c-X</code> z poziomu
+userspace, dokładnie ten sam wzorzec co już przyjęty w projekcie dla PWRON/dotyku (evdev z
+poziomu aplikacji, nie kernel driver pisany od zera). Przerwanie (PB6) budzi proces przez linię
+GPIO skonfigurowaną jako edge-triggered w <code>/dev/gpiochipN</code> (libgpiod), zamiast pollingu I2C.</p>
+<h3 id="114-mainlineryzyko">11.4 Mainline/ryzyko<a class="headerlink" href="#114-mainlineryzyko" title="Permanent link">&para;</a></h3>
+<p>STM32 to niestandardowy koprocesor z <strong>własnym firmware pisanym w tym projekcie od zera</strong> (nie
+gotowy chip peryferyjny z driverem w mainline) — w odróżnieniu od reszty BOM (AXP209, TSC2007,
+MCP2518FD, itd.), gdzie sterowniki są gotowe. Realna praca: firmware STM32 (HAL/LL albo
+Zephyr — do wyboru osobno) + mały fragment kodu userspace po stronie V3S (I2C + GPIO IRQ,
+podobny rozmiar do już istniejącego kodu obsługi dotyku/PWRON). Ryzyko niskie technicznie
+(I2C slave + ADC + GPIO to standardowe, dobrze udokumentowane peryferia STM32), ale to
+dodatkowy, samodzielny projekt firmware do napisania i przetestowania, nie "podłącz i działa"
+jak większość reszty tego dokumentu.</p>
+<hr />
+<h2 id="przerwania-eint-i-magistrale-i2c-analiza-konfliktow">Przerwania (EINT) i magistrale I2C — analiza konfliktów<a class="headerlink" href="#przerwania-eint-i-magistrale-i2c-analiza-konfliktow" title="Permanent link">&para;</a></h2>
+<p>Poniższe oparte jest na dokładnym pinout V3S z <code>pcb/local_lib/V3S_AXP209.kicad_sym</code> (to
+transkrypcja pinów krzemu, nie stan narysowanego schematu — traktowane tu jako źródło
+referencyjne, tak samo jak <code>doc/V3S_CDR_STD_V1_0_20150514.pdf</code>).</p>
+<p><strong>Peryferia wymagające przerwania od hosta:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Peryferium</th>
+<th>Sygnał</th>
+<th>Dlaczego potrzebne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP2518FD (CAN)</td>
+<td>pin <strong>INT</strong> (dedykowany, active-low)</td>
+<td><code>mcp251xfd</code> wymaga <code>interrupts</code> w DT — bez tego brak zdarzeniowej obsługi ramek</td>
+</tr>
+<tr>
+<td>TSC2007 (dotyk)</td>
+<td>nPENIRQ</td>
+<td>standardowe zdarzeniowe wykrywanie dotknięcia (można pollować, ale IRQ jest właściwym podejściem)</td>
+</tr>
+<tr>
+<td>AXP209 (PMIC)</td>
+<td>pin <strong>IRQ/WAKEUP</strong></td>
+<td><code>axp20x</code> multipleksuje przez ten jeden fizyczny pin wiele zdarzeń wewnętrznych (PEK short/long press, insert/remove ACIN, itd.) — <strong>bez tego pinu przycisk zasilania z pkt. 1.4 nie zadziała</strong>, to nie jest opcjonalne</td>
+</tr>
+<tr>
+<td>STM32 (kontroler audio/przycisków, pkt. 11)</td>
+<td>GPIO open-drain dedykowany</td>
+<td>żądanie komunikacji I2C (zmiana <code>STATUS</code>: PTT/Vol+/Vol−/AUX/jack-detect) — analogicznie do IRQ AXP209, jeden fizyczny pin multipleksuje wiele zdarzeń wewnętrznych STM32</td>
+</tr>
+</tbody>
+</table>
+<p>Cztery peryferia, cztery przerwania (od dodania STM32, pkt. 11). LRADC (klawisze, pkt. 4.3) i
+EPHY (Ethernet, pkt. 8) mają własne wewnętrzne linie przerwań podpięte bezpośrednio do GIC na
+poziomie krzemu — <strong>nie zużywają</strong> budżetu pinów EINT poniżej.</p>
+<p><strong>Piny EINT-capable w tym pakiecie</strong>: wyłącznie <strong>PB0-PB9</strong> (<code>PB_EINT0-9</code>) i <strong>PG0-PG5</strong>
+(<code>PG_EINT0-5</code>) — żaden inny port nie ma w tym pinout nazwanej funkcji EINT. PG0-PG5 są w
+całości zajęte przez SD/microSD (pkt. 6), więc realny budżet przerwań to wyłącznie Port B.</p>
+<p><strong>Dokładny rozkład Portu B</strong> (skorygowane względem wcześniejszego, mniej precyzyjnego opisu —
+UART2, PWM0/1 i TWI0 mają w rzeczywistości <strong>osobne, nienachodzące na siebie piny</strong>, nie
+współdzielony blok):</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Funkcje alternatywne</th>
+<th>Przydział w tym projekcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PB0</td>
+<td>UART2_TX / PB_EINT0</td>
+<td>UART2_TX → GPS</td>
+</tr>
+<tr>
+<td>PB1</td>
+<td>UART2_RX / PB_EINT1</td>
+<td>UART2_RX → GPS</td>
+</tr>
+<tr>
+<td>PB2</td>
+<td>UART2_RTS / PB_EINT2</td>
+<td><strong>wolny → EINT: MCP2518FD INT</strong> (RTS niepotrzebny dla GPS)</td>
+</tr>
+<tr>
+<td>PB3</td>
+<td>UART2_CTS / PB_EINT3</td>
+<td><strong>wolny → EINT: TSC2007 nPENIRQ</strong> (CTS niepotrzebny dla GPS)</td>
+</tr>
+<tr>
+<td>PB4</td>
+<td>PWM0 / PB_EINT4</td>
+<td>PWM0 → EN podświetlenia (PT4101)</td>
+</tr>
+<tr>
+<td>PB5</td>
+<td>PWM1 / PB_EINT5</td>
+<td><strong>wolny → EINT: AXP209 IRQ/WAKEUP</strong> (PWM1 niepotrzebny, jeden kanał PWM wystarcza na backlight)</td>
+</tr>
+<tr>
+<td>PB6</td>
+<td>TWI0_SCK / PB_EINT6</td>
+<td><strong>EINT: STM32 IRQ</strong> (kontroler audio/przycisków, pkt. 11) — TWI0 nadal nieużywany jako magistrala, pin wykorzystany tylko jako EINT</td>
+</tr>
+<tr>
+<td>PB7</td>
+<td>TWI0_SDA / PB_EINT7</td>
+<td><strong>wolny — ostatnia rezerwa EINT</strong> (TWI0 nieużywany)</td>
+</tr>
+<tr>
+<td>PB8</td>
+<td>TWI1_SCK / UART0_TX / PB_EINT8</td>
+<td>UART0_TX → debug</td>
+</tr>
+<tr>
+<td>PB9</td>
+<td>TWI1_SDA / UART0_RX / PB_EINT9</td>
+<td>UART0_RX → debug</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Odpowiedź wprost: czy jest konflikt UART0 / I2C?</strong> Na pinach PB8/PB9 — <strong>technicznie tak</strong>:
+to te same 2 piny co TWI1 (TWI1_SCK/TWI1_SDA), jedna funkcja na raz. Nie jest to jednak problem
+w praktyce: TWI1 ma <strong>drugą, całkiem niezależną lokalizację</strong> na <code>PE21/PE22</code>
+(<code>CSI_SCK/TWI1_SCK/UART1_TX</code> i <code>CSI_SDA/TWI1_SDA/UART1_RX</code>) — te piny nie są używane przez LCD
+(sygnały LCD_D2-D23 leżą na innych pinach Portu E, PE21/PE22 są poza tą grupą) ani przez nic
+innego w tym projekcie (brak kamery CSI, brak UART1).</p>
+<p><strong>Konsolidacja I2C na jedną magistralę</strong> — słuszna uwaga: AXP209 (adres 0x34) i TSC2007
+(0x48/0x49) nie kolidują adresowo, więc obydwa mogą siedzieć na <strong>jednej</strong> magistrali zamiast
+dwóch. Kluczowe jest to, <strong>którą</strong> magistralę/lokalizację się wybiera:</p>
+<ul>
+<li>Gdyby wspólną magistralę poprowadzić przez <strong>TWI0 (PB6/PB7)</strong> — piny te i tak są
+  EINT-capable (<code>PB_EINT6/7</code>), więc zostałyby zajęte przez I2C niezależnie od tego, czy obsługuje
+  jedno urządzenie czy dwa. <strong>Zero zysku</strong> w budżecie EINT.</li>
+<li>Prowadząc wspólną magistralę zamiast tego przez <strong>TWI1 (PE21/PE22)</strong> — Port E <strong>nie ma w
+  ogóle</strong> funkcji EINT (patrz wyżej), więc nic tam nie jest "tracone". Efekt: <strong>PB6/PB7
+  zostają całkowicie wolne</strong> i to one, będąc EINT-capable, realnie powiększają pulę rezerwy.</li>
+</ul>
+<p><strong>Decyzja: jedna magistrala, TWI1 na PE21/PE22, wszystkie trzy urządzenia (AXP209 + TSC2007 +
+STM32, pkt. 11) na niej</strong> — to jest sposób na uzyskanie dodatkowej rezerwy EINT, o który
+pytałeś (nadal aktualne po dodaniu STM32, bo Port E nadal nie ma EINT — trzecie urządzenie na
+TWI1 nic nie kosztuje w budżecie przerwań). TWI0 (PB6/PB7) jako <strong>magistrala</strong> zostaje
+całkowicie nieużyty w tym projekcie — PB6 wykorzystany jednak jako zwykły EINT (IRQ STM32, pkt.
+11.2), zostawiając <strong>PB7 jako ostatnią rezerwę</strong> (np. card-detect SD czy drugie przerwanie z
+MCP2518FD, gdyby zaszła taka potrzeba). UART0 (PB8/PB9) nadal nie koliduje z niczym — TWI1
+fizycznie stoi na PE21/22, nie na PB8/9.</p>
+<p><strong>Kompromis do świadomego zaakceptowania</strong>: jedna wspólna magistrala oznacza, że zawis/glitch
+jednego urządzenia (np. TSC2007 przy ESD na panelu dotykowym — realny, znany tryb awarii
+tanich kontrolerów rezystancyjnych) może chwilowo zablokować też komunikację z <strong>pozostałymi
+dwoma</strong> urządzeniami (AXP209: odczyt baterii, zdarzenia PEK; STM32: stan przycisków), dopóki
+magistrala się nie odzyska — ryzyko rośnie z liczbą urządzeń na wspólnej magistrali (teraz
+trzy, nie dwa). Mitygacja jest standardowa i już dostępna w mainline: sterownik I2C na V3S
+(<code>sun6i-i2c</code>/kontroler TWI) ma timeout na transakcję, a jądro Linux ma ogólny mechanizm
+odzyskiwania zawieszonej magistrali I2C (bit-banging SCL do odblokowania SDA) — nie jest to
+"wszystko martwe do rebootu", tylko chwilowe opóźnienie do czasu recovery. Jeśli w praktyce
+(bring-up) okaże się to realnym problemem, rozdział na dwie magistrale (np. TWI0+TWI1) jest
+możliwy bez zmiany reszty przydziału pinów (koszt: utrata ostatniej rezerwy EINT z powrotem).</p>
+<h2 id="tabela-alokacji-zasobow-v3s-podsumowanie-sekcji-1-10">Tabela alokacji zasobów V3S (podsumowanie sekcji 1-10)<a class="headerlink" href="#tabela-alokacji-zasobow-v3s-podsumowanie-sekcji-1-10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Zasób</th>
+<th>Przeznaczenie</th>
+<th>Uwagi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDC0 (PF0-PF5)</td>
+<td>microSD systemowa (gniazdo z pokrywką blokującą), nie eMMC — decyzja 2026-07-24</td>
+<td>wyklucza JTAG i UART0(PF) na tych samych pinach</td>
+</tr>
+<tr>
+<td>SDC1 (PG0-PG5)</td>
+<td>SD/microSD wymienna (dane)</td>
+<td>poza listą bootowalnych urządzeń BROM (celowo); zajmuje cały PG_EINT0-5</td>
+</tr>
+<tr>
+<td>SPI0 (SDC2-pins, PC0-PC3)</td>
+<td>MCP2518FD (CAN)</td>
+<td>SDC2 jako MMC nieużywany w tym projekcie</td>
+</tr>
+<tr>
+<td>UART0 (PB8/PB9)</td>
+<td>debug console</td>
+<td>druga lokalizacja (PF zajęte przez microSD systemową); bez konfliktu z TWI1, bo TWI1 przeniesiony na PE21/22</td>
+</tr>
+<tr>
+<td>UART2 TX/RX (PB0/PB1)</td>
+<td>GPS MAX-M10S</td>
+<td>RTS/CTS (PB2/PB3) świadomie NC — uwalnia je pod EINT</td>
+</tr>
+<tr>
+<td>PB2 (EINT)</td>
+<td>IRQ: MCP2518FD (pin INT)</td>
+<td></td>
+</tr>
+<tr>
+<td>PB3 (EINT)</td>
+<td>IRQ: TSC2007 (nPENIRQ)</td>
+<td></td>
+</tr>
+<tr>
+<td>PB4 (PWM0)</td>
+<td>EN podświetlenia (PT4101)</td>
+<td></td>
+</tr>
+<tr>
+<td>PB5 (EINT)</td>
+<td>IRQ: AXP209 (IRQ/WAKEUP)</td>
+<td>PWM1 na tym pinie nieużywany — jeden kanał PWM wystarcza</td>
+</tr>
+<tr>
+<td>PB6 (EINT)</td>
+<td>IRQ: STM32 (kontroler audio/przycisków, pkt. 11)</td>
+<td>TWI0 nadal nieużywany jako magistrala; pin wykorzystany tylko jako EINT</td>
+</tr>
+<tr>
+<td>PB7 (EINT)</td>
+<td><strong>wolny — ostatnia rezerwa</strong></td>
+<td>TWI0 nieużywany jako magistrala</td>
+</tr>
+<tr>
+<td>TWI1 (PE21/PE22)</td>
+<td>I2C → <strong>AXP209 + TSC2007 + STM32</strong> (wspólna magistrala, pkt. 11)</td>
+<td>świadomie nie na PB8/9, żeby nie kolidować z UART0; Port E nie ma EINT, więc nic tu nie tracimy</td>
+</tr>
+<tr>
+<td>STM32 (kontroler audio/przycisków)</td>
+<td>Headset PTT/Vol+/Vol−, jack-detect, przyciski dodatkowe poza LRADC</td>
+<td>pkt. 11; STM32L432KCU6 (QFN-32), zasilanie z VCC-IO 3.3V</td>
+</tr>
+<tr>
+<td>LRADC0 (+LRADC1?)</td>
+<td>klawisze funkcyjne</td>
+<td>potwierdzić liczbę kanałów w datasheet; własna linia IRQ do GIC, nie zużywa EINT</td>
+</tr>
+<tr>
+<td>USB OTG</td>
+<td>FEL / debug gadget</td>
+<td>device-only; D+/D-/GND + VBUS tylko do wykrywania kabla (AXP209 insert/remove IRQ, <code>N_VBUSEN</code> nieaktywny) — decyzja 0.1</td>
+</tr>
+<tr>
+<td>GPIO AXP209 (GPIO0/1)</td>
+<td>ADC pomiaru Vin 8-40V</td>
+<td>zakres wejściowy ADC ~0.7-2.8V (zweryfikować <code>REG85H</code>)</td>
+</tr>
+<tr>
+<td>AXP209 BACKUP</td>
+<td>LIR2032, zasila LDO1 → VCC-RTC V3S (wbudowany RTC)</td>
+<td>musi być realnie podłączony, nie NC; MCP79410 nieużywany — decyzja 0.3</td>
+</tr>
+<tr>
+<td>AXP209 PEK/PWRON</td>
+<td>przycisk zasilania</td>
+<td><code>axp20x-pek</code>, mainline</td>
+</tr>
+<tr>
+<td>VCC-RTC V3S (ball 98)</td>
+<td>RTC wbudowany, zasilany z LDO1 AXP209</td>
+<td>patrz pkt. 1.2; MCP79410 rozważony, nieużyty (decyzja 0.3)</td>
+</tr>
+<tr>
+<td>GPIO wolny (np. jeden z PB6/PB7 rezerwy, lub inny wolny PIO poza tabelą EINT)</td>
+<td>opcjonalnie: SHDN chipu MAX2674/76 (opcja 7.3) lub sterowanie RF switch anteny GPS (opcja zapasowa 7.4)</td>
+<td>nieobowiązkowe — patrz pkt. 7; opcja 7.3 (rekomendowana) w ogóle nie wymaga GPIO do samej decyzji przełączania</td>
+</tr>
+</tbody>
+</table>
+<p>Budżet EINT: 4 przerwania obsadzone (PB2/PB3/PB5/PB6 — ostatni od dodania STM32, pkt. 11) +
+<strong>1 w rezerwie</strong> (PB7) — starczy jeszcze np. na card-detect SD, gdyby zaszła taka potrzeba, ale
+budżet jest już prawie wyczerpany; kolejne przerwanie wymagałoby albo rozdziału TWI0/TWI1 z
+powrotem (odzyskanie PB6 kosztem powrotu do dwóch magistrali), albo przeniesienia funkcji na
+GPIO expander/STM32 (który już i tak siedzi na I2C, pkt. 11).</p>
+<hr />
+<h2 id="mainline-linux-zbiorcze-podsumowanie-ryzyka">Mainline Linux — zbiorcze podsumowanie ryzyka<a class="headerlink" href="#mainline-linux-zbiorcze-podsumowanie-ryzyka" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Podsystem</th>
+<th>Sterownik</th>
+<th>Ryzyko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V3S core, DDR, EPHY</td>
+<td>mainline sun8i-v3s</td>
+<td><strong>brak</strong> — już potwierdzone na sprzęcie w tym projekcie</td>
+</tr>
+<tr>
+<td>Display (DE2+TCON, fbdev)</td>
+<td><code>sun8i-v3s-display-engine</code>/<code>-tcon</code></td>
+<td><strong>brak</strong> — już potwierdzone na sprzęcie (panel 5" 800×480)</td>
+</tr>
+<tr>
+<td>AXP209 (mfd/regulator/pek/adc/power_supply/gpio)</td>
+<td><code>axp20x-*</code></td>
+<td><strong>brak</strong> — jeden z najdojrzalszych PMIC-ów w mainline</td>
+</tr>
+<tr>
+<td>MCP2518FD (CAN-FD SPI)</td>
+<td><code>mcp251xfd</code></td>
+<td><strong>brak</strong> — dojrzały, szeroko używany, zweryfikowane bezpośrednio na tagu v6.12</td>
+</tr>
+<tr>
+<td>TSC2007 (dotyk I2C)</td>
+<td><code>tsc2007</code></td>
+<td><strong>brak</strong> — prosty, dojrzały</td>
+</tr>
+<tr>
+<td>RTC wbudowany V3S (wybrany, decyzja 0.3)</td>
+<td><code>rtc-sun6i</code> (<code>allwinner,sun8i-v3-rtc</code>)</td>
+<td><strong>brak</strong> — zweryfikowane na tagu v6.12, pełny driver</td>
+</tr>
+<tr>
+<td>RTC MCP79410 (rozważony, nieużyty — patrz 0.3)</td>
+<td><code>rtc-ds1307</code> (<code>microchip,mcp7941x</code>)</td>
+<td><strong>brak</strong> — uniwersalny, dojrzały driver, nieaktualne dla tego BOM</td>
+</tr>
+<tr>
+<td>LRADC keys</td>
+<td><code>sun4i-lradc-keys</code></td>
+<td><strong>niskie</strong> — potwierdzić liczbę kanałów wyprowadzonych w tym pakiecie</td>
+</tr>
+<tr>
+<td>microSD ×2 (systemowa SDC0 + danych SDC1)</td>
+<td><code>sunxi-mmc</code></td>
+<td><strong>brak</strong> — ten sam driver co dla eMMC, bez zmian software'owych po odrzuceniu eMMC (pkt. 6)</td>
+</tr>
+<tr>
+<td>GPS MAX-M10S</td>
+<td>brak potrzeby (userspace NMEA/UBX)</td>
+<td><strong>brak</strong></td>
+</tr>
+<tr>
+<td>Antena GPS: MAX2674/MAX2676 (RF switch+LNA+bias) lub PE4259 (fallback)</td>
+<td>brak potrzeby (czysto analogowe)</td>
+<td><strong>brak</strong> — ale dostępność MAX2674/76 do potwierdzenia przy BOM (pkt. 7.3)</td>
+</tr>
+<tr>
+<td>ATA6561, TPS61240, PT4101, SY8088</td>
+<td>brak potrzeby (czysto analogowe/fixed)</td>
+<td><strong>brak</strong></td>
+</tr>
+<tr>
+<td>USB OTG (FEL/gadget)</td>
+<td><code>musb</code> sunxi + BROM FEL</td>
+<td><strong>brak</strong></td>
+</tr>
+<tr>
+<td>A/B updates (RAUC)</td>
+<td><code>BR2_PACKAGE_RAUC</code> (Buildroot) + U-Boot bootcount/altbootcmd</td>
+<td><strong>brak</strong> — potwierdzony pakiet Buildroot, ugruntowany mechanizm</td>
+</tr>
+<tr>
+<td>Audio (kodek wbudowany V3S)</td>
+<td>ALSA (<code>sun8i-codec</code>/<code>sun4i-i2s</code> rodzina, do potwierdzenia dokładny compatible dla V3S)</td>
+<td><strong>niskie, niepotwierdzone tu wprost</strong> — kodek na tej rodzinie SoC generalnie wspierany w mainline, ale nie zweryfikowane w tej sesji dla konkretnie V3S; patrz pkt. 11.1 i "Otwarte tematy"</td>
+</tr>
+<tr>
+<td>STM32 (kontroler audio/przycisków, pkt. 11)</td>
+<td>brak potrzeby kernel drivera — odczyt userspace przez <code>/dev/i2c-X</code> + GPIO IRQ (<code>/dev/gpiochipN</code>)</td>
+<td><strong>brak ryzyka mainline</strong> (nic nowego w kernelu), ale <strong>cały firmware STM32 pisany od zera</strong> w tym projekcie — patrz pkt. 11.4</td>
+</tr>
+</tbody>
+</table>
+<p>Cały projekt siedzi bardzo dobrze w mainline — <strong>żaden blok nie wymaga out-of-tree
+patcha ani vendor kernela</strong>, poza jednym wyjątkiem historycznym opisanym w "Dodatku: migracja
+kernela" (driver dotyku NS2009 na <em>obecnej</em> płycie deweloperskiej, nie na terminalu — tam
+używamy TSC2007, w pełni mainline). To istotnie różni się od wielu innych tanich SoC IPC,
+gdzie peryferia bywają wspierane tylko w kernelu producenta.</p>
+<hr />
+<h2 id="decyzje-stan-na-2026-07-23-uzupenione-przy-scaleniu-2026-07-24">Decyzje (stan na 2026-07-23, uzupełnione przy scaleniu 2026-07-24)<a class="headerlink" href="#decyzje-stan-na-2026-07-23-uzupenione-przy-scaleniu-2026-07-24" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Pojemność LiPo</strong> — <strong>później</strong>. Metoda liczenia w pkt. 1.1 gotowa, do zastosowania po
+   finalizacji obudowy.</li>
+<li><strong>Złącze zasilania 8-40V</strong> — <strong>M12 5-pin, łączone z CAN</strong> (nie osobne złącza), pinout
+   wewnętrzny ostateczny: 1-VCC, 2-GND, 3-CAN_H, 4-CAN_L, 5-EARTH/PE — zob. pkt. 2.</li>
+<li><strong>IC buck 24V→5V</strong> — <strong>TPS54360B</strong>, potwierdzone.</li>
+<li><strong>5" czy 7" LCD</strong> — <strong>5"</strong>, panel już posiadany (BL050S061-17/T050SWV012T, zob. pkt. 4.1).</li>
+<li><strong>Ogniwo BACKUP</strong> — <strong>LIR2032</strong>, zob. analiza bezpieczeństwa w pkt. 1.2. Konkretny
+   model/pojemność (mAh) wciąż otwarte — patrz "Otwarte tematy".</li>
+<li><strong>Izolowany CAN transceiver</strong> — <strong>nieizolowany</strong> (ATA6561), potwierdzone; dodatkowo
+   wzmocnione przez to, że złącze M12 (decyzja 2) fizycznie wymusza wspólną masę CAN/zasilanie.</li>
+<li><strong>Złącze portu debug/FEL (pkt. 9)</strong> — <strong>JST</strong>, wyłącznie do celów serwisowych/debug (nie
+   panelowe gniazdo USB-A/Micro/C) — pasuje do niskiego priorytetu tego punktu z briefu.</li>
+<li><strong>Liczba kanałów CAN</strong> — <strong>jeden</strong>. Jeśli w szkicu KiCad istnieje druga instancja ATA6561,
+   traktować jako coś do usunięcia/wyjaśnienia przy najbliższym porządkowaniu schematu, nie
+   jako zamierzoną redundancję.</li>
+<li><strong>Kontroler CAN</strong> — <strong>MCP2518FD</strong> (nie MCP2515/MCP25625/kombo), decyzja architektoniczna:
+   osobny kontroler + osobny transceiver. Pełne uzasadnienie i historia w pkt. 5.5.</li>
+<li><strong>Baza kernela</strong> — <strong>Linux 6.12.95 LTS</strong> (mainline <code>buildroot-mainline</code>), zmigrowana i
+    potwierdzona na sprzęcie (LicheePi Zero) 2026-07-19, przed rozpoczęciem prac nad
+    terminalem — patrz "Dodatek: migracja kernela". Terminal startuje od razu z tej bazy, nie
+    z historycznego forka 5.2.y.</li>
+<li><strong>Aktualizacje systemu</strong> — schemat <strong>A/B przez RAUC</strong> + mechanizm U-Boot <code>bootcount</code> —
+    patrz "Dodatek: aktualizacje systemu — schemat A/B" (pojemność nośnika zaktualizowana pod
+    microSD w decyzji 15 niżej, eMMC już nieaktualne).</li>
+<li><strong>VBUS AXP209 / port USB debug</strong> — <strong>rozdzielone od zasilania systemu, ale podłączone
+    wyłącznie do wykrywania obecności kabla</strong> (<code>N_VBUSEN</code> nieaktywny, insert/remove IRQ na
+    AXP209) — rozstrzyga sprzeczność 0.1. Zob. pkt. 1.3 i 9.</li>
+<li><strong>Transceiver CAN</strong> — <strong>ATA6561 potwierdzone</strong>, bez wymogu certyfikowanej rodziny
+    FD-rated — rozstrzyga sprzeczność 0.2. Zob. pkt. 5.1.</li>
+<li><strong>RTC</strong> — <strong>wbudowany RTC V3S</strong> (VCC-RTC z LDO1 AXP209), MCP79410 nieużyty w BOM (niższy
+    koszt, mniej routingu) — rozstrzyga sprzeczność 0.3. Zob. pkt. 1.2.</li>
+<li><strong>Pamięć systemowa — microSD zamiast eMMC</strong> (2026-07-24) — eMMC odrzucone (trudna
+    dostępność, ok. 2-4× wyższa cena). Zamiast tego: gniazdo microSD z <strong>pokrywką blokującą</strong>
+    na SDC0 (system + aplikacja) + osobna karta SD/microSD wymienna na SDC1 (dane) — ten sam
+    logiczny podział ról jak wcześniej, tylko inna realizacja fizyczna. Zob. pkt. 6.</li>
+<li><strong>GPS — MAX-M10S + dwie anteny</strong> (2026-07-24) — moduł zmieniony z MAX-M10C na MAX-M10S;
+    dodana antena wewnętrzna (pasywna, domyślna) obok zewnętrznej (aktywna, SMA+pigtail
+    U.FL), z automatycznym przełączaniem przez dedykowany chip <strong>MAX2674/MAX2676</strong> (rekomendacja
+    główna) lub RF switch PE4259 sterowany z wolnego GPIO + odczyt UBX-MON-RF (fallback).
+    Switched-SMA z pierwotnej rekomendacji odrzucone — niedostępne w formie pigtail. Zob.
+    pkt. 7.</li>
+<li><strong>Audio + kontroler przycisków STM32</strong> (2026-07-25) — płyta ma też posłużyć do budowy
+    innego urządzenia wymagającego dźwięku (słuchawki+mikrofon) i obsługi przycisków headsetu
+    (PTT/Vol+/Vol−) + dodatkowych przycisków poza zakresem LRADC. Audio: aktywacja wbudowanego
+    kodeka V3S (piny wcześniej nieużywane). Przyciski: dodany <strong>STM32L432KCU6</strong> (QFN-32) jako
+    koprocesor I2C na współdzielonej magistrali TWI1 + EINT na <strong>PB6</strong> (ostatnia rezerwa EINT
+    spada do jednego pinu, PB7). Zob. pkt. 11.</li>
+</ol>
+<p>Wszystkie trzy sprzeczności z sekcji 0 oraz trzy dodatkowe zmiany decyzji (15-17) zostały
+wprowadzone przez użytkownika 2026-07-24/25 — sekcja 0 zachowuje historię wcześniejszych
+stanowisk dla kontekstu.</p>
+<hr />
+<h2 id="dodatek-migracja-kernela-52y-61295-lts">Dodatek: migracja kernela 5.2.y → 6.12.95 LTS<a class="headerlink" href="#dodatek-migracja-kernela-52y-61295-lts" title="Permanent link">&para;</a></h2>
+<p><em>(Treść w całości z notatnika 2026-07-19, punkt 6 — zrobiona i potwierdzona na sprzęcie przed
+otwarciem prac nad terminalem; zachowana tu w pełni, bo dokument decyzji 2026-07-23 zakłada
+tę bazę kernela jako już gotową, nie tłumacząc skąd się wzięła.)</em></p>
+<p><strong>Problem</strong>: pierwotny kernel projektu to fork Lichee-Pi, branch <code>zero-5.2.y</code> (Linux 5.2,
+połowa 2019). Pytanie: czy da się to podnieść bez utraty działającego LCD/dotyku, i czy stary
+kernel to problem bezpieczeństwa, zwłaszcza przy ewentualnym Ethernecie.</p>
+<p><strong>Ustalenia (sprawdzone bezpośrednio w źródłach mainline Linux, nie z pamięci)</strong>:
+- Linux 5.2 to release <strong>nie-LTS</strong> — ostatnia wersja 5.2.21 wyszła w październiku 2019,
+  ok. 4 miesiące wsparcia. Od tego czasu (stan na 2026-07-19: <strong>ponad 6.5 roku</strong>) zero
+  backportów bezpieczeństwa.
+- Powód użycia forka <code>zero-5.2.y</code> (a nie <code>zero-4.13.y</code>) opisany w <code>PRZEWODNIK_BUDOWY.md</code>:
+  pusty <code>sun8i_v3s_quirks</code> bez flagi <code>has_channel_0</code> w <code>sun4i_tcon.c</code> na starszej gałęzi
+  Lichee-Pi. <strong>Sprawdzone w aktualnym mainline</strong> (<code>drivers/gpu/drm/sun4i/sun4i_tcon.c</code>,
+  torvalds/linux): <code>sun8i_v3s_quirks</code> ma tam <code>.has_channel_0 = true</code> — poprawka już jest
+  upstream. To był najpewniej artefakt wczesnej/niekompletnej gałęzi w repo Lichee-Pi, nie
+  realna luka w mainline.
+- Driver dotyku <strong>NS2009</strong> — <strong>korekta po realnym sprawdzeniu przy migracji</strong>: patch
+  dodający <code>ns2009.c</code> został zgłoszony do mainline w 2017 razem z bindingiem DT, ale sam
+  <strong>sterownik nigdy nie został scalony</strong> — sprawdzone bezpośrednio w drzewie źródeł
+  (<code>git ls-tree</code> na tagu 6.12.95 i na aktualnym <code>master</code>, <code>drivers/input/touchscreen/ns2009.c</code>
+  nie istnieje w żadnym z nich). To co jest w mainline to tylko sam generyczny binding
+  <code>touchscreen_parse_properties()</code>, którego sterownik używa — sam plik sterownika trzeba
+  było przenieść ręcznie jako patch, uwspółcześniony do dzisiejszego API kernela (stary
+  <code>input-polldev</code>, usunięty z mainline, zastąpiony <code>input_setup_polling()</code>). Szczegóły w
+  <code>PRZEWODNIK_BUDOWY.md</code> pkt 12.5. <strong>To jedyne miejsce w tej analizie, gdzie oryginalne
+  ustalenie okazało się błędne</strong> — TCON quirk faktycznie był już naprawiony w mainline,
+  sterownik dotyku nie. Nie zmienia to końcowego wniosku: żadna z tych dwóch rzeczy nie
+  okazała się blokerem, obie dały się przenieść bez odtwarzania oryginalnego bringupu od
+  zera.</p>
+<p><strong>Co realnie zostało do zrobienia przy migracji</strong> (niezerowa praca, ale dużo mniejsza niż
+oryginalny bringup): port węzła DT dla LCD (timing panelu, backlight, NS2009 na I2C, LRADC
+keypad) pod konwencje nowszego jądra; ponowna weryfikacja tricku z odpinaniem vtcon1
+(workaround na korupcję fbcon); U-Boot prawdopodobnie bez zmian (już poprawnie przekazuje
+framebuffer przez <code>simplefb</code>).</p>
+<p><strong>Wersja wybrana</strong>: LTS <strong>6.12.95</strong> (konkretny tag, nie "6.12 lub 6.6 ogólnie" — wybrany m.in.
+dlatego że miał już ~20 miesięcy realnej eksploatacji na starych SBC na 2026-07, mniej
+regresji niż świeższy 6.18).</p>
+<p><strong>Efekt uboczny dla CAN (sekcja 5)</strong>: przy 6.12/6.6 znika problem backportu sterowników CAN
+FD (<code>mcp25xxfd</code> od ~5.9/5.10, <code>tcan4x5x</code> od 5.4) — oba już wbudowane. Dodatkowy argument za
+zrobieniem tego upgrade'u przed projektowaniem CAN front-endu terminala.</p>
+<p><strong>Bezpieczeństwo</strong>: obawa zasadna. Bez Ethernetu ryzyko ograniczone (głównie
+lokalne/fizyczne wektory), ale <strong>z Ethernetem realnie rośnie powierzchnia ataku</strong> — pełny
+stos TCP/IP, netfilter, wszystko sieciowe w kernelu miało 6.5 roku nienaprawionych CVE na
+starym forku.</p>
+<h3 id="wynik-zrobione-i-potwierdzone-na-sprzecie-2026-07-19">Wynik: zrobione i potwierdzone na sprzęcie (2026-07-19)<a class="headerlink" href="#wynik-zrobione-i-potwierdzone-na-sprzecie-2026-07-19" title="Permanent link">&para;</a></h3>
+<p>Migracja wykonana dokładnie jak zaplanowano powyżej — na LicheePi Zero, w osobnym drzewie
+Buildroota (<code>~/lichee/V3S/buildroot-mainline</code>, oryginalne <code>~/lichee/V3S/buildroot</code> zostało
+nietknięte jako punkt odwrotu), równolegle do prac nad terminalem. <strong>Pełny opis techniczny:
+<code>PRZEWODNIK_BUDOWY.md</code>, sekcja 12.</strong></p>
+<ul>
+<li><strong>Wersja: 6.12.95</strong> (LTS).</li>
+<li><strong>LCD (timing panelu, tcon0) i U-Boot</strong> — bez niespodzianek, zgodnie z przewidywaniem.
+  U-Boot faktycznie bez zmian.</li>
+<li><strong>Sterownik dotyku NS2009</strong> — jedyne miejsce gdzie oryginalne ustalenie było błędne (patrz
+  korekta wyżej) — wymagał realnego portu, nie tylko podpięcia DT.</li>
+<li><strong>Dwie rzeczy odkryte dopiero na sprzęcie, nieprzewidziane wcześniej</strong>: (1) biały ekran po
+  starcie mimo poprawnie zbindowanego <code>sun4i-drm</code> — brakująca <code>CONFIG_DRM_FBDEV_EMULATION</code> w
+  bazowym <code>sunxi_defconfig</code> (nie ma tego problemu przy <code>multi_v7_defconfig</code>, ale ten jest za
+  duży/zbyt ogólny jak na ten cel); (2) busybox nie kompilował apletu <code>tc</code> przeciw nowym
+  nagłówkom (stare uapi struktury CBQ usunięte z mainline) — nieużywane, wyłączone jednym
+  wpisem w konfiguracji busyboksa.</li>
+<li>Trick z odpinaniem <code>vtcon1</code> (workaround na korupcję fbcon) <strong>zostawiony bez zmian, nie
+  przetestowany osobno pod kątem czy nadal jest potrzebny</strong> — działa, więc nie było powodu
+  ryzykować regresji tylko żeby to sprawdzić; <strong>wciąż otwarte pytanie na przyszłość</strong> (patrz
+  "Otwarte tematy").</li>
+<li><strong>Ethernet włączony po raz pierwszy w ogóle</strong> (na starym 5.2.y nigdy nie był aktywowany w
+  DT) — celowo hotplug/nieblokujący start (<code>ip link up</code> + <code>udhcpc -b</code> w tle), zgodnie z
+  wymaganiem żeby terminal polowy nie czekał na kabel przy starcie. Potwierdzone realnym
+  DHCP + odpowiedzią na ping z zewnętrznej maszyny.</li>
+<li><strong>Efekt uboczny dla CAN teraz potwierdzony, nie tylko teoretyczny</strong>: ten sam
+  <code>buildroot-mainline</code> ma już dostępne <code>mcp25xxfd</code>/<code>tcan4x5x</code> (CAN FD) — patrz sekcja 5.5.</li>
+</ul>
+<hr />
+<h2 id="dodatek-aktualizacje-systemu-schemat-ab-rauc">Dodatek: aktualizacje systemu — schemat A/B (RAUC)<a class="headerlink" href="#dodatek-aktualizacje-systemu-schemat-ab-rauc" title="Permanent link">&para;</a></h2>
+<p><em>(Treść w całości z notatnika 2026-07-19, punkt 8 — temat nieobecny w dokumencie decyzji
+2026-07-23, uzupełnia sekcję 6 (microSD systemowa + SD danych, dawniej eMMC+SD) o warstwę
+softwarową aktualizacji. Zaktualizowane 2026-07-24 pod zmianę decyzji eMMC→microSD, patrz
+decyzja 15 — logika A/B i RAUC opisana niżej jest niezależna od tego, czy nośnik jest
+lutowany czy w gnieździe, zmienia się tylko pojemność/wytrzymałość nośnika.)</em></p>
+<p><strong>Problem</strong>: co daje podział A/B, czy pozwala na aktualizację bez wgrywania na kartę SD, ile
+pamięci potrzeba, czy pozwala na aktualizację przez Ethernet, wady/zalety. Sprawdzone na
+ugruntowanych mechanizmach: mainline U-Boot
+(<code>bootcount</code>/<code>upgrade_available</code>/<code>bootlimit</code>/<code>altbootcmd</code>) + RAUC.</p>
+<p><strong>Co daje</strong>: atomowa, bezpieczna aktualizacja. Nowa wersja pisana do NIEaktywnego slotu karty
+systemowej (SDC0) podczas gdy urządzenie normalnie działa na aktywnym (zero przestoju w
+trakcie zapisu). Po zapisie bootloader przełącza aktywny slot i robi reboot. Jeśli nowy slot
+nie wstanie poprawnie (limit nieudanych bootów), <strong>automatyczny rollback</strong> do poprzedniego,
+sprawdzonego slotu — urządzenia w polu nie da się łatwo zcegłować nieudaną aktualizacją,
+nawet przy zaniku zasilania w trakcie.</p>
+<p><strong>Karta SD (danych, SDC1) niepotrzebna do rutynowych aktualizacji</strong>: paczka aktualizacji
+trafia dowolnym kanałem (Ethernet, USB, karta SD tylko jako nośnik pliku) i jest zapisywana
+na karcie systemowej (SDC0) przez sam działający system — bez zewnętrznego przeflashowania z
+PC (choć od decyzji 15, wyjęcie i zewnętrzne zaprogramowanie karty systemowej jest teraz też
+możliwe jako opcja recovery, patrz pkt. 9).</p>
+<p><strong>Ethernet</strong>: tak, to główny use case tego mechanizmu (zob. sekcja 8 głównego dokumentu dla
+statusu Ethernetu — potwierdzony na sprzęcie). Narzędzie: <strong>RAUC</strong> — potwierdzony pakiet
+Buildroot (<code>BR2_PACKAGE_RAUC</code>, od Buildroot 2017.08), zbudowany na standardowym mechanizmie
+U-Boot (<code>upgrade_available</code>/<code>bootcount</code>/<code>bootlimit</code>/<code>altbootcmd</code>). Dokłada format podpisanych
+paczek, zarządzanie slotami, instalację przez HTTP(S) (<code>rauc install
+http://.../bundle.raucb</code>) albo lokalnie.</p>
+<p><strong>Pamięć — czy karta 4GB wystarczy</strong>: policzone realnie —
+- obecny obraz CanSensorHub: 69MB całości (kernel+rootfs+app),
+- z zapasem na cięższy mainline 6.12.95 + większy rootfs terminala: ~150MB/slot,
+- 2 sloty (A+B): ~300MB,
+- osobna, <strong>WSPÓLNA</strong> (nieduplikowana) partycja danych (logi/CSV/kalibracja/config) — <strong>musi
+  żyć poza wymianą A/B</strong>, inaczej aktualizacja kasuje kalibrację/logi. Nawet szczodrze:
+  500MB-1GB,
+- U-Boot + margines: kilkanaście MB.</p>
+<p>Razem ~1-1.5GB zajęte → <strong>karta 4GB+ daje 2.5-3GB+ zapasu, więcej niż wystarczająco</strong> — ta
+kalkulacja nie zależy od tego, czy nośnik to eMMC czy microSD, tylko od pojemności. <strong>Zmiana
+2026-07-24 (decyzja 15)</strong>: nośnik systemowy to teraz microSD w gnieździe z pokrywką blokującą,
+nie lutowany eMMC — patrz pkt. 6 dla pełnego uzasadnienia (dostępność/cena) i kompromisu
+(mniejsza odporność mechaniczna niż eMMC, częściowo zrekompensowana gniazdem z blokadą i
+rekomendacją karty przemysłowej/wysokiej wytrzymałości ze względu na cykle zapisu generowane
+właśnie przez aktualizacje A/B). Dodatkowa furtka awaryjna niezależna od A/B: tryb FEL
+Allwinnera (boot przez USB od hosta, patrz sekcja 9) jako sprzętowy recovery path — teraz
+drugorzędny, bo kartę systemową da się też wyjąć i zaprogramować zewnętrznie (patrz pkt. 9).</p>
+<p><strong>Wady</strong>: realna praca wdrożeniowa (skrypty U-Boota, integracja RAUC, dyscyplina trzymania
+danych poza slotami A/B, podpisywanie paczek przy aktualizacji sieciowej — wraca temat
+bezpieczeństwa Ethernetu z "Dodatku: migracja kernela"), plus 2× miejsce na obraz systemu
+(nieistotne przy 4GB+, patrz wyżej), plus niższa wytrzymałość zapisu karty microSD vs eMMC
+(zaadresowane wyborem karty przemysłowej, patrz pkt. 6).</p>
+<p><strong>Decyzja/rekomendacja</strong>: microSD (4GB+, klasa przemysłowa/wysokiej wytrzymałości) + A/B przez
+RAUC + mechanizm U-Boot bootcount. Kluczowy punkt projektowy do zapamiętania przy
+partycjonowaniu: partycja danych (logi/kalibracja) musi być osobna i wspólna dla obu slotów,
+nie duplikowana. <strong>Wciąż otwarte</strong> (patrz "Otwarte tematy"): dobór konkretnych rozmiarów
+partycji, konfiguracja RAUC (bundle format, klucze do podpisywania), integracja skryptów
+U-Boota z aktualnym <code>buildroot-mainline</code>, oraz konkretny model karty/gniazda (pkt. 6).</p>
+<hr />
+<h2 id="dodatek-panel-7-porownanie-40-pin-obecny-vs-50-pin-np-at070tn92">Dodatek: panel 7" — porównanie 40-pin (obecny) vs 50-pin (np. AT070TN92)<a class="headerlink" href="#dodatek-panel-7-porownanie-40-pin-obecny-vs-50-pin-np-at070tn92" title="Permanent link">&para;</a></h2>
+<p><em>(Treść w całości z notatnika 2026-07-19, punkt 9 — kontekst dla ewentualnej przyszłej zmiany
+na 7", odłożony bo sekcja 4.1 zdecydowała na razie o pozostaniu przy 5".)</em></p>
+<p><strong>Problem</strong>: jaka jest różnica między obecnie używanym panelem 40-pin a panelem 50-pin typu
+AT070TN92. Sprawdzone bezpośrednio w prawdziwym datasheecie Innolux AT070TN92 (złącze Hirose
+FH12A-50S-0.5SH) oraz w datasheecie V3S (nie z pamięci).</p>
+<p><strong>Rozdzielczość ta sama</strong>: AT070TN92 to też 800×480, tylko fizycznie <strong>7"</strong> (vs obecne 5").
+Siatka pikseli LVGL się nie zmienia, zmienia się tylko fizyczny rozmiar ekranu.</p>
+<p><strong>Głębia koloru</strong>: AT070TN92 niesie pełne <strong>RGB888</strong> (8 bit/kanał, R0-R7/G0-G7/B0-B7 = 24
+linie danych). Sprawdzone: <strong>V3S to udźwignie</strong> — piny LCD_D0-LCD_D23 istnieją w datasheecie,
+TCON ma tryb "8bit/3cycle RGB serial mode (RGB888)", Display Engine 2.0 wspiera pixel format
+RGB888. Typowy mały panel 40-pin (jak obecny) to zwykle RGB666 (18-bit) — mniej linii danych,
+stąd mniejsze złącze. Dla płaskiej UI (zakładki, przyciski, nie zdjęcia) różnica wizualnie
+mało istotna — V3S ma sprzętowy dither RGB666→RGB888, banding już zamaskowany.</p>
+<p><strong>Decydująca różnica — AT070TN92 to "surowy" panel TFT, nie "smart" moduł</strong>. Host musi sam
+wygenerować i <strong>prawidłowo zsekwencjonować</strong> dodatkowe szyny zasilające (wartości z
+datasheetu, nie szacunkowe):</p>
+<table>
+<thead>
+<tr>
+<th>Sygnał</th>
+<th>Napięcie (typ.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DVDD (logika)</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>AVDD (analog)</td>
+<td>~10.4V</td>
+</tr>
+<tr>
+<td>VGH (gate ON)</td>
+<td>~16.0V</td>
+</tr>
+<tr>
+<td>VGL (gate OFF)</td>
+<td>~-7.0V</td>
+</tr>
+</tbody>
+</table>
+<p>Wymagana kolejność włączania wprost z datasheetu: <strong>DVDD → VGL → VGH → Data → Backlight</strong>
+(odwrotnie przy wyłączaniu). Typowe małe panele 40-pin (jak obecny BL050S061-17) mają
+generator VGH/VGL zintegrowany na własnej taśmie FPC — host podaje tylko 3.3V + prosty
+2-przewodowy backlight. AT070TN92 wymaga dedykowanego układu bias/sekwencjonowania (np.
+rodzina TI TPS6516x) — realny dodatkowy komponent, koszt i miejsce na płytce, nie tylko
+więcej ścieżek do routingu.</p>
+<p><strong>Dodatkowo</strong>:
+- podświetlenie: ~9.9V @ 180mA (~1.8W) — potrzebny boost driver LED,
+- złącze fizycznie inne (50-pin 0.5mm Hirose) — nowy footprint na płytce niezależnie od
+  wyboru,
+- dotyk: obecny 5" NS2009 nie pasuje fizycznie do 7" (ani docelowy TSC2007 terminala) —
+  potrzebna nowa nakładka dotykowa dopasowana rozmiarem.</p>
+<p><strong>Decyzja/rekomendacja</strong>: AT070TN92 (i cała rodzina AT070TN9x) to inna <em>klasa</em> panelu, nie
+"ten sam panel z większym złączem". Jeśli w przyszłości celem będzie głównie większy ekran
+przy zachowanej prostocie zasilania, szukać 7" panelu ze <strong>zintegrowanym gate driverem na
+szkle</strong> (jak obecny), nie surowego modułu wymagającego zewnętrznego bias — oszczędza cały
+dodatkowy układ zasilania LCD.</p>
+<hr />
+<h2 id="otwarte-tematy-do-dalszego-rozpracowania">Otwarte tematy / do dalszego rozpracowania<a class="headerlink" href="#otwarte-tematy-do-dalszego-rozpracowania" title="Permanent link">&para;</a></h2>
+<p>Skonsolidowane z obu dokumentów źródłowych, z zaznaczeniem co już zostało rozstrzygnięte od
+czasu notatnika 2026-07-19.</p>
+<p><strong>Wciąż otwarte:</strong></p>
+<ul>
+<li><strong>Pojemność/model ogniwa LiPo głównego</strong> — metoda liczenia gotowa (pkt. 1.1), do
+  zastosowania po finalizacji obudowy/ergonomii terminala (też nieomówionej jeszcze).</li>
+<li><strong>Konkretny model/pojemność ogniwa na pinie BACKUP</strong> (LIR2032 — chemia/rodzina
+  potwierdzona, decyzja 5 — ale nie konkretny mAh/dostawca); teraz zasila wyłącznie RTC
+  wbudowany V3S (decyzja 0.3/14, patrz niżej), więc wymiar podtrzymania do przeliczenia pod
+  ten jeden odbiornik. Rozważana alternatywa <strong>MS621FE-FL11E</strong> (SMD, mniejszy footprint,
+  kosztem ~7.3× krótszego podtrzymania) przeanalizowana w pkt. 1.2 (podsekcja "Analiza:
+  rozważana zamiana LIR2032 → MS621FE-FL11E", 2026-07-30) — wciąż nierozstrzygnięte.</li>
+<li><strong>Weryfikacja realnego wsparcia suspend-to-RAM na sun8i-v3s</strong> (pkt. 1.4) — niepewne dla tego
+  SoC, nie sprawdzone w żadnym z dokumentów źródłowych.</li>
+<li><strong>EARTH/PE vs GND na złączu M12</strong> (pkt. 2) — czy PE w ogóle musi się stykać z GND obwodu, do
+  ustalenia przy layoucie.</li>
+<li><strong>Dokładne progi napięciowe ADC GPIO0/1 AXP209</strong> (<code>REG85H</code>, pkt. 2) — do zweryfikowania w
+  datasheecie przy projektowaniu dzielnika 8-40V.</li>
+<li><strong>Częstotliwość PWM podświetlenia PT4101</strong> (pkt. 3) — do dobrania eksperymentalnie na
+  prototypie.</li>
+<li><strong>Liczba kanałów LRADC faktycznie wyprowadzonych w tym pakiecie V3S</strong> (pkt. 4.3) — do
+  potwierdzenia w <code>doc/V3S_CDR_STD_V1_0_20150514.pdf</code>.</li>
+<li><strong>Dostępność/cena MAX2674 vs MAX2676 vs fallback PE4259</strong> (pkt. 7.3/7.4) — do potwierdzenia
+  przy BOM, w tym czy PE4259 (lub inny kandydat) przepuszcza DC bias jeśli fallback okaże się
+  potrzebny.</li>
+<li><strong>Konkretny model anteny wewnętrznej pasywnej (GPS)</strong> i konkretne złącze SMA panelowe +
+  pigtail U.FL dla anteny zewnętrznej (pkt. 7) — do wyboru u dostawcy.</li>
+<li><strong>Konkretny model karty microSD systemowej (klasa przemysłowa) i gniazda z pokrywką
+  blokującą</strong> (pkt. 6) — do wyboru u dostawcy przy BOM.</li>
+<li><strong>Trick odpinania <code>vtcon1</code></strong> — działa na 6.12.95, ale nie sprawdzone osobno czy nadal
+  potrzebne na tym kernelu, czy nowszy fbcon/DRM już nie ma tego problemu (patrz "Dodatek:
+  migracja kernela").</li>
+<li><strong>Wdrożenie A/B (RAUC)</strong> — dobór konkretnych rozmiarów partycji, konfiguracja RAUC (bundle
+  format, klucze do podpisywania paczek), integracja skryptów U-Boota
+  (<code>bootcount</code>/<code>altbootcmd</code>) z aktualnym <code>buildroot-mainline</code> (patrz "Dodatek: aktualizacje
+  systemu").</li>
+<li><strong>Docelowa obudowa/ergonomia terminala</strong> — nieomawiana jeszcze w żadnym z dokumentów
+  źródłowych.</li>
+<li><strong>Panel 7"</strong> — odłożone, nie blokujące (decyzja 4: 5" na v1). Jeśli temat wróci: szukać
+  panelu ze zintegrowanym gate driverem, patrz "Dodatek: panel 7"".</li>
+<li><strong>Realna różnica cenowa MCP2518FD+ATA6561 vs MCP25625</strong> przy finalizacji BOM (pkt. 5.5) —
+  nieoceniona w żadnej z dotychczasowych sesji.</li>
+<li><strong>Fizyczny interfejs headsetu — TRRS z drabinką rezystorową czy dedykowane przewody</strong> (pkt.
+  11.3) — świadomie zaprojektowane uniwersalnie (STM32 obsługuje oba), ale nie potwierdzone z
+  konkretnym produktem/headsetem.</li>
+<li><strong>Dokładne wartości komponentów aplikacyjnych kodeka audio V3S</strong> (pkt. 11.1) — kondensatory
+  sprzęgające MIC, dopasowanie HPVCCIN/HPVCCBP, bias mikrofonu — wymaga pełnego application
+  circuit z datasheetu Allwinner dla sekcji audio, nie sprawdzone w tej sesji.</li>
+<li><strong>Dokładny compatible/driver ALSA dla kodeka wbudowanego V3S</strong> (pkt. 11.1/11.4) — nie
+  zweryfikowane wprost w mainline w tej sesji, tylko założone przez analogię do rodziny sun8i.</li>
+<li><strong>Adres I2C STM32</strong> (pkt. 11.2) — dowolny wolny 7-bit adres, konkretna wartość do ustalenia
+  przy pisaniu firmware (nie koliduje z AXP209 0x34 ani TSC2007 0x48/0x49).</li>
+<li><strong>Dokładne progi ADC drabinki rezystorowej headsetu</strong> (pkt. 11.3) — zależą od konkretnego
+  modelu headsetu, stąd konfigurowalne rejestrem I2C zamiast zaszyte na sztywno; do kalibracji
+  przy dostępności realnego headsetu.</li>
+</ul>
+<p><strong>Rozstrzygnięte od 2026-07-19 (nie trzeba już wracać)</strong>:
+- ~~Dobór konkretnej przetwornicy 24V→5V~~ — <strong>TPS54360B</strong>, decyzja 3.
+- ~~Wybór ogniwa BACKUP: LIR2032 vs supercap~~ — <strong>LIR2032</strong> (chemia), decyzja 5.
+- ~~CAN FD: backport sterowników~~ — <strong>rozwiązane</strong>, <code>mcp251xfd</code>/<code>tcan4x5x</code> potwierdzone na
+  v6.12, patrz pkt. 5.5.
+- ~~Upgrade kernela 5.2.y → LTS~~ — <strong>zrobione i potwierdzone na sprzęcie</strong>, 6.12.95, patrz
+  "Dodatek: migracja kernela".
+- ~~5" czy 7" LCD~~ — <strong>5"</strong>, decyzja 4.
+- ~~AXP203 czy AXP209~~ — <strong>AXP209</strong>, pkt. 1.5.
+- ~~Kontroler CAN: MCP2515/MCP25625/kombo czy osobny~~ — <strong>MCP2518FD + osobny transceiver</strong>,
+  decyzja 9 / pkt. 5.5.
+- ~~Transceiver CAN: ATA6561 vs rodzina FD-rated~~ — <strong>ATA6561 potwierdzone</strong>, decyzja 13,
+  patrz pkt. 5.1 i sprzeczność 0.2.
+- ~~VBUS AXP209 / arbitraż zasilania USB debug~~ — <strong>rozdzielone od zasilania, podłączone
+  tylko do wykrywania kabla</strong>, decyzja 12, patrz pkt. 1.3/9 i sprzeczność 0.1.
+- ~~RTC: wbudowany V3S vs MCP79410 vs oba~~ — <strong>wbudowany RTC V3S</strong>, MCP79410 nieużyty,
+  decyzja 14, patrz pkt. 1.2 i sprzeczność 0.3.
+- ~~eMMC vs microSD dla pamięci systemowej~~ — <strong>microSD w gnieździe z pokrywką blokującą</strong>,
+  eMMC odrzucone (dostępność/cena), decyzja 15, patrz pkt. 6.
+- ~~Jak przełączać antenę GPS wewnętrzna/zewnętrzna~~ — <strong>automatycznie, chipem
+  MAX2674/MAX2676</strong> (fallback: RF switch PE4259 + GPIO + UBX-MON-RF), switched SMA odrzucone
+  jako niedostępne w formie pigtail, decyzja 16, patrz pkt. 7.</p>
+<hr />
+<h2 id="plan-realizacji-projektu">Plan realizacji projektu<a class="headerlink" href="#plan-realizacji-projektu" title="Permanent link">&para;</a></h2>
+<p><strong>Faza 0 — domknięcie otwartych decyzji.</strong> Większość rozstrzygnięta (lista wyżej), w tym
+wszystkie trzy sprzeczności z sekcji 0 (VBUS/USB, transceiver CAN, RTC) — rozstrzygnięte
+2026-07-24 (decyzje 12-14). Jedyna realnie otwarta pozycja to pojemność LiPo (decyzja 1)
+zależna od obudowy — nie blokuje startu prac schematowych.</p>
+<p><strong>Faza 1 — schematy (KiCad), kolejność wg zależności, nie wg numeracji briefu:</strong>
+1. Zasilanie rdzeniowe: AXP209 + backup battery (LDO1 → VCC-RTC V3S) + power-path ACIN-only
+   + VBUS jako sygnał detekcji USB + PEK (sekcja 1, decyzje 12/14).
+2. Wejście 8-40V → 5V + ochrona + dzielnik ADC (sekcja 2) — zależy od wyboru IC (decyzja 3).
+3. SY8088 DDR + PT4101 backlight (sekcja 3).
+4. Przydział pinów V3S wg tabeli alokacji wyżej (storage, UART, EINT, TWI0/TWI1) — zrobić to
+   jako jeden przebieg, całościowo, tak jak już rozpisane w tym dokumencie.
+5. CAN front-end: MCP2518FD + ATA6561 + terminacja + TPS61240 (sekcja 5, decyzja 13).
+6. Pamięci: microSD systemowa z gniazdem blokowanym (SDC0) + SD danych (SDC1) (sekcja 6,
+   decyzja 15).
+7. GPS: MAX-M10S + dwie anteny (wewnętrzna/zewnętrzna) + MAX2674/76 lub fallback + backup
+   (sekcja 7, decyzja 16).
+8. Ethernet: magnetyka + RJ45 (sekcja 8) — najniższe ryzyko, można zrobić szybko.
+9. USB debug/FEL (sekcja 9) + UART debug (sekcja 10).
+10. LCD + dotyk I2C + klawisze LRADC (sekcja 4) — po decyzji 5"/7" (już podjętej: 5").
+11. Audio (kodek V3S, gniazdo TRRS) + STM32 kontroler przycisków headsetu/dodatkowych
+    (sekcja 11, decyzja 17) — zależy od pinów I2C/EINT już przydzielonych w kroku 4.</p>
+<p><strong>Faza 2 — przegląd projektu przed layoutem.</strong> Skorzystać z KiCad-owego skilla analitycznego
+(<code>kicad-happy:kicad</code>) do przeglądu ERC, drzewa zasilania i spójności netlisty po zamknięciu
+schematów; <code>spice</code> do weryfikacji filtrów/dzielników (np. dzielnik ADC z sekcji 2); <code>emc</code> do
+wstępnej analizy ryzyka EMC przed wysłaniem do fabrykacji (szczególnie wejście 8-40V i CAN).</p>
+<p><strong>Faza 3 — layout PCB.</strong> Rozdzielić masy/zasilanie wg stref (cyfrowa V3S/DDR, analogowa
+AXP209/ADC, CAN bus z zapasem pod przyszłą izolację — decyzja 6). DRC + review.</p>
+<p><strong>Faza 4 — prototyp i bring-up, w kolejności najniższego ryzyka do najwyższego:</strong>
+1. Zasilanie (AXP209 sekwencjonowanie rail-i, pomiar napięć) — bez V3S podłączonego.
+2. UART debug (sekcja 10) — pierwszy sygnał życia z bootloadera.
+3. Boot z microSD systemowej (SDC0) — potwierdzić kolejność BROM z sekcji 6.
+4. Ethernet (sekcja 8) — najniższe ryzyko softwarowe, szybka weryfikacja (już potwierdzone na
+   dev-boardzie, tu tylko powtórka na nowym hardware).
+5. LCD + fbdev (sekcja 4.1) — już zweryfikowana ścieżka softwarowa z dev-boardu.
+6. Dotyk TSC2007 + kalibracja (sekcja 4.2) — istniejący kod <code>touch_calib.h</code> powinien działać
+   bez zmian po stronie firmware.
+7. CAN loopback + <code>mpswp_simulator</code>/<code>mpcc_simulator</code> (już gotowe w firmware) (sekcja 5).
+8. GPS fix + <code>gpsd</code> (sekcja 7).
+9. LRADC klawisze funkcyjne (sekcja 4.3).
+10. USB FEL/gadget (sekcja 9) — potwierdzić jako alternatywna ścieżka odzyskiwania.
+11. STM32 firmware bring-up (sekcja 11) — I2C slave + IRQ (PB6) najpierw z prostym rejestrem
+    testowym, potem ADC drabinki rezystorowej headsetu (kalibracja progów na realnym
+    akcesorium) i GPIO przycisków dodatkowych; audio ALSA (kodek V3S) osobno, równolegle.</p>
+<p><strong>Faza 5 — integracja z <code>firmware/CanSensorHub-v3s</code>.</strong> <code>csh_power_info_present()</code> zacznie
+zwracać <code>true</code> (real AXP209 zamiast placeholdera — zob. <code>power_info.h</code>), potwierdzić realne
+wartości z <code>/sys/class/power_supply/axp20x-*</code>; <code>CSH_THERMAL_ZONE_PATH</code> do zweryfikowania na
+nowym sprzęcie (może być inny numer strefy niż na dev-boardzie); potwierdzić na sprzęcie, że
+<code>rtc-sun6i</code> binduje się poprawnie do węzła DT wbudowanego RTC (decyzja 14, pkt. 1.2).</p>
+<p><strong>Faza 6 — testy środowiskowe / pre-compliance.</strong> EMC (input 8-40V + CAN, transientom
+poświęcić szczególną uwagę), test podtrzymania RTC wbudowanego V3S na baterii backup LIR2032
+(rzeczywisty czas vs szacunek ~25-30µA z pkt. 1.2 — jeśli w praktyce za krótki, MCP79410
+zostaje udokumentowaną ścieżką odwrotu), test pracy na baterii LiPo (realny czas pracy vs
+oszacowanie z pkt. 1.1).</p>
+<p><strong>Faza 7 — aktualizacje w polu.</strong> Wdrożenie schematu A/B (RAUC) — patrz "Dodatek:
+aktualizacje systemu" — konfiguracja partycji, integracja skryptów U-Boota, test rollbacku po
+symulowanej nieudanej aktualizacji (w tym zanik zasilania w trakcie zapisu).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Bartek — licencja MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

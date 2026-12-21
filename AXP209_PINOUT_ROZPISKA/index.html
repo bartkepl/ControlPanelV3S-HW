@@ -1,0 +1,1712 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/ControlPanelV3S-HW/AXP209_PINOUT_ROZPISKA/">
+      
+      
+        <link rel="prev" href="../V3S_PINOUT_ROZPISKA/">
+      
+      
+        <link rel="next" href="../STM32_AUDIO_BUTTONS_ROZPISKA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>AXP209 i zasilanie - ControlPanelV3S-HW — płyta V3S</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#axp209-pena-rozpiska-pinow-drzewo-zasilania-i-poaczenia-z-v3s" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-header__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ControlPanelV3S-HW — płyta V3S
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              AXP209 i zasilanie
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-nav__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ControlPanelV3S-HW — płyta V3S
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../V3S_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-drzewo-zasilania-axp209-zdecydowane-w-tej-rozmowie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Drzewo zasilania AXP209 (zdecydowane w tej rozmowie)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-zewnetrzne-przetwornice-dcdc-poza-axp209-schemat-pcbdcdckicad_sch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Zewnętrzne przetwornice DC/DC (poza AXP209, schemat: pcb/dcdc.kicad_sch)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Zewnętrzne przetwornice DC/DC (poza AXP209, schemat: pcb/dcdc.kicad_sch)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-tps54360dda-85-60v-external-5v35a-acin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 TPS54360DDA — 8.5-60V EXTERNAL → 5V/3.5A ACIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tps61240drvt-33v-5v350ma-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 TPS61240DRVT — 3.3V → 5V/350mA CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-sy8088aac-ipsout-18v10a-vdram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SY8088AAC — IPSOUT → 1.8V/1.0A Vdram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pena-tabela-pinow-axp209-49-48-ep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pełna tabela pinów AXP209 (49 = 48 + EP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-poaczenia-axp209-v3s-podsumowanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Połączenia AXP209 ↔ V3S — podsumowanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pomiar-napiecia-wejsciowego-85-60v-przez-gpio0-adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pomiar napięcia wejściowego 8.5-60V przez GPIO0 ADC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reset-v3s-z-sygnau-pwrok-axp209-do-rozwazenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reset V3S z sygnału PWROK AXP209 — do rozważenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-otwarte-pytania-do-potwierdzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Otwarte pytania / do potwierdzenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-przeglad-szkicu-pmic-z-2026-07-25-lista-do-domkniecia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Przegląd szkicu PMIC z 2026-07-25 — lista do domknięcia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-realny-stan-pcbcpu_pwrkicad_sch-2026-07-25-po-dokadnym-sledzeniu-przewodow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Realny stan pcb/cpu_pwr.kicad_sch (2026-07-25) — po dokładnym śledzeniu przewodów
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STM32_AUDIO_BUTTONS_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REV_B_UWAGI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uwagi do rewizji B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-drzewo-zasilania-axp209-zdecydowane-w-tej-rozmowie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Drzewo zasilania AXP209 (zdecydowane w tej rozmowie)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-zewnetrzne-przetwornice-dcdc-poza-axp209-schemat-pcbdcdckicad_sch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Zewnętrzne przetwornice DC/DC (poza AXP209, schemat: pcb/dcdc.kicad_sch)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Zewnętrzne przetwornice DC/DC (poza AXP209, schemat: pcb/dcdc.kicad_sch)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-tps54360dda-85-60v-external-5v35a-acin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 TPS54360DDA — 8.5-60V EXTERNAL → 5V/3.5A ACIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tps61240drvt-33v-5v350ma-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 TPS61240DRVT — 3.3V → 5V/350mA CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-sy8088aac-ipsout-18v10a-vdram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SY8088AAC — IPSOUT → 1.8V/1.0A Vdram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pena-tabela-pinow-axp209-49-48-ep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pełna tabela pinów AXP209 (49 = 48 + EP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-poaczenia-axp209-v3s-podsumowanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Połączenia AXP209 ↔ V3S — podsumowanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pomiar-napiecia-wejsciowego-85-60v-przez-gpio0-adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pomiar napięcia wejściowego 8.5-60V przez GPIO0 ADC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reset-v3s-z-sygnau-pwrok-axp209-do-rozwazenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reset V3S z sygnału PWROK AXP209 — do rozważenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-otwarte-pytania-do-potwierdzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Otwarte pytania / do potwierdzenia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-przeglad-szkicu-pmic-z-2026-07-25-lista-do-domkniecia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Przegląd szkicu PMIC z 2026-07-25 — lista do domknięcia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-realny-stan-pcbcpu_pwrkicad_sch-2026-07-25-po-dokadnym-sledzeniu-przewodow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Realny stan pcb/cpu_pwr.kicad_sch (2026-07-25) — po dokładnym śledzeniu przewodów
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="axp209-pena-rozpiska-pinow-drzewo-zasilania-i-poaczenia-z-v3s">AXP209 — pełna rozpiska pinów, drzewo zasilania i połączenia z V3S<a class="headerlink" href="#axp209-pena-rozpiska-pinow-drzewo-zasilania-i-poaczenia-z-v3s" title="Permanent link">&para;</a></h1>
+<p>Dokument uzupełniający do <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/"><code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code></a> i
+<a href="../V3S_PINOUT_ROZPISKA/"><code>V3S_PINOUT_ROZPISKA.md</code></a> — pełna rozpiska AXP209 (49 pinów: 48 + pad),
+przydział DC/DC1-3 i LDO1-4, realne, prześledzone po przewodach wartości dławików/kondensatorów
+trzech zewnętrznych przetwornic (TPS54360, TPS61240, SY8088), oraz połączenia AXP209↔V3S
+(I2C, IRQ, PWRON, Reset, ADC pomiaru napięcia wejściowego).</p>
+<p>Od 2026-07-25 trzecie urządzenie na tej samej magistrali TWI1 to STM32 (kontroler audio/
+przycisków headsetu) — zob. sekcja 11 dok. nadrzędnego i
+<a href="../STM32_AUDIO_BUTTONS_ROZPISKA/"><code>STM32_AUDIO_BUTTONS_ROZPISKA.md</code></a>. Nie zmienia niczego w
+drzewie zasilania AXP209 poniżej (STM32 zasilany z VCC-IO/DCDC3, nie z LDO AXP209).</p>
+<p>Stan na 2026-07-24 (bez zmian od dodania STM32 2026-07-25, patrz akapit wyżej).</p>
+<h2 id="zroda-i-metoda">Źródła i metoda<a class="headerlink" href="#zroda-i-metoda" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Numery pinów AXP209, nazwy, typ</strong> — wyciągnięte z dwóch niezależnych symboli KiCad w tym
+  repo: <code>pcb/local_lib/V3S_AXP209.kicad_sym</code> (symbol <code>AXP20</code>) i symbol biblioteczny
+  <code>SamacSys_Parts:AXP209</code> osadzony w <code>pcb/cpu_pwr.kicad_sch</code>. <strong>Obie transkrypcje pinów zgadzają
+  się co do jednego</strong> (49/49 pinów, te same numery/nazwy) — potraktowane jako mocne
+  potwierdzenie poprawności numeracji. <strong>Zgodnie z instrukcją, nie użyto realnego stanu
+  narysowanego schematu ani z <code>cpu_pwr.kicad_sch</code>, ani z <code>cpu_pwr_wip.kicad_sch</code></strong> — oba są
+  pracą w toku przy tym samym symbolu i nie zawierają jeszcze żadnych realnych połączeń (sam
+  plik <code>cpu_pwr.kicad_sch</code> to w tej chwili tylko postawiony symbol IC1 + kilka wiszących flag
+  zasilania, bez jednego wire'a) — użyto z niego wyłącznie definicji pinów symbolu, nie topologii.</li>
+<li><strong>Napięcia/prądy DC/DC1-3, LDO1-4, aplikacyjne wartości L/C, PWRON, IRQ, GPIO ADC, PWROK</strong> —
+  z oficjalnego <strong>AXP209 Datasheet v1.0 (X-Powers)</strong>, w tym bezpośredni odczyt schematu
+  aplikacyjnego (§3, str. 5) i tabeli opisu pinów (§7, str. 12-13), skrzyżowany z jądrem Linux
+  (<code>drivers/input/misc/axp20x-pek.c</code>) i realnym produktem <strong>FunKey S</strong> (AXP209 + V3s, ten sam
+  chip, ten sam SoC), którego schemat i dyskusja projektowa („PMIC default voltages”) potwierdzają
+  docelowe napięcia z tego dokumentu.</li>
+<li><strong>Realne wartości dławików/kondensatorów/dzielników trzech zewnętrznych przetwornic</strong> — z
+  <strong><code>pcb/dcdc.kicad_sch</code></strong> (jedyny plik z realnym schematem tych przetwornic, zgodnie z
+  instrukcją), <strong>prześledzone po współrzędnych pinów i realnych segmentach <code>(wire ...)</code></strong>, nie na
+  oko po samej bliskości elementów na arkuszu — tam gdzie topologia była nieoczywista (dużo
+  podobnie ułożonych rezystorów), zweryfikowano dokładnym dopasowaniem współrzędnych pinów IC do
+  końców przewodów.</li>
+<li>Jak w poprzednich dokumentach: pozycje niepewne oznaczone <strong>(do potwierdzenia)</strong>.</li>
+</ul>
+<hr />
+<h2 id="1-obudowa">1. Obudowa<a class="headerlink" href="#1-obudowa" title="Permanent link">&para;</a></h2>
+<p><strong>AXP209 — QFN-48, 6×6 mm, rozstaw 0.4 mm, z eksponowanym paddem (EP)</strong>. Footprint w tym repo:
+<code>QFN40P600X600X80-49N-D</code> (0.4mm pitch / 6.00×6.00mm / 0.8mm wysokości / 49 pól lutowniczych = 48
+wyprowadzeń + 1 EP). EP (pin 49) — masa, lutować do płaszczyzny GND.</p>
+<hr />
+<h2 id="2-drzewo-zasilania-axp209-zdecydowane-w-tej-rozmowie">2. Drzewo zasilania AXP209 (zdecydowane w tej rozmowie)<a class="headerlink" href="#2-drzewo-zasilania-axp209-zdecydowane-w-tej-rozmowie" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Regulator</th>
+<th>Napięcie/prąd</th>
+<th>Zasila</th>
+<th>Sposób ustawienia napięcia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DC/DC1</strong></td>
+<td>— (nie jest to regulator wyjściowy)</td>
+<td><strong>Wewnętrzna ładowarka PWM Li-ion</strong> (fixed function)</td>
+<td>brak — to nie jest konfigurowalna szyna, tylko dedykowany stopień ładowania baterii. Potwierdzone wprost w datasheet: <em>"DC-DC1: The PWM charger"</em>, w odróżnieniu od DC-DC2/DC-DC3 opisanych tam jako "adjustable". To dokładnie odpowiada założeniu z brifu: "DC/DC1 bateria to jest by design"</td>
+</tr>
+<tr>
+<td><strong>DC/DC2</strong></td>
+<td><strong>1.25 V / 1.6 A</strong></td>
+<td>V3S <strong>VDD-CPU + VDD-SYS</strong> (rdzeń + logika systemowa — w każdym sprawdzonym projekcie referencyjnym to jedna fizyczna szyna, zob. <code>V3S_PINOUT_ROZPISKA.md</code>)</td>
+<td>I2C, <strong>REG23H[5:0]</strong>, <code>Vout = 0.7 + kod×0.025V</code>, krok 25mV, brak zewnętrznego dzielnika FB</td>
+</tr>
+<tr>
+<td><strong>DC/DC3</strong></td>
+<td><strong>3.3 V / 1.2 A</strong></td>
+<td>V3S <strong>VCC-IO</strong> (Port B/C/F/G); prawdopodobnie też VCC-USB, VCC-MCSI, VCC-PE (te same 3.3V co VCC-IO w tym projekcie, bez kamery CSI) — wzorem FunKey S, gdzie DC3 opisane jako <code>Vcc_io/Vcc_ephy/Vcc_mcsi/Vusb</code></td>
+<td>I2C, <strong>REG27H[6:0]</strong>, <code>Vout = 0.7 + kod×0.025V</code>, krok 25mV, brak zewnętrznego dzielnika FB</td>
+</tr>
+<tr>
+<td><strong>LDO1</strong></td>
+<td><strong>3.3 V, Always-On</strong></td>
+<td>V3S <strong>VCC-RTC</strong> + <strong>GPS MAX-M10C V_BCKP</strong> (backup, sekcja 1.2/7 dok. nadrzędnego — jedna bateria/LDO obsługuje RTC hosta i GPS jednocześnie)</td>
+<td>strap <strong>LDO1SET → VINT</strong> (patrz tabela pinów, pin 27)</td>
+</tr>
+<tr>
+<td><strong>LDO2</strong></td>
+<td><strong>3.0 V / 200 mA</strong></td>
+<td>V3S <strong>AVCC + VCC-PLL</strong> (wg <code>V3S_PINOUT_ROZPISKA.md</code>); dodatkowo, jak ustalono przy śledzeniu <code>dcdc.kicad_sch</code>, sieć <strong><code>+3V0</code></strong> zasila też pull-up EN przetwornicy SY8088 (R31=100k) — czyli LDO2 pośrednio bramkuje włączenie regulatora DRAM</td>
+<td>rejestr I2C (REG28H, do potwierdzenia dokładnego adresu)</td>
+</tr>
+<tr>
+<td><strong>LDO3</strong></td>
+<td>3.3 V (typowo)</td>
+<td><strong>propozycja: GPS (MAX-M10C)</strong> — osobna, "cicha" domena liniowa z dala od przełączanych zakłóceń CAN/Ethernet, korzystne dla czułego frontendu RF GPS</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>LDO4</strong></td>
+<td>3.3 V (typowo)</td>
+<td><strong>propozycja: logika CAN</strong> (MCP2518FD VDD + ATA6561 VIO, obie 3.3V, niski pobór)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>LDO3/LDO4 to <strong>propozycja, nie ostateczna decyzja</strong> — zgodnie z brifem ("do użycia według
+uznania, nie mam planu"). Podział wynika z chęci elektrycznego odseparowania czułego GPS od
+przełączanego cyfrowego CAN, każde na osobnej LDO. Do przemyślenia przy layoucie.</p>
+<p><strong>Rezerwa prądowa LDO2 (200mA)</strong>: obsługuje AVCC+VCC-PLL (pobór rzędu pojedynczych/kilkunastu mA)
+oraz pull-up SY8088 EN (R31=100kΩ z <code>+3V0</code> — prąd rzędu ~30µA przy pełnym naładowaniu, pomijalny)
+— zapas prądowy komfortowy.</p>
+<hr />
+<h2 id="3-zewnetrzne-przetwornice-dcdc-poza-axp209-schemat-pcbdcdckicad_sch">3. Zewnętrzne przetwornice DC/DC (poza AXP209, schemat: <code>pcb/dcdc.kicad_sch</code>)<a class="headerlink" href="#3-zewnetrzne-przetwornice-dcdc-poza-axp209-schemat-pcbdcdckicad_sch" title="Permanent link">&para;</a></h2>
+<h3 id="31-tps54360dda-85-60v-external-5v35a-acin">3.1 TPS54360DDA — 8.5-60V EXTERNAL → 5V/3.5A ACIN<a class="headerlink" href="#31-tps54360dda-85-60v-external-5v35a-acin" title="Permanent link">&para;</a></h3>
+<p>Zasila <strong>bezpośrednio pin ACIN AXP209</strong> (potwierdzone: szyna VOUT tej przetwornicy łączy się wprost,
+bez żadnych elementów pośrednich, z symbolem zasilania nazwanym „ACIN").</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Wartość/ref</th>
+<th>Rola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wejście <code>DC_IN</code></td>
+<td>—</td>
+<td>8.5-60V zewnętrzne (M12, sekcja 2 dok. nadrzędnego)</td>
+</tr>
+<tr>
+<td>C5, C6</td>
+<td>2×2.2µF/100V</td>
+<td>kondensatory wejściowe (równolegle, ~4.4µF, rating 100V pod transienty)</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>STPS5L60S (Schottky 5A/60V)</td>
+<td>dioda catch/freewheel na węźle SW — <strong>TPS54360 to układ asynchroniczny</strong> (bez wewnętrznego synchronicznego FET-a dolnego), wymaga zewnętrznej diody</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>8.2 µH</td>
+<td>dławik wyjściowy (SW→VOUT)</td>
+</tr>
+<tr>
+<td>C58</td>
+<td>100n</td>
+<td>kondensator bootstrap (BOOT)</td>
+</tr>
+<tr>
+<td>C62, C66, C61</td>
+<td>10µF + 10µF + 100n</td>
+<td>kondensatory wyjściowe na szynie VOUT/ACIN</td>
+</tr>
+<tr>
+<td><strong>R36 (top, 53.6k) / R37 (bottom, 10.2k)</strong></td>
+<td>dzielnik FB</td>
+<td><code>Vout = 0.8V × (1 + 53.6k/10.2k) = 5.00 V</code> — <strong>zgodne z etykietą "5V/3.5A"</strong></td>
+</tr>
+<tr>
+<td>R35 (13k) + C71 (6.8nF), równolegle C68 (39pF)</td>
+<td>sieć COMP</td>
+<td>standardowa 3-elementowa kompensacja typu II na pinie COMP</td>
+</tr>
+<tr>
+<td>R38 (523k, VIN→EN) / R39 (84.5k, EN→GND)</td>
+<td>dzielnik EN/UVLO</td>
+<td>próg załączenia ≈ 1.2V × (523+84.5)/84.5 ≈ <strong>8.63 V</strong> — <strong>zgodne z etykietą "8.5-60V EXTERNAL"</strong>; przetwornica załącza się sama napięciem wejściowym, bez sterowania software'owego</td>
+</tr>
+<tr>
+<td>R34 (162k, RT/CLK→GND)</td>
+<td>rezystor częstotliwości</td>
+<td>pojedynczy rezystor ustawiający częstotliwość przełączania (nie dzielnik)</td>
+</tr>
+</tbody>
+</table>
+<p>Napięcie i próg UVLO <strong>potwierdzone obliczeniowo i zgodne z opisami na schemacie</strong> — brak
+znalezionych niezgodności w tej gałęzi.</p>
+<h3 id="32-tps61240drvt-33v-5v350ma-can">3.2 TPS61240DRVT — 3.3V → 5V/350mA CAN<a class="headerlink" href="#32-tps61240drvt-33v-5v350ma-can" title="Permanent link">&para;</a></h3>
+<p>Zasila VCC transceivera CAN (ATA6561, sekcja 5.4 dok. nadrzędnego).</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Wartość/ref</th>
+<th>Rola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wejście</td>
+<td><code>+3.3V</code></td>
+<td>z DCDC3 AXP209 (pośrednio)</td>
+</tr>
+<tr>
+<td>C46</td>
+<td>2.2µF</td>
+<td>kondensator wejściowy</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>1 µH</td>
+<td>dławik boost</td>
+</tr>
+<tr>
+<td>C47</td>
+<td>4.7µF</td>
+<td>kondensator wyjściowy na <code>+5V</code>/CAN</td>
+</tr>
+<tr>
+<td><strong>EN</strong></td>
+<td>zwarte wprost do VIN (<code>+3.3V</code>)</td>
+<td><strong>brak sterowania software'owego</strong> — boost włącza się zawsze, gdy jest 3.3V</td>
+</tr>
+<tr>
+<td><strong>FB</strong></td>
+<td>zwarte wprost do VOUT</td>
+<td><strong>stały wariant 5.0V</strong> (nie regulowany zewnętrznym dzielnikiem) — potwierdzone, że to nie wersja adjustable</td>
+</tr>
+</tbody>
+</table>
+<p>Brak rezystorów w tej gałęzi w ogóle — żaden z R31-R39 do niej nie należy (sprawdzone
+wprost po przewodach).</p>
+<h3 id="33-sy8088aac-ipsout-18v10a-vdram">3.3 SY8088AAC — IPSOUT → 1.8V/1.0A Vdram<a class="headerlink" href="#33-sy8088aac-ipsout-18v10a-vdram" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Wartość/ref</th>
+<th>Rola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wejście</td>
+<td><code>IPSOUT</code></td>
+<td>z AXP209 (bateria/ACIN, wybrane przez IPS)</td>
+</tr>
+<tr>
+<td>C51</td>
+<td>10µF</td>
+<td>kondensator wejściowy</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>LQH3NPN2R2MMEL, 2.2µH (Murata, 1212/3030)</td>
+<td>dławik wyjściowy</td>
+</tr>
+<tr>
+<td>C54, C57</td>
+<td>100n + 10µF</td>
+<td>kondensatory wyjściowe na szynie <code>+1V8</code></td>
+</tr>
+<tr>
+<td>R31 (100k)</td>
+<td>pull-up EN z <code>+3V0</code> (LDO2 AXP209)</td>
+<td>włącza SY8088, gdy LDO2 jest aktywne — brak dzielnika, sam pull-up</td>
+</tr>
+<tr>
+<td><strong>R32 (top, 200k) / R33 (bottom, 100k)</strong></td>
+<td>dzielnik FB</td>
+<td><code>Vout = 0.6V × (1 + 200k/100k) = 1.80 V</code> — <strong>zgodne z etykietą "1.8V/1.0A Vdram"</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Przy pierwszym śledzeniu (2026-07-24) R32 miało wartość 100k (dawałoby policzone 1.20V zamiast
+wymaganych 1.8V dla VCC-DRAM V3S) — poprawione tego samego dnia na 200k, zweryfikowane wprost w
+<code>pcb/dcdc.kicad_sch</code>. Obecny stan liczy się poprawnie na 1.8V.</p>
+<hr />
+<h2 id="4-pena-tabela-pinow-axp209-49-48-ep">4. Pełna tabela pinów AXP209 (49 = 48 + EP)<a class="headerlink" href="#4-pena-tabela-pinow-axp209-49-48-ep" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Nazwa</th>
+<th>Gałąź / funkcja</th>
+<th>Przydział w tym projekcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SDA</td>
+<td>I2C dane</td>
+<td>→ <strong>TWI1</strong> V3S (PE22), pull-up <strong>2.2kΩ do 3.3V</strong> (potwierdzone wprost w datasheet)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SCK</td>
+<td>I2C zegar</td>
+<td>→ <strong>TWI1</strong> V3S (PE21), pull-up <strong>2.2kΩ do 3.3V</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>GPIO3</td>
+<td>GPIO ogólne (open-drain)</td>
+<td>wolne — rezerwa</td>
+</tr>
+<tr>
+<td>4</td>
+<td>N_OE</td>
+<td>Power on/off switch: GND=on, IPSOUT=off</td>
+<td><strong>zewrzeć do GND</strong> (zawsze zezwolone na włączenie; PWRON/PEK obsługuje miękki przycisk)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GPIO2</td>
+<td>GPIO ogólne</td>
+<td>wolne — rezerwa</td>
+</tr>
+<tr>
+<td>6</td>
+<td>N_VBUSEN</td>
+<td>VBUS→IPSOUT select: GND=wybierz VBUS, High=nie wybieraj</td>
+<td><strong>podciągnąć do stanu wysokiego</strong> (VINT/3.3V) — VBUS całkowicie nieużywane (sekcja 1.3 dok. nadrzędnego)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>VIN2</td>
+<td>wejście DC/DC2</td>
+<td>z IPSOUT</td>
+</tr>
+<tr>
+<td>8</td>
+<td>LX2</td>
+<td>węzeł przełączający DC/DC2</td>
+<td>dławik <strong>4.7µH</strong> (cel &lt;2.5V → większa indukcyjność wg zalecenia datasheet)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PGND2</td>
+<td>masa mocy DC/DC2</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DCDC2</td>
+<td>wyjście/FB DC/DC2, ustawiane <strong>I2C REG23H</strong></td>
+<td><strong>1.25V/1.6A → V3S VDD-CPU+VDD-SYS</strong>; kondensator ≥10µF X7R</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LDO4</td>
+<td>wyjście LDO4</td>
+<td>propozycja: <strong>CAN logika 3.3V</strong>; kondensator 4.7µF</td>
+</tr>
+<tr>
+<td>12</td>
+<td>LDO2</td>
+<td>wyjście LDO2</td>
+<td><strong>3.0V/200mA → V3S AVCC+VCC-PLL</strong> + pull-up EN SY8088; kondensator 4.7µF</td>
+</tr>
+<tr>
+<td>13</td>
+<td>LDO24IN</td>
+<td>wspólne wejście LDO2+LDO4</td>
+<td>z IPSOUT</td>
+</tr>
+<tr>
+<td>14</td>
+<td>VIN3</td>
+<td>wejście DC/DC3</td>
+<td>z IPSOUT</td>
+</tr>
+<tr>
+<td>15</td>
+<td>LX3</td>
+<td>węzeł przełączający DC/DC3</td>
+<td>dławik <strong>2.2µH</strong> (cel &gt;2.5V)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PGND3</td>
+<td>masa mocy DC/DC3</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>17</td>
+<td>DCDC3</td>
+<td>wyjście/FB DC/DC3, ustawiane <strong>I2C REG27H</strong></td>
+<td><strong>3.3V/1.2A → V3S VCC-IO</strong> (+VCC-USB/VCC-MCSI/VCC-PE); kondensator ≥10µF X7R</td>
+</tr>
+<tr>
+<td>18</td>
+<td>GPIO1</td>
+<td>GPIO/ADC (zakres rozszerzony 0.7-2.7475V w trybie ADC)</td>
+<td>wolne — zakres rozszerzony słabo pasuje do szerokiego dzielnika 8.5-60V (zob. sekcja 6), zostawić jako zwykłe GPIO</td>
+</tr>
+<tr>
+<td>19</td>
+<td>GPIO0</td>
+<td>GPIO/ADC (zakres domyślny 0-2.0475V)</td>
+<td><strong>ADC pomiaru napięcia wejściowego 8.5-60V</strong> — zob. sekcja 6</td>
+</tr>
+<tr>
+<td>20</td>
+<td>EXTEN</td>
+<td>wyjście, zał. zewn. zasilania pomocniczego (REG12H bit0)</td>
+<td><strong>NC</strong> (nieużywane)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>APS</td>
+<td>węzeł sensu zasilania systemowego</td>
+<td><strong>zewrzeć z IPSOUT</strong> (0Ω)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>AGND</td>
+<td>masa analogowa</td>
+<td>masa analogowa/cicha</td>
+</tr>
+<tr>
+<td>23</td>
+<td>BIAS</td>
+<td>referencja prądowa</td>
+<td><strong>rezystor precyzyjny 200kΩ 1% do AGND</strong> (wprost z datasheet)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>VREF</td>
+<td>wewnętrzna referencja napięcia</td>
+<td><strong>kondensator 1µF do AGND</strong></td>
+</tr>
+<tr>
+<td>25</td>
+<td>PWROK</td>
+<td>wyjście power-good</td>
+<td>zob. sekcja 7 (reset V3S)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>VINT</td>
+<td>wewnętrzne zasilanie logiki 2.5V (wyjście)</td>
+<td><strong>kondensator bypass 1µF do AGND</strong></td>
+</tr>
+<tr>
+<td>27</td>
+<td>LDO1SET</td>
+<td>strap wyboru domyślnego LDO1</td>
+<td><strong>→ VINT</strong> (daje LDO1=3.3V; GND dałoby 1.3V)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>LDO1</td>
+<td>wyjście LDO1</td>
+<td><strong>3.3V Always-On → V3S VCC-RTC + GPS V_BCKP</strong>; kondensator 1µF</td>
+</tr>
+<tr>
+<td>29</td>
+<td>DC3SET</td>
+<td>strap wyboru domyślnego DC/DC3</td>
+<td><strong>→ APS</strong> (docelowo 3.3V wg tabeli stanów, ale <strong>niepewne</strong> — sekcja "Default configuration instructions" brakuje w datasheet; i tak nadpisać wcześnie w SPL/U-Boot przez I2C REG27H)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>BACKUP</td>
+<td>bateria podtrzymania RTC</td>
+<td><strong>LIR2032</strong> (już zdecydowane, sekcja 1.2 dok. nadrzędnego)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>VBUS</td>
+<td>USB VBUS do PMIC</td>
+<td><strong>NC</strong> (nieużywane, sekcja 1.3)</td>
+</tr>
+<tr>
+<td>32/33</td>
+<td>ACIN_1/ACIN_2</td>
+<td>wejście ACIN (2 fizyczne piny)</td>
+<td>z wyjścia <strong>TPS54360 (5V)</strong> — zob. sekcja 3.1</td>
+</tr>
+<tr>
+<td>34/35</td>
+<td>IPSOUT_1/IPSOUT_2</td>
+<td>główna szyna systemowa (2 fizyczne piny)</td>
+<td>zasila: SY8088 VIN, VIN2, VIN3, LDO24IN, LDO3IN, VIN1 (ładowarka), APS</td>
+</tr>
+<tr>
+<td>36</td>
+<td>CHGLED</td>
+<td>LED statusu ładowania (open-drain)</td>
+<td>opcjonalny wskaźnik LED + rezystor do 3.3V</td>
+</tr>
+<tr>
+<td>37</td>
+<td>TS</td>
+<td>sens temperatury baterii (NTC)</td>
+<td><strong>zewrzeć do GND</strong> — pakiet LiPo z wbudowanym PCM, brak NTC; AXP209 <strong>automatycznie wyłącza</strong> monitorowanie temperatury przy TS=GND (potwierdzone wprost w datasheet); dodatkowo można wyłączyć czujnik programowo REG84H[1:0]=00</td>
+</tr>
+<tr>
+<td>38/39</td>
+<td>BAT_1/BAT_2</td>
+<td>ogniwo LiPo (2 fizyczne piny)</td>
+<td>złącze <strong>SM02B-SRSS-TB</strong> (sekcja 1.1)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>LDO3IN</td>
+<td>wejście LDO3</td>
+<td>z IPSOUT</td>
+</tr>
+<tr>
+<td>41</td>
+<td>LDO3</td>
+<td>wyjście LDO3</td>
+<td>propozycja: <strong>GPS 3.3V</strong>; kondensator 4.7µF</td>
+</tr>
+<tr>
+<td>42</td>
+<td>BATSENSE</td>
+<td>Kelvin-sense prądu ładowania (strona BAT)</td>
+<td>przy złączu BAT, przez rezystor sense <strong>0.03Ω</strong>; kondensator 10µF do GND</td>
+</tr>
+<tr>
+<td>43</td>
+<td>CHSENSE</td>
+<td>Kelvin-sense prądu ładowania (strona ładowarki/LX1)</td>
+<td>druga strona rezystora 0.03Ω; kondensator 10µF do GND</td>
+</tr>
+<tr>
+<td>44</td>
+<td>VIN1</td>
+<td>wejście ładowarki (DC/DC1)</td>
+<td>z <strong>IPSOUT</strong> (nie z BAT); kondensator 10µF</td>
+</tr>
+<tr>
+<td>45</td>
+<td>LX1</td>
+<td>węzeł przełączający ładowarki (DC/DC1)</td>
+<td>dławik <strong>4.7µH</strong> do węzła CHSENSE→BAT</td>
+</tr>
+<tr>
+<td>46</td>
+<td>PGND1</td>
+<td>masa mocy ładowarki</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>47</td>
+<td>PWRON</td>
+<td>przycisk zasilania (PEK)</td>
+<td><strong>wewnętrzny pull-up 100kΩ do APS — nie trzeba zewnętrznego pull-upa</strong>; zalecany zewn. obwód: przycisk chwilowy do GND + rezystor szeregowy <strong>1kΩ</strong> + kondensator filtrujący <strong>100pF</strong> do GND; domyślne czasy: start 3s, long-press 1.5s, shutdown 6s, opóźnienie PWROK 64ms (REG36H=5DH)</td>
+</tr>
+<tr>
+<td>48</td>
+<td>IRQ_/WAKEUP</td>
+<td>przerwanie (open-drain)</td>
+<td>pull-up <strong>51kΩ do 3.3V</strong> (wprost z datasheet — nie 10k, jak wstępnie szacowano); → <strong>V3S EINT: PB5</strong> (zgodnie z <code>V3S_PINOUT_ROZPISKA.md</code>)</td>
+</tr>
+<tr>
+<td>49</td>
+<td>EP</td>
+<td>pad eksponowany</td>
+<td>masa (GND)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-poaczenia-axp209-v3s-podsumowanie">5. Połączenia AXP209 ↔ V3S — podsumowanie<a class="headerlink" href="#5-poaczenia-axp209-v3s-podsumowanie" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sygnał</th>
+<th>AXP209</th>
+<th>V3S</th>
+<th>Uwaga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2C SDA</td>
+<td>pin 1</td>
+<td>PE22 (TWI1_SDA)</td>
+<td>wspólna magistrala z TSC2007, pull-up 2.2kΩ</td>
+</tr>
+<tr>
+<td>I2C SCK</td>
+<td>pin 2</td>
+<td>PE21 (TWI1_SCK)</td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>IRQ (PEK/zdarzenia)</td>
+<td>pin 48</td>
+<td>PB5 (PB_EINT5)</td>
+<td>pull-up 51kΩ; multipleksuje PEK short/long press, insert/remove ACIN itd.</td>
+</tr>
+<tr>
+<td>Przycisk zasilania</td>
+<td>pin 47 (PWRON)</td>
+<td>— (obsłużone sprzętowo w AXP209)</td>
+<td><code>axp20x-pek</code> w mainline, generuje <code>KEY_POWER</code></td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>pin 25 (PWROK)</td>
+<td>pin 99 (RESET)</td>
+<td><strong>rozważane, nie zdecydowane — zob. sekcja 7</strong></td>
+</tr>
+<tr>
+<td>ADC napięcia wejściowego</td>
+<td>pin 19 (GPIO0)</td>
+<td>— (odczyt przez I2C, nie bezpośrednie podłączenie do V3S)</td>
+<td>dzielnik 8.5-60V→ADC, zob. sekcja 6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-pomiar-napiecia-wejsciowego-85-60v-przez-gpio0-adc">6. Pomiar napięcia wejściowego 8.5-60V przez GPIO0 ADC<a class="headerlink" href="#6-pomiar-napiecia-wejsciowego-85-60v-przez-gpio0-adc" title="Permanent link">&para;</a></h2>
+<p>Z datasheetu (potwierdzone): GPIO ADC to <strong>12-bit, 0.5mV/LSB</strong>; zakres wybierany rejestrem
+<strong>REG85H</strong> — bit=0 (domyślnie): <strong>0-2.0475V</strong>; bit=1: <strong>0.7-2.7475V</strong>. Włączenie ADC: <strong>REG83H</strong>
+(bity GPIO0/GPIO1 ADC enable — <strong>nie REG82H</strong>, jak wstępnie zakładano w dok. nadrzędnym), oraz
+funkcja pinu musi być ustawiona na ADC osobno (<strong>REG90H[2:0]=100</strong> dla GPIO0).</p>
+<p><strong>Rekomendacja (propozycja, do weryfikacji przy layoucie)</strong>: użyć <strong>GPIO0 w zakresie domyślnym
+(0-2.0475V)</strong> — zakres rozszerzony (0.7-2.7475V) źle pasuje do tak szerokiego zakresu wejściowego,
+bo przy niskim końcu (8.5V) po przeskalowaniu spadalibyśmy poniżej progu 0.7V tego trybu.</p>
+<p>Proponowany dzielnik: <strong>R_top = 330kΩ</strong> (od węzła pomiarowego 8.5-60V), <strong>R_bottom = 10kΩ</strong> (do
+GND, równolegle z wejściem GPIO0) → współczynnik ≈ 1:34 (10/340):</p>
+<table>
+<thead>
+<tr>
+<th>V_in</th>
+<th>V_ADC (obliczone)</th>
+<th>Margines do 2.0475V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.5 V (min)</td>
+<td>0.25 V</td>
+<td>— (496 kodów z 4096, dobra rozdzielczość)</td>
+</tr>
+<tr>
+<td>24 V (nominalne, sekcja 2 dok. nadrzędnego)</td>
+<td>0.71 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60 V (max wg specyfikacji)</td>
+<td>1.77 V</td>
+<td>~13% zapasu</td>
+</tr>
+</tbody>
+</table>
+<p>To <strong>propozycja projektowa</strong>, nie wartość z datasheetu — do potwierdzenia: (a) rzeczywisty
+absolutny limit napięcia na pinie GPIO (nie tylko "zakres ADC") przy transientach powyżej 60V, (b)
+czy warto dodać TVS/ogranicznik na węźle dzielnika pod kątem tych samych transientów, o których
+mowa w sekcji 2 dok. nadrzędnego (load-dump, do 40V+ marginesu).</p>
+<hr />
+<h2 id="7-reset-v3s-z-sygnau-pwrok-axp209-do-rozwazenia">7. Reset V3S z sygnału PWROK AXP209 — do rozważenia<a class="headerlink" href="#7-reset-v3s-z-sygnau-pwrok-axp209-do-rozwazenia" title="Permanent link">&para;</a></h2>
+<p>Z datasheetu (potwierdzone, §9.1): <em>"PWROK w AXP209 może być użyty jako sygnał resetu systemu.
+Podczas startu AXP209, PWROK wyprowadza stan niski, który następnie jest podciągany wysoko i
+resetuje system po osiągnięciu regulacji przez wszystkie napięcia wyjściowe. W normalnej pracy
+AXP209 stale monitoruje napięcie i obciążenie — przy przeciążeniu lub podnapięciu PWROK natychmiast
+wraca do stanu niskiego, resetując system i zapobiegając utracie danych."</em> Opóźnienie po
+ustabilizowaniu napięć: <strong>64ms domyślnie</strong> (REG36H bit2, potwierdzone).</p>
+<p><strong>Realny precedens</strong>: Pine64 Clusterboard (AXP803 + Allwinner A64, ta sama rodzina PMIC i ten sam
+producent SoC) dokumentuje dokładnie tę technikę: <em>"PWROK jest podpięty do AP-RESET# na SoC A64."</em>
+To potwierdza, że pomysł jest sensowny i praktykowany — <strong>ale ten sam dokument opisuje też realny
+problem</strong>: sprzężenie zwrotne (back-EMF) z sieci resetu zakłócało własne sekwencjonowanie PMIC,
+wymagając diody Schottky do izolacji.</p>
+<p><strong>Kluczowe zastrzeżenie specyficzne dla tego projektu</strong>: PWROK monitoruje wyłącznie <strong>własne</strong>
+wyjścia AXP209 (DC/DC2, DC/DC3, LDO1-4) — <strong>nie</strong> monitoruje szyny DRAM (1.8V), która w tym
+projekcie pochodzi z <strong>zewnętrznej</strong> przetwornicy SY8088 (sekcja 3.3), całkowicie poza kontrolą
+AXP209. Podpięcie PWROK wprost do RESET V3S <strong>nie gwarantuje</strong>, że pamięć DDR2 jest już stabilna,
+gdy reset się zwalnia.</p>
+<p>Łagodząca okoliczność znaleziona przy śledzeniu <code>dcdc.kicad_sch</code>: SY8088 EN jest podciągnięty
+(R31=100k) z sieci <code>+3V0</code>, czyli <strong>z LDO2 AXP209</strong> — więc regulator DRAM zaczyna się załączać
+mniej więcej w tym samym oknie czasowym co własne szyny AXP209, nie zupełnie niezależnie. To
+zmniejsza, ale nie eliminuje ryzyko (DDR2 ma swój własny czas narastania po załączeniu EN, a
+64ms to niewiele czasu na pewność stabilizacji dodatkowego, zewnętrznego stopnia).</p>
+<p><strong>Dwie opcje do rozważenia:</strong></p>
+<ol>
+<li><strong>(Rekomendacja, bezpieczniejsza)</strong> PWROK → wolny pin EINT/GPIO V3S (np. jedno z pinów
+   <code>PB6/PB7</code>, rezerwa EINT z <code>V3S_PINOUT_ROZPISKA.md</code>) jako <strong>przerwanie "power fault"</strong>, nie
+   twardy reset. Firmware reaguje programowo (bezpieczne wyłączenie/zapis stanu) zamiast
+   nieskontrolowanego resetu sprzętowego w trakcie np. zapisu do eMMC. RESET V3S zostaje na
+   niezależnym obwodzie RC (10nF + pull-up, już ustalone w <code>V3S_PINOUT_ROZPISKA.md</code>, pkt. 99).</li>
+<li><strong>(Alternatywa, jeśli zależy na sprzętowym auto-reset przy zaniku zasilania)</strong> PWROK → RESET
+   V3S bezpośrednio (przez prosty bufor/diodę), <em>pod warunkiem</em> zweryfikowania empirycznie na
+   prototypie, że 64ms + czas narastania SY8088 wystarcza, zanim V3S zacznie inicjalizować DDR2;
+   rozważyć diodę izolującą (wzorem Pine64 Clusterboard) między siecią resetu a PWROK, jeśli
+   sprzężenie zwrotne okaże się problemem w bring-up.</li>
+</ol>
+<p>Nie podjęto tu ostatecznej decyzji — zgodnie z prośbą, to "rozważenie", z rekomendacją opcji 1
+jako bezpieczniejszej domyślnej.</p>
+<hr />
+<h2 id="8-otwarte-pytania-do-potwierdzenia">8. Otwarte pytania / do potwierdzenia<a class="headerlink" href="#8-otwarte-pytania-do-potwierdzenia" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dokładna wartość rezystora DC3SET</strong> dającego pewne 3.3V na starcie (przed przejęciem kontroli
+  przez I2C) — sekcja datasheet "Default configuration instructions" jest przywoływana, ale
+  nieobecna w dostępnym PDF. Nie blokuje projektu (firmware i tak ustawi REG27H wcześnie w
+  SPL/U-Boot), ale warto zweryfikować bezpośrednio z X-Powers/FAE przy BOM.</li>
+<li><strong>Adres rejestru LDO2 (REG28H?)</strong> — użyty tu z pamięci wzorem sąsiednich rejestrów DCDC2/DCDC3,
+  do potwierdzenia bezpośrednio w datasheet przy pisaniu kodu inicjalizacji.</li>
+<li><strong>Absolutny limit napięcia na pinie GPIO0</strong> przy transientach powyżej 60V (nie tylko zakres ADC)
+  — do sprawdzenia przed finalizacją dzielnika z sekcji 6.</li>
+<li><strong>PWROK: push-pull czy open-drain</strong> — datasheet nie precyzuje wprost (wywnioskowane jako
+  push-pull z braku adnotacji "open drain", jaką ma np. CHGLED/GPIO3) — istotne przy projektowaniu
+  ewentualnego łączenia z siecią RESET (opcja 2 z sekcji 7).</li>
+</ul>
+<hr />
+<h2 id="9-przeglad-szkicu-pmic-z-2026-07-25-lista-do-domkniecia">9. Przegląd szkicu PMIC z 2026-07-25 — lista do domknięcia<a class="headerlink" href="#9-przeglad-szkicu-pmic-z-2026-07-25-lista-do-domkniecia" title="Permanent link">&para;</a></h2>
+<p>Przegląd zrzutu ekranu roboczego szkicu arkusza "PMIC" (U2/AXP209) — <strong>ten szkic w chwili
+przeglądu nie odpowiada jeszcze zawartości <code>pcb/cpu_pwr_wip.kicad_sch</code></strong> (plik nie zawiera tego
+okablowania), więc poniższe traktować jako listę do przeniesienia/domknięcia przy realnym
+rysowaniu w KiCad, nie jako opis stanu repo.</p>
+<p><strong>Kompletność</strong>: wszystkie 48 pinów sygnałowych + EP (pad, 9× narysowane) obecne — nic nie
+brakuje.</p>
+<p><strong>Zgodne z resztą tego dokumentu</strong> (potwierdzone na szkicu):
+- Kondensatory LDO1-4: 1µF/4.7µF/4.7µF/4.7µF — dokładnie jak w sekcji 2/4.
+- VREF: 1µF — zgodne z sekcją 4 (pin 24).
+- BIAS: rezystor 200kΩ 1% (R2) — dokładnie zgodne z sekcją 4 (pin 23).
+- BATSENSE/CHSENSE: rezystor sense 0.03Ω (R13) między węzłem BAT a LX1/ładowarką — poprawna
+  topologia Kelvin-sense z sekcji 4 (piny 42/43).
+- PWROK poprowadzone w stronę sygnału "reset" (przez R12=47k) — realizacja w duchu opcji 2 z
+  sekcji 7 (PWROK→RESET bezpośrednio); pamiętać o zastrzeżeniu stamtąd (PWROK nie monitoruje
+  szyny DRAM z SY8088).</p>
+<p><strong>Do poprawy / potwierdzenia przed przeniesieniem do KiCad (wg ważności):</strong></p>
+<ol>
+<li><strong>GPIO0/GPIO1 oznaczone jako NC</strong> — funkcja ADC pomiaru napięcia wejściowego 8.5-60V (sekcja 6)
+   jeszcze niepodpięta; zdjąć NC z GPIO0 i dociągnąć proponowany dzielnik 330k/10k.</li>
+<li><strong>N_VBUSEN wygląda na współdzielenie sieci z AGND/PGND/EP</strong> (czyli GND) — sprzeczne z
+   zaleceniem z sekcji 4 (pin 6): musi być <strong>HIGH</strong> (do VINT/3.3V), bo GND = "wybierz VBUS", a
+   VBUS ma być całkowicie nieużywane (sekcja 1.3 dok. nadrzędnego). Priorytet: sprawdzić najpierw.</li>
+<li><strong>DC3SET (pin 29) wygląda na niepodłączony</strong> — podciągnąć do APS (dla domyślnego 3.3V) albo
+   GND, nie zostawiać w powietrzu nawet jeśli firmware nadpisze przez I2C.</li>
+<li><strong>Brak widocznych pull-upów I2C (2.2kΩ SDA/SCK) i pull-upu IRQ (51kΩ)</strong> na tym arkuszu —
+   potwierdzić, że istnieją gdzieś w projekcie (np. przy V3S/TSC2007), albo dodać.</li>
+<li><strong>VBUS (pin 31) ma etykietę sieci + kondensator 4.7µF zamiast NC</strong> — potwierdzić, czy celowe
+   (np. złącze testowe), czy zostawić całkiem odłączone zgodnie z sekcją 1.3 dok. nadrzędnego.</li>
+<li><strong>BACKUP (pin 30): widoczny tylko C6=100µF</strong> — potwierdzić, że złącze LIR2032 (sekcja 1.2 dok.
+   nadrzędnego) jest podłączone do tej samej sieci gdzieś na arkuszu.</li>
+<li><strong>LDO1SET wygląda na zwarte z VINT</strong> (zgodnie z zaleceniem z sekcji 4, pin 27) — potwierdzić
+   elektrycznie, nie tylko z układu graficznego.</li>
+<li><strong>Wartości L1/L2/L3</strong> (DCDC3/DCDC2/ładowarka) nieczytelne na zrzucie — potwierdzić
+   odpowiednio 2.2µH / 4.7µH / 4.7µH (sekcja 4, piny 15/8/45).</li>
+</ol>
+<p>Żadna z powyższych pozycji nie wymaga zmiany architektury — to lista konkretnych połączeń do
+domknięcia, nie przeprojektowania.</p>
+<hr />
+<h2 id="10-realny-stan-pcbcpu_pwrkicad_sch-2026-07-25-po-dokadnym-sledzeniu-przewodow">10. Realny stan <code>pcb/cpu_pwr.kicad_sch</code> (2026-07-25) — po dokładnym śledzeniu przewodów<a class="headerlink" href="#10-realny-stan-pcbcpu_pwrkicad_sch-2026-07-25-po-dokadnym-sledzeniu-przewodow" title="Permanent link">&para;</a></h2>
+<p>W odróżnieniu od sekcji 9 (przegląd zrzutu ekranu), to jest wynik <strong>dokładnego prześledzenia
+realnych <code>(wire ...)</code>/<code>(junction ...)</code> w faktycznym pliku</strong> <code>pcb/cpu_pwr.kicad_sch</code> (symbol
+<code>Allwinner:AXP209</code>), nie odczytu wizualnego. Zastępuje ustalenia sekcji 9 tam, gdzie się różnią.</p>
+<p><strong>Potwierdzone jako poprawne (wire-trace):</strong>
+- DC3SET(29) → APS(21) — zgodnie z zaleceniem.
+- LDO1SET(27) → VINT(26), wspólny węzeł z kondensatorem bypass C82=1µF — zgodnie z zaleceniem.
+- VBUS(31) → jawne NC — zgodnie z decyzją (sekcja 1.3 dok. nadrzędnego).
+- PWROK(25) → węzeł również eksportowany jako <code>global_label "reset"</code>, przez R12=47k → sieć "VDD"
+  — realizacja opcji 2 z sekcji 7 (PWROK jako źródło resetu); pamiętać o zastrzeżeniu stamtąd.
+- Masa: AGND(22)/PGND1-3(46,9,16)/EP(GND$1-9) wszystkie w jednej wspólnej sieci GND (51 członków
+  razem z kondensatorami) — nie gwiazda, jedna płaszczyzna.
+- Dławiki: L8 (DCDC2/LX2) = 4.7µH ✓, L10 (ładowarka/LX1) = 4.7µH ✓.
+- N_VBUSEN(6) → sieć <strong>IPSOUT</strong> (nie GND) — technicznie spełnia wymóg "nie GND/nie wybieraj VBUS",
+  choć inaczej niż sugerowane w sekcji 4 (VINT/3.3V); to częsty, akceptowalny wzorzec w
+  referencyjnych projektach AXP209 — do świadomego zaakceptowania, nie do zmiany na siłę.</p>
+<p><strong>⚠️ Realne braki — piny fizycznie niepodłączone (część nawet bez flagi no-connect):</strong></p>
+<ol>
+<li><strong>SDA(1) i SCK(2) — zero przewodów.</strong> Magistrala I2C w ogóle nie wychodzi z tego arkusza: brak
+   pull-upów 2.2kΩ i brak jakiegokolwiek połączenia dalej (np. do TWI1 V3S). To odcina cały PMIC od
+   hosta programowo.</li>
+<li><strong>IRQ/WAKEUP(48) — zero przewodów.</strong> Brak pull-upu 51kΩ.</li>
+<li><strong>GPIO0(19) — zero przewodów, nawet bez NC</strong> (gorzej niż zwykłe "nieużywane"). Dzielnik ADC do
+   pomiaru napięcia wejściowego 8.5-60V (sekcja 6) nie istnieje w tym pliku.</li>
+<li><strong>BACKUP(30) — zero przewodów.</strong> Brak złącza LIR2032 i brak kondensatora — obwód podtrzymania
+   RTC (sekcja 1.2 dok. nadrzędnego) nieobecny.</li>
+<li><strong>PWRON(47) i N_OE(4) — zero przewodów, bez NC.</strong> PWRON jest krytyczne: bez podłączenia do
+   przycisku (choćby przez wewnętrzny pull-up 100k do APS + zewnętrzny przycisk do GND) nie da się
+   włączyć układu. CHGLED(36) też pływające, ale to tylko opcjonalny wskaźnik LED, niższy priorytet.</li>
+</ol>
+<p><strong>Do potwierdzenia (nie błąd, wymaga decyzji):</strong></p>
+<ul>
+<li><strong>L9 (DCDC3/LX3) = 4.7µH</strong>, a sekcja 4 zalecała ~2.2µH (próg &gt;2.5V wg datasheet) — do
+  zweryfikowania, czy 4.7µH tu też działa poprawnie, czy warto zmienić na 2.2µH.</li>
+<li><strong>R41=10kΩ między TS(37) a GND</strong> zamiast bezpośredniego zwarcia — sekcja 4/8 zalecały <strong>dosłowne
+  zwarcie TS do GND</strong> (0Ω) dla wyłączenia detekcji NTC (pack ma wbudowane PCM). Rezystor 10k może
+  zostawić niezerowe napięcie z wewnętrznego źródła prądowego TS i nie wyłączyć wykrywania tak, jak
+  zakładano — sprawdzić w datasheet, czy próg tolerancji na to pozwala, albo zamienić na zwarcie.</li>
+<li><strong>D6 (1N5819WS)</strong> w układzie bocznikującym do masy (K→BATT, A→GND), nie szeregowym — potwierdzić,
+  że to celowa ochrona przeciwprzepięciowa/odwrotnej polaryzacji na złączu baterii, nie pomyłka.</li>
+<li><strong>ACIN@1/ACIN@2 mają tylko C17=10µF</strong>, bez widocznego dalszego połączenia — upewnić się, że
+  łączy się to międzyarkuszowo z wyjściem TPS54360 (sekcja 3.1), a nie że ścieżka ACIN jest
+  faktycznie martwa.</li>
+<li><strong>Nazewnictwo sieci "+3V3" vs "+3.3V"</strong> — dwa różne symbole/nazwy dla DCDC3 (+3V3) i LDO4
+  (+3.3V); prawdopodobnie zamierzone jako dwie osobne szyny 3.3V, ale warto ujednolicić nazwy dla
+  czytelności i uniknięcia pomyłki przy podłączaniu czegoś do "złej" szyny 3.3V w przyszłości.</li>
+<li>Kondensatory 1nF (C9 na "+3V3", C10 na "+1V25") obok kondensatorów 10µF na tych samych szynach —
+  prawdopodobnie kondensatory HF, ale warto sprawdzić, czy to nie miały być 1µF (literówka).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Bartek — licencja MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

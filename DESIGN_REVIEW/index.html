@@ -1,0 +1,2711 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/ControlPanelV3S-HW/DESIGN_REVIEW/">
+      
+      
+        <link rel="prev" href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/">
+      
+      
+        <link rel="next" href="../REV_B_UWAGI/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Przegląd projektowy - ControlPanelV3S-HW — płyta V3S</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#controlpanel-v3s-przeglad-projektowy" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-header__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ControlPanelV3S-HW — płyta V3S
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Przegląd projektowy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-nav__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ControlPanelV3S-HW — płyta V3S
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../V3S_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AXP209_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STM32_AUDIO_BUTTONS_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#werdykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Werdykt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przeglad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przegląd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delta-wobec-poprzednich-przegladow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delta wobec poprzednich przeglądów
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Delta wobec poprzednich przeglądów">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naprawione-i-zweryfikowane-w-plikach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naprawione i zweryfikowane w plikach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprostowanie-do-przegladu-nr-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ Sprostowanie do przeglądu nr 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wyniki-krytyczne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyniki krytyczne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weryfikacja-natywna-kicad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weryfikacja natywna KiCad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Weryfikacja natywna KiCad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#czego-drc-nadal-nie-sprawdza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Czego DRC nadal nie sprawdza
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie-komponentow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie komponentów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drzewo-zasilania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drzewo zasilania
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Drzewo zasilania">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uwaga-do-nazewnictwa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uwaga do nazewnictwa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weryfikacja-symulacyjna-ngspice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weryfikacja symulacyjna (ngspice)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-sygnaowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza sygnałowa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza sygnałowa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ethernet-100base-tx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet 100BASE-TX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-fd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN FD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozostae-interfejsy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pozostałe interfejsy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kwarce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kwarce
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-zasilania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza zasilania
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza zasilania">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odsprzeganie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odsprzęganie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odlegosci-kondensatorow-odsprzegajacych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odległości kondensatorów odsprzęgających
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza PCB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stackup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stackup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#przelotki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przelotki
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozmieszczenie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozmieszczenie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#termika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Termika
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testowalnosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testowalność
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#silkscreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Silkscreen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EMC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="EMC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zgoszenia-potwierdzone-geometria-zamkniete-decyzja-projektanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zgłoszenia potwierdzone geometrią, zamknięte decyzją projektanta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gp-005-dwie-domeny-masy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GP-005 — dwie domeny masy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faszywe-alarmy-i-decyzje-recenzenta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fałszywe alarmy i decyzje recenzenta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sourcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sourcing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dfm-i-uwagi-produkcyjne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DFM i uwagi produkcyjne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nie-wykonano-ograniczenia-przegladu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nie wykonano / ograniczenia przeglądu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mocne-strony-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mocne strony projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luki-analizatorow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luki analizatorów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pozostae-dziaania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pozostałe działania
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REV_B_UWAGI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uwagi do rewizji B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#werdykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Werdykt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przeglad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przegląd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delta-wobec-poprzednich-przegladow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delta wobec poprzednich przeglądów
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Delta wobec poprzednich przeglądów">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naprawione-i-zweryfikowane-w-plikach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naprawione i zweryfikowane w plikach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprostowanie-do-przegladu-nr-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ Sprostowanie do przeglądu nr 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wyniki-krytyczne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyniki krytyczne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weryfikacja-natywna-kicad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weryfikacja natywna KiCad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Weryfikacja natywna KiCad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#czego-drc-nadal-nie-sprawdza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Czego DRC nadal nie sprawdza
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie-komponentow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie komponentów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drzewo-zasilania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drzewo zasilania
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Drzewo zasilania">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uwaga-do-nazewnictwa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uwaga do nazewnictwa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weryfikacja-symulacyjna-ngspice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weryfikacja symulacyjna (ngspice)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-sygnaowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza sygnałowa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza sygnałowa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ethernet-100base-tx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet 100BASE-TX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-fd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN FD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozostae-interfejsy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pozostałe interfejsy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kwarce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kwarce
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-zasilania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza zasilania
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza zasilania">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odsprzeganie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odsprzęganie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odlegosci-kondensatorow-odsprzegajacych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odległości kondensatorów odsprzęgających
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analiza-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analiza PCB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Analiza PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stackup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stackup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#przelotki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przelotki
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozmieszczenie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozmieszczenie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#termika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Termika
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testowalnosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testowalność
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#silkscreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Silkscreen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EMC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="EMC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zgoszenia-potwierdzone-geometria-zamkniete-decyzja-projektanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zgłoszenia potwierdzone geometrią, zamknięte decyzją projektanta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gp-005-dwie-domeny-masy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GP-005 — dwie domeny masy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faszywe-alarmy-i-decyzje-recenzenta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fałszywe alarmy i decyzje recenzenta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sourcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sourcing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dfm-i-uwagi-produkcyjne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DFM i uwagi produkcyjne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nie-wykonano-ograniczenia-przegladu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nie wykonano / ograniczenia przeglądu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mocne-strony-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mocne strony projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luki-analizatorow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luki analizatorów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pozostae-dziaania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pozostałe działania
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="controlpanel-v3s-przeglad-projektowy">ControlPanel V3s — przegląd projektowy<a class="headerlink" href="#controlpanel-v3s-przeglad-projektowy" title="Permanent link">&para;</a></h1>
+<p><strong>Projekt:</strong> ControlPanel (KiCad 10.0.4, 11 arkuszy hierarchicznych, PCB 4-warstwowe 120 × 75 mm)
+<strong>Data:</strong> 2026-08-01 (przebieg 3, 15:38)
+<strong>Analizatory:</strong> <code>analyze_schematic.py</code>, <code>analyze_pcb.py --full</code>, <code>cross_analysis.py</code>,
+<code>analyze_emc.py</code>, <code>analyze_thermal.py</code>, <code>simulate_subcircuits.py</code> (<strong>ngspice</strong>),
+<code>diff_analysis.py</code> — oraz natywne <strong>KiCad DRC/ERC</strong> przez <code>kicad-cli 10.0.4</code>
+<strong>Wyniki surowe:</strong> <code>analysis/2026-08-01_1538/</code></p>
+<hr />
+<h2 id="werdykt">Werdykt<a class="headerlink" href="#werdykt" title="Permanent link">&para;</a></h2>
+<p><strong>Płytka jest elektrycznie i topologicznie gotowa.</strong> Trzy niezależne mechanizmy kontroli są czyste:
+KiCad ERC 0 naruszeń, KiCad DRC 0 elementów niepołączonych i 0 rozjazdów ze schematem,
+ngspice 78/80 przebiegów pass bez ani jednego <code>fail</code>. Wszystkie blokery z poprzednich dwóch
+przebiegów zostały naprawione i zweryfikowane w plikach.</p>
+<p><strong>Do produkcji brakuje jednej rzeczy obowiązkowej: numerów MPN</strong> (38 / 106 unikalnych części, 35,8 %).
+Bez tego nie da się złożyć zamówienia ani zweryfikować pinoutów wobec kart katalogowych.</p>
+<p>Poza tym otwarte pozostają wyłącznie pozycje jakościowe: jedna realna kolizja obrysów,
+brak fiducialów, brak punktów testowych i brak oznaczeń na płytce.</p>
+<hr />
+<h2 id="przeglad">Przegląd<a class="headerlink" href="#przeglad" title="Permanent link">&para;</a></h2>
+<p>Terminal sterujący na SoC <strong>Allwinner V3S</strong> (U2, LQFP-128, DDR2 w obudowie) z PMIC <strong>AXP209</strong> (U7)
+i koprocesorem <strong>STM32L432KC</strong> (U5). Peryferia: CAN FD (MCP2518FD + ATA6561 z przełączaną
+programowo terminacją na przekaźnikach PhotoMOS), Ethernet 100BASE-TX przez wewnętrzny EPHY V3S
+i magnetykę H1102NL, GPS MAX-M10S z LNA MAX2674, wzmacniacz słuchawkowy TPA6132A2, kontroler
+dotyku NS2009, LCD RGB666 przez FPC 40-pin, dwa sloty microSD, zasilanie 9–60 V przez buck TPS54360.</p>
+<p>309 komponentów (219 top / 90 bottom), 100 % SMD, 242 sieci, 5016 mm ścieżek, 3182 przelotki.</p>
+<hr />
+<h2 id="delta-wobec-poprzednich-przegladow">Delta wobec poprzednich przeglądów<a class="headerlink" href="#delta-wobec-poprzednich-przegladow" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metryka</th>
+<th>Przebieg 1 (00:28)</th>
+<th>Przebieg 2 (15:03)</th>
+<th><strong>Przebieg 3 (15:38)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KiCad DRC — naruszenia</td>
+<td>16</td>
+<td>26</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td>KiCad DRC — niepołączone</td>
+<td>0</td>
+<td><strong>2</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>KiCad DRC — zwarcia</td>
+<td>0</td>
+<td><strong>8</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>KiCad ERC</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>cross_analysis</code></td>
+<td>21</td>
+<td>61</td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td><code>XV-002</code> (rozjazd wartości sch↔PCB)</td>
+<td>—</td>
+<td>41</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>PCB — zgłoszenia</td>
+<td>218</td>
+<td>133</td>
+<td><strong>133</strong></td>
+</tr>
+<tr>
+<td>SPICE</td>
+<td>brak (LTspice = same skip)</td>
+<td>78/80 pass</td>
+<td><strong>78/80 pass</strong></td>
+</tr>
+<tr>
+<td>Przecinki dziesiętne w BOM</td>
+<td>23</td>
+<td>3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Pokrycie MPN</td>
+<td>35,2 %</td>
+<td>35,2 %</td>
+<td><strong>35,8 %</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="naprawione-i-zweryfikowane-w-plikach">Naprawione i zweryfikowane w plikach<a class="headerlink" href="#naprawione-i-zweryfikowane-w-plikach" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pozycja</th>
+<th>Weryfikacja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Y2 → kwarc 24 MHz</strong></td>
+<td><code>CX2016FB24000D0FZZ</code> (Kyocera, 24,000 MHz), footprint zmieniony na <code>Crystal_SMD_2016-4Pin_2.0x1.6mm</code>. Pozycja 36 mm od krawędzi — wymóg design guide V3S ≥ 25 mm zachowany.</td>
+</tr>
+<tr>
+<td><strong>LDO24IN / LDO3IN AXP209</strong></td>
+<td>Pady 13 i 40 <code>U7</code> → <code>IPSOUT</code>. Zapas napięcia dla LDO2/3/4 i PSRR dla GPS odzyskane.</td>
+</tr>
+<tr>
+<td><strong>8 zwarć GND ↔ <code>/AUDIO/DATA-/GPIO1</code></strong></td>
+<td><code>shorting_items</code> = 0. Przelotki zszywające przestały kolidować ze ścieżką In1.Cu.</td>
+</tr>
+<tr>
+<td><strong>GPS <code>UART2_RX</code>/<code>UART2_TX</code></strong></td>
+<td>Pady 2 i 3 <code>U6</code> mają przypisane sieci, <code>unconnected_items</code> = 0, <code>track_dangling</code> = 0.</td>
+</tr>
+<tr>
+<td><strong>Synchronizacja schemat → PCB</strong></td>
+<td><code>XV-002</code>: 41 → <strong>0</strong>. <code>C131</code> ma teraz <code>2.2u</code> po obu stronach.</td>
+</tr>
+<tr>
+<td><strong>Przecinki dziesiętne</strong></td>
+<td>23 → 3 → <strong>0</strong>. Analizator poprawnie parsuje <code>32.768kHz</code>, ngspice potwierdził CL Y3 = 6,1 pF. Wykrywalność dzielników wzrosła z 4 do 7.</td>
+</tr>
+<tr>
+<td><strong>Rozjazdy footprintów</strong></td>
+<td>7 → <strong>3</strong> (<code>R57</code>, <code>R68</code>, <code>R69</code>, <code>D43</code> naprawione; zostały <code>T1</code>, <code>U11</code>, <code>D42</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sprostowanie-do-przegladu-nr-2">⚠ Sprostowanie do przeglądu nr 2<a class="headerlink" href="#sprostowanie-do-przegladu-nr-2" title="Permanent link">&para;</a></h3>
+<p>W poprzednim raporcie napisałem, że nakładki obrysów zostały naprawione („14 → 0, <code>PM-001</code>
+zniknęło całkowicie"). <strong>To było błędne.</strong> Wyciągnąłem ten wniosek z porównania, które wypisywało
+wyłącznie <em>zmienione</em> reguły — brak <code>PM-001</code> na liście oznaczał, że nic się nie zmieniło, a nie
+że problem zniknął. Zestaw <code>PM-001</code> jest <strong>identyczny we wszystkich trzech przebiegach</strong>:
+1 error + 13 warning + 3 info, ta sama lista par. Pozycja wraca jako otwarta.</p>
+<p>Analogicznie <code>VP-001</code> (przelotki w padach): zestaw jest bit w bit taki sam jak w przebiegu 2 —
+26 wystąpień, 21 unikalnych, żadne nie ubyło ani nie przybyło. W całym pliku <code>.kicad_pcb</code>
+występuje jeden token <code>tenting</code>. Odnotowuję bez rozstrzygania, czy poprawka miała inny charakter
+niż mierzy analizator.</p>
+<hr />
+<h2 id="wyniki-krytyczne">Wyniki krytyczne<a class="headerlink" href="#wyniki-krytyczne" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Waga</th>
+<th>Problem</th>
+<th>Sekcja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BLOKER PRODUKCYJNY</strong></td>
+<td>Pokrycie MPN 38 / 106 (35,8 %) — nie da się zamówić ani zweryfikować pinoutów</td>
+<td><a href="#sourcing">Sourcing</a></td>
+</tr>
+<tr>
+<td><strong>WARNING</strong></td>
+<td>Kolizja obrysów <code>C16</code> ↔ <code>J3</code> (2,321 mm²) — jedyna nakładka na poziomie error</td>
+<td><a href="#rozmieszczenie">Rozmieszczenie</a></td>
+</tr>
+<tr>
+<td><strong>WARNING</strong></td>
+<td>Brak fiducialów na obu stronach (219 + 90 elementów SMD, BGA 0,4 mm)</td>
+<td><a href="#dfm-i-uwagi-produkcyjne">DFM</a></td>
+</tr>
+<tr>
+<td><strong>WARNING</strong></td>
+<td>0 punktów testowych na 232 sieci</td>
+<td><a href="#testowalność">Testowalność</a></td>
+</tr>
+<tr>
+<td><strong>SUGESTIA</strong></td>
+<td>Szyny <code>+3V3</code> (DCDC3) i <code>+3.3V</code> (LDO4) różnią się tylko kropką</td>
+<td><a href="#drzewo-zasilania">Drzewo zasilania</a></td>
+</tr>
+<tr>
+<td><strong>SUGESTIA</strong></td>
+<td>Brak nazwy płytki i oznaczenia rewizji (<code>board_text_count: 0</code>)</td>
+<td><a href="#silkscreen">Silkscreen</a></td>
+</tr>
+</tbody>
+</table>
+<p>Brak wyników na poziomie CRITICAL. Wszystkie trzy blokery z przeglądu nr 1 i cztery regresje
+z przeglądu nr 2 są zamknięte.</p>
+<hr />
+<h2 id="weryfikacja-natywna-kicad">Weryfikacja natywna KiCad<a class="headerlink" href="#weryfikacja-natywna-kicad" title="Permanent link">&para;</a></h2>
+<p>Najmocniejszy dowód w przeglądzie — silnik łączności KiCada, nie heurystyka analizatora.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kicad-cli pcb drc --severity-all  →  12 naruszeń, 0 niepołączonych, 0 rozjazdów ze schematem
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kicad-cli sch erc --severity-all  →  0 naruszeń
+</code></pre></div>
+<p>Wszystkie 12 naruszeń to kwestie kosmetyczne lub biblioteczne:</p>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Liczba</th>
+<th>Szczegóły</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>silk_edge_clearance</code></td>
+<td>7</td>
+<td>Opis <code>J13</code> przycięty krawędzią płytki</td>
+</tr>
+<tr>
+<td><code>lib_footprint_mismatch</code></td>
+<td>3</td>
+<td><code>T1</code>, <code>U11</code>, <code>D42</code></td>
+</tr>
+<tr>
+<td><code>text_height</code></td>
+<td>2</td>
+<td><code>U2</code> i <code>U4</code> — 0,579 mm przy minimum 0,8 mm</td>
+</tr>
+</tbody>
+</table>
+<p>ERC ma wyłączone tylko 3 reguły (<code>footprint_filter</code>, <code>four_way_junction</code>, <code>simulation_model_issue</code>),
+więc „0 naruszeń" ma realną wartość dowodową.</p>
+<h3 id="czego-drc-nadal-nie-sprawdza">Czego DRC nadal nie sprawdza<a class="headerlink" href="#czego-drc-nadal-nie-sprawdza" title="Permanent link">&para;</a></h3>
+<p>W <code>.kicad_pro</code> część ograniczeń jest ustawiona na zero — odpowiednie testy nie mają czego łamać:</p>
+<table>
+<thead>
+<tr>
+<th>Reguła</th>
+<th>Ustawienie</th>
+<th>Konsekwencja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_copper_edge_clearance</code></td>
+<td>0,0 mm</td>
+<td>Miedź może dotykać krawędzi (świadoma decyzja — producent cofnie wylewkę)</td>
+</tr>
+<tr>
+<td><code>solder_mask_to_copper_clearance</code></td>
+<td>0,0 mm</td>
+<td>Brak kontroli maski względem miedzi</td>
+</tr>
+<tr>
+<td><code>min_connection</code></td>
+<td>0,0 mm</td>
+<td>Brak kontroli szerokości połączenia z polem</td>
+</tr>
+</tbody>
+</table>
+<p>Dodatkowo wyłączone: <code>silk_overlap</code>, <code>silk_over_copper</code>, <code>missing_courtyard</code>,
+<code>footprint_type_mismatch</code>, <code>track_not_centered_on_via</code>, <code>footprint_filters_mismatch</code>.</p>
+<hr />
+<h2 id="podsumowanie-komponentow">Podsumowanie komponentów<a class="headerlink" href="#podsumowanie-komponentow" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Liczba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kondensatory</td>
+<td>137</td>
+</tr>
+<tr>
+<td>Rezystory</td>
+<td>69</td>
+</tr>
+<tr>
+<td>Diody (w tym TVS/GDT)</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Układy scalone</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Złącza</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Cewki / koraliki ferrytowe</td>
+<td>7 / 7</td>
+</tr>
+<tr>
+<td>Kwarce</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Pozostałe (transformator, bateria, bezpiecznik, tranzystor, filtr, TP, otwory montażowe)</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>309 komponentów, 105 unikalnych, 4 oznaczone DNP.</strong>
+Obudowy: 0603 × 222, 0402 × 12, 1206 × 9, SOT-23 × 6, QFN × 4, SOP/SOIC × 5, LQFP × 1,
+<strong>BGA × 1</strong>, 1210/1812 × 2. Złożoność montażu <strong>40/100</strong>, 18 elementów trudnych, 62 unikalne footprinty.</p>
+<hr />
+<h2 id="drzewo-zasilania">Drzewo zasilania<a class="headerlink" href="#drzewo-zasilania" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>J12 (pin 1,2) ── F1 (PTC 2A) ── FB2 ── D8 ∥ D11 (PMEG6030EP, ochrona odwrotnej polaryzacji)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>   │                                       │  D7/D10 (SMBJ36A TVS)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>   │  GD1 (GDT 3R090-5S) → Earth           ▼
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>   │  D5 (SMBJ33CA)                     DC_IN  (9–60 V)
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>   │                                       │
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   └── (pin 3,4) ── FB4 ── GND             ▼
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>                                  U3 TPS54360  buck, fsw ≈ 597 kHz (R34 = 162k)
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                                    FB: R36 53.6k / R37 10.2k, Vref 0,8 V
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                                    → Vout = 0,8 × (1 + 53,6/10,2) = 5,004 V  ✓
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>                                    EN: R38 523k / R39 84.5k → Von ≈ 9,3 V / Voff ≈ 7,5 V
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>                                       │
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>                                    ACIN 5,0 V
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>                                       │
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>                                 U7 AXP209 (PMIC, sterowany po I2C TWI1)
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>                                       │
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>                                    IPSOUT ──┬── U4 SY8088 buck → +1V8 (VCC-DRAM ×12)
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>                                             │      FB: R32 200k / R33 100k, Vref 0,6 V
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>                                             │      → 0,6 × 3 = 1,800 V  ✓ (ngspice: Vfb 0,600 V)
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>                                             │      EN: R31 100k pull-up z +3V0
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>                                             │
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>                                             ├── DCDC2 → +1V25   (VDD-CPU ×8, VDD-SYS ×6)
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>                                             ├── DCDC3 → +3V3    (VCC-IO ×4, VCC-PE ×2, VCC-USB,
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>                                             │                    VCC-MCSI, HPVCCIN, NS2009, U8)
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>                                             ├── LDO1  → +3V3_AO (VCC-RTC, GPS V_BCKP)
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>                                             ├── LDO2  → +3V0    (AVCC, VCC-PLL)          ✓ z IPSOUT
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>                                             ├── LDO3  → +3V3_GPS (MAX-M10S)              ✓ z IPSOUT
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>                                             └── LDO4  → +3.3V   (STM32, MCP2518FD,
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>                                                                  ATA6561 VIO, TPS61240)  ✓ z IPSOUT
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>    +3.3V ── IC2 TPS61240 boost → +5V (ATA6561 VCC, sterowanie PhotoMOS)
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    +3V3  ── U8 TPS61041 boost  → VLED+ (podświetlenie LCD), FB przez R42 62 Ω
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>                                   ILED = 1,233 V / 62 Ω = 19,9 mA, D3 BZV55C24 jako klamra
+</code></pre></div>
+<p><strong>Wejścia LDO2/LDO3/LDO4 są teraz zasilane z <code>IPSOUT</code></strong> — zgodnie z <code>doc/AXP209_PINOUT_ROZPISKA.md</code>
+(w. 145 i 169). W przeglądzie nr 1 były podpięte do wyjścia DCDC3, co dawało LDO3 i LDO4 zerowy
+zapas napięcia (3,3 V → 3,3 V) i kasowało PSRR na szynie GPS. Naprawione.</p>
+<h3 id="uwaga-do-nazewnictwa">Uwaga do nazewnictwa<a class="headerlink" href="#uwaga-do-nazewnictwa" title="Permanent link">&para;</a></h3>
+<p><code>+3V3</code> (DCDC3, 39 pinów zasilających) i <code>+3.3V</code> (LDO4, 14 pinów) to dwie różne szyny o nazwach
+różniących się jedną kropką. Dokumentacja projektu sygnalizuje to sama
+(<code>AXP209_PINOUT_ROZPISKA.md</code> w. 374). Przy każdej przyszłej zmianie to realne ryzyko podłączenia
+czegoś do niewłaściwej szyny 3,3 V. Propozycja: <code>+3V3_IO</code> / <code>+3V3_CAN</code>.</p>
+<hr />
+<h2 id="weryfikacja-symulacyjna-ngspice">Weryfikacja symulacyjna (ngspice)<a class="headerlink" href="#weryfikacja-symulacyjna-ngspice" title="Permanent link">&para;</a></h2>
+<p><code>D:\Spice64\bin\ngspice.EXE</code>, <strong>80 symulacji w 7,7 s: 78 pass, 2 warn, 0 fail, 0 skip.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kategoria</th>
+<th>Liczba</th>
+<th>Wynik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtry RC</td>
+<td>22</td>
+<td>wszystkie w granicach błędu <strong>0,23–0,35 %</strong></td>
+</tr>
+<tr>
+<td>Dzielniki napięcia</td>
+<td>4</td>
+<td><code>R27/R28</code> → 0,900 V · <code>R32/R33</code> → 0,600 V · <code>R6/R7</code> → 0,0971 V (błąd 0,001 %)</td>
+</tr>
+<tr>
+<td>Sprzężenie zwrotne regulatora</td>
+<td>1</td>
+<td><code>R32/R33</code> (SY8088) → Vfb 0,600 V, błąd <strong>0,0 %</strong> → <strong>Vout 1,800 V potwierdzone</strong></td>
+</tr>
+<tr>
+<td>Kwarc</td>
+<td>1</td>
+<td><code>Y3</code> 32 768 Hz, CL = 6,1 pF</td>
+</tr>
+<tr>
+<td>Odsprzęganie</td>
+<td>11 szyn</td>
+<td>impedancje niżej</td>
+</tr>
+<tr>
+<td>Prąd rozruchowy</td>
+<td>5 szyn</td>
+<td>wszystkie ustalają się na wartości docelowej, szczyty 28–107 mA</td>
+</tr>
+<tr>
+<td>Tranzystor</td>
+<td>1</td>
+<td><code>Q2</code> (BSS138): Vth 1,542 V, Ion 3,3 mA</td>
+</tr>
+<tr>
+<td>Urządzenia ochronne</td>
+<td>33</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Filtry LC</td>
+<td>2</td>
+<td><strong>2 × warn — fałszywe, patrz niżej</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Impedancje odsprzęgania (minimum modułu):</p>
+<table>
+<thead>
+<tr>
+<th>Szyna</th>
+<th>Z_min</th>
+<th>Szyna</th>
+<th>Z_min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPSOUT</td>
+<td>4,5 mΩ</td>
+<td>+1V8</td>
+<td>12,6 mΩ</td>
+</tr>
+<tr>
+<td>ACIN</td>
+<td>5,9 mΩ</td>
+<td>+3V0 / +3V3_GPS</td>
+<td>18,5 mΩ</td>
+</tr>
+<tr>
+<td>+1V25</td>
+<td>7,7 mΩ</td>
+<td>+3.3V</td>
+<td>19,0 mΩ</td>
+</tr>
+<tr>
+<td>+5V</td>
+<td>8,0 mΩ</td>
+<td>+BATT</td>
+<td>31,6 mΩ</td>
+</tr>
+<tr>
+<td>+3V3</td>
+<td>9,1 mΩ</td>
+<td><strong>+3V3_AO</strong></td>
+<td><strong>67,2 mΩ</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>+3V3_AO</code> jest najsłabsza, ale to szyna always-on zasilająca wyłącznie VCC-RTC V3S i V_BCKP
+modułu GPS — pobór rzędu mikroamperów, impedancja bez znaczenia.</p>
+<p><strong>Oba ostrzeżenia są fałszywe.</strong> <code>L10/C12</code> i <code>L10/C21</code> wykryte jako filtr LC o Q = 115
+i szczycie +40 dB przy 23,2 / 73,4 kHz. <code>L10</code> (4,7 µH) to dławik przetwornicy ładowarki AXP209
+na węźle LX1, nie filtr — w rzeczywistości tłumią go pętla regulacji AXP209 i impedancja
+akumulatora, których model ideal-passive nie uwzględnia.</p>
+<hr />
+<h2 id="analiza-sygnaowa">Analiza sygnałowa<a class="headerlink" href="#analiza-sygnaowa" title="Permanent link">&para;</a></h2>
+<h3 id="ethernet-100base-tx">Ethernet 100BASE-TX<a class="headerlink" href="#ethernet-100base-tx" title="Permanent link">&para;</a></h3>
+<p>Standardowa topologia dla wewnętrznego EPHY V3S (jak Lichee Zero / FunKey S), prześledzona
+sieć po sieci:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>U2.89–92 (ETH_RX_N/P, ETH_TX_N/P)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>   ├─ RX: → U10 (USBLC6) → RD+/RD− → C73/C83 (6.8n, sprzężenie AC) → T1.6/T1.8
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>   │       bias: T1.7 (RD CT) → R13/R15 (82 Ω) → RD+/RD−, C45 do masy
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>   └─ TX: → U9 (USBLC6) → TD+/TD− → T1.1/T1.3
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>           bias: +3V3 → FB1 → węzeł → R17 (10 Ω) → T1.2 (TD CT)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                 R14/R16 (49.9 Ω) → TD−/TD+
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                 ten sam węzeł zasila piny VBUS U9 i U10 (odniesienie klamry) ✓
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>Strona liniowa: T1.9/11 (RX±), T1.14/16 (TX±) → J13
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>Bob Smith: R20/R26 (150 Ω) z RX± + R18/R19 (75 Ω) z T1.10/T1.15 → węzeł → C52 (1n/2kV) → Earth
+</code></pre></div>
+<p>Dopasowanie par:</p>
+<table>
+<thead>
+<tr>
+<th>Para</th>
+<th>Rozjazd</th>
+<th>Ocena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ETH_TX_P</code> / <code>ETH_TX_N</code></td>
+<td>asymetria przelotek 0 vs 2, przejść warstw 1 vs 2</td>
+<td>zamknięte decyzją — bez znaczenia dla 10/100M</td>
+</tr>
+<tr>
+<td><code>/ETH/RD+</code> / <code>RD−</code></td>
+<td>2,1 mm (30 %)</td>
+<td>w tolerancji 100BASE-TX</td>
+</tr>
+<tr>
+<td><code>/ETH/TD+</code> / <code>TD−</code></td>
+<td>2,3 mm (27 %)</td>
+<td>w tolerancji 100BASE-TX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="can-fd">CAN FD<a class="headerlink" href="#can-fd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>U2 (SPI: PC0–PC3) → U1 MCP2518FD (Y1 20 MHz ✓, VDD +3.3V)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                  → IC3 ATA6561 (VCC +5V, VIO +3.3V — logika odniesiona do VIO ✓)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                  → R44/R45 (10 Ω pulse-proof) → FL1 (dławik wspólny) → GD2 → J12.5/J12.6
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                     C40/C41 (4.7p) do masy, D9 CDSOT23-T24CAN przy złączu
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Terminacja przełączana programowo:
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>   CAN_H → R22 (59 Ω) → U701 (PhotoMOS) → węzeł ── C39 (4.7n) → GND
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>   CAN_L → R21 (59 Ω) → U702 (PhotoMOS) → węzeł
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>   Razem 118 Ω — terminacja dzielona z bypassem AC
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>   Sterowanie: +5V → R23 (560 Ω) → LED U701 → LED U702 (szeregowo)
+</code></pre></div>
+<h3 id="pozostae-interfejsy">Pozostałe interfejsy<a class="headerlink" href="#pozostae-interfejsy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Interfejs</th>
+<th>Realizacja</th>
+<th>Stan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2C (TWI1)</td>
+<td>V3S PE21/PE22 + STM32 PB6/PB7 + NS2009 + AXP209, pull-upy <code>R10</code>/<code>R11</code> 2,2 kΩ do +3V3</td>
+<td>✓ zgodne z kartą AXP209; multi-master świadomy (STM32 jako slave z przerwaniem)</td>
+</tr>
+<tr>
+<td>USB</td>
+<td><code>U2.110/111</code> → <code>J19</code>/<code>J20</code> (pady testowe 1 × 1 mm), TVS <code>D24</code>/<code>D25</code> 2,2–2,9 mm</td>
+<td>tylko do trybu FEL, świadome</td>
+</tr>
+<tr>
+<td>LCD</td>
+<td>RGB666 przez FPC 40-pin <code>J9</code>, masy rozłożone równomiernie</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>microSD ×2</td>
+<td><code>J1</code> (SDC1) i <code>J2</code> (SDC0)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>TPA6132A2 + <code>J14</code> (8-pin, masy na pinach 3 i 5, przeplecione)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>GPS</td>
+<td>MAX-M10S + LNA MAX2674, UART2 do V3S</td>
+<td>✓ połączenie przywrócone</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td><code>J11</code> TC2030 (SWD do STM32), <code>J16</code>/<code>J17</code> (UART0 V3S)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kwarce">Kwarce<a class="headerlink" href="#kwarce" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Wartość</th>
+<th>Podłączenie</th>
+<th>Kondensatory</th>
+<th>Ocena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Y2</code></td>
+<td><strong>CX2016FB24000D0FZZ (24 MHz)</strong></td>
+<td><code>U2.74</code> X24MOUT / <code>U2.75</code> X24MIN</td>
+<td><code>C3</code>, <code>C4</code> = 18 pF</td>
+<td>✓ naprawione</td>
+</tr>
+<tr>
+<td><code>Y1</code></td>
+<td>3225-20M-SR (20 MHz)</td>
+<td><code>U1.5</code>/<code>U1.6</code> (MCP2518FD)</td>
+<td><code>C1</code>, <code>C2</code> = 18 pF</td>
+<td>✓ 20 MHz poprawne dla MCP2518FD</td>
+</tr>
+<tr>
+<td><code>Y3</code></td>
+<td>32.768 kHz (WTL1X80739BEL)</td>
+<td><code>U2.95</code>/<code>U2.96</code></td>
+<td><code>C48</code>, <code>C49</code> = 6,2 pF</td>
+<td>✓ ngspice: CL 6,1 pF</td>
+</tr>
+</tbody>
+</table>
+<p><code>Y2</code> leży 36 mm od krawędzi przy wymogu ≥ 25 mm z design guide V3S. Wartości <code>C3</code>/<code>C4</code> (18 pF)
+warto skonfrontować z CL nowego kwarcu przy okazji uzupełniania MPN.</p>
+<hr />
+<h2 id="analiza-zasilania">Analiza zasilania<a class="headerlink" href="#analiza-zasilania" title="Permanent link">&para;</a></h2>
+<h3 id="odsprzeganie">Odsprzęganie<a class="headerlink" href="#odsprzeganie" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Szyna</th>
+<th>Kondensatorów</th>
+<th>Pinów <code>power_in</code></th>
+<th>Wartości</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+1V8 (VCC-DRAM)</td>
+<td>8</td>
+<td>17</td>
+<td>4 × 100n, 2 × 1u, 2 × 10u</td>
+</tr>
+<tr>
+<td>+1V25 (VDD-CPU/SYS)</td>
+<td>14</td>
+<td>27</td>
+<td>6 × 100n, 4 × 1u, 3 × 10u, 1n</td>
+</tr>
+<tr>
+<td>+3V3 (VCC-IO)</td>
+<td>19</td>
+<td>39</td>
+<td>14 × 100n, 3 × 10u, 1u, 1n</td>
+</tr>
+<tr>
+<td>+3.3V</td>
+<td>8</td>
+<td>14</td>
+<td>5 × 100n, 1u, 2.2u, 4.7u</td>
+</tr>
+<tr>
+<td>+3V0</td>
+<td>4</td>
+<td>8</td>
+<td>2 × 100n, 4.7u, 10u</td>
+</tr>
+<tr>
+<td>+3V3_GPS</td>
+<td>4</td>
+<td>4</td>
+<td>2 × 100n, 4.7u, 10u</td>
+</tr>
+<tr>
+<td>+3V3_AO</td>
+<td>3</td>
+<td>6</td>
+<td>2 × 100n, 1u</td>
+</tr>
+<tr>
+<td>+5V</td>
+<td>3</td>
+<td>3</td>
+<td>100n, 4.7u, 10u</td>
+</tr>
+<tr>
+<td>IPSOUT</td>
+<td>9</td>
+<td>12</td>
+<td>7 × 10u, 2 × 220n</td>
+</tr>
+<tr>
+<td>ACIN</td>
+<td>4</td>
+<td>4</td>
+<td>100n, 3 × 10u</td>
+</tr>
+<tr>
+<td>+BATT</td>
+<td>2</td>
+<td>3</td>
+<td>10u, 1u</td>
+</tr>
+</tbody>
+</table>
+<p>Szyna <code>+1V8</code> ma 4 × 100 nF na 12 pinów VCC-DRAM V3S — poniżej guideline'u Allwinnera
+(~1 × 100 nF na pin) i zgodnie ze zgłoszeniem EMC <code>PD-001</code>. <strong>Zamknięte decyzją projektanta</strong>
+(rozwiązanie zgodne z inną, działającą płytką) — odnotowane, nie otwieram ponownie.</p>
+<h3 id="odlegosci-kondensatorow-odsprzegajacych">Odległości kondensatorów odsprzęgających<a class="headerlink" href="#odlegosci-kondensatorow-odsprzegajacych" title="Permanent link">&para;</a></h3>
+<p><code>C85</code> @ <code>U7</code> 0,21 mm · <code>C109</code> @ <code>U2</code> 0,21 mm · <code>C120</code> @ <code>U5</code> 0,24 mm · <code>C31</code> @ <code>U9</code> 0,28 mm —
+bardzo dobrze. Kondensatory TPA6132A2 (<code>C129</code>/<code>C130</code>/<code>C131</code>) w promieniu 2,9–3,6 mm przy
+wymaganych przez TI 5 mm ✓.</p>
+<p>Nowe zgłoszenie <strong><code>DC-003</code></strong>: <code>C37</code> (100 nF na <code>+3V3_GPS</code>) leży daleko od przelotki masy.
+Przy odsprzęganiu układu RF warto dołożyć przelotkę bezpośrednio przy padzie masy.</p>
+<hr />
+<h2 id="analiza-pcb">Analiza PCB<a class="headerlink" href="#analiza-pcb" title="Permanent link">&para;</a></h2>
+<h3 id="stackup">Stackup<a class="headerlink" href="#stackup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Warstwa</th>
+<th>Typ</th>
+<th>Grubość</th>
+<th>Wykorzystanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F.Cu</td>
+<td>signal</td>
+<td>0,035 mm</td>
+<td>1273 segmenty</td>
+</tr>
+<tr>
+<td>prepreg 7628</td>
+<td>εr 4,4</td>
+<td>0,2104 mm</td>
+<td></td>
+</tr>
+<tr>
+<td>In1.Cu</td>
+<td>signal</td>
+<td>0,0152 mm</td>
+<td>224 segmenty wewnątrz wylewki GND</td>
+</tr>
+<tr>
+<td>core</td>
+<td>εr 4,6</td>
+<td>1,065 mm</td>
+<td></td>
+</tr>
+<tr>
+<td>In2.Cu</td>
+<td>power</td>
+<td>0,0152 mm</td>
+<td>1 segment — praktycznie lita płaszczyzna</td>
+</tr>
+<tr>
+<td>prepreg 7628</td>
+<td>εr 4,4</td>
+<td>0,2104 mm</td>
+<td></td>
+</tr>
+<tr>
+<td>B.Cu</td>
+<td>signal</td>
+<td>0,035 mm</td>
+<td>1067 segmentów</td>
+</tr>
+</tbody>
+</table>
+<p>Suma <strong>1,586 mm</strong> (standard 1,6 mm). Wykończenie <strong>HAL lead-free</strong> — świadoma decyzja
+(montaż ręczny, koszt ENIG). Wylewka GND obejmuje wszystkie cztery warstwy; nie ma dedykowanej
+płaszczyzny zasilania, wszystkie szyny prowadzone ścieżkami.</p>
+<p><code>In1.Cu</code> niesie 224 segmenty w 24 sieciach wewnątrz wylewki GND, co wycina szczeliny
+w płaszczyźnie odniesienia dla sygnałów na F.Cu odległej o 0,21 mm. To źródło zgłoszeń
+<code>GP-001</code> (52 error + 54 warning) i <code>SU-001</code>. <strong>Zamknięte decyzją projektanta</strong> — przeniesiono
+na B.Cu co się dało, resztę obudowano przelotkami zszywającymi.</p>
+<h3 id="przelotki">Przelotki<a class="headerlink" href="#przelotki" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Rozmiar (średnica / otwór)</th>
+<th>Liczba</th>
+<th>Pierścień</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,6 / 0,3 mm</td>
+<td>3125</td>
+<td>0,15 mm</td>
+</tr>
+<tr>
+<td>0,4 / 0,3 mm</td>
+<td>57</td>
+<td>0,05 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Obie geometrie mieszczą się w bieżących możliwościach JLCPCB, który formułuje ograniczenie
+jako <strong>różnicę</strong> średnicy i otworu, nie jako pierścień:</p>
+<blockquote>
+<p>Via diameter should be <strong>0.1 mm</strong> (0.15 mm preferred) larger than Via hole size.</p>
+</blockquote>
+<p>0,4 − 0,3 = 0,1 mm → minimum spełnione. Opcja zamówienia <code>0.3mm/(0.4/0.45mm)</code> jest domyślna
+i bez dopłaty. Nota o wyższej cenie dotyczy tylko otworów 0,15 mm oraz 0,2/0,25 mm ze średnicą
+&lt; 0,45 mm — tu otwór to 0,3 mm.</p>
+<blockquote>
+<p>⚠ <strong>Ograniczenie 0,1 mm jest specyficzne dla JLCPCB.</strong> PCBWay wymaga pierścienia ≥ 0,1 mm
+(różnicy 0,2 mm) — tam te 57 przelotek nie przeszłoby. Przy zmianie producenta sprawdzić ponownie.</p>
+</blockquote>
+<h3 id="rozmieszczenie">Rozmieszczenie<a class="headerlink" href="#rozmieszczenie" title="Permanent link">&para;</a></h3>
+<p>219 elementów na F.Cu, 90 na B.Cu, gęstość 2,4 / 1,0 na cm². Na spodzie leżą najważniejsze
+układy: <code>U2</code> (V3S), <code>U7</code> (AXP209), <code>U3</code> (TPS54360), <code>J9</code> (FPC LCD), <code>U9</code>.</p>
+<p><strong>Nakładki obrysów — 17 par, niezmienione we wszystkich trzech przebiegach:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Para</th>
+<th>Powierzchnia</th>
+<th>Waga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>C16</code> ↔ <code>J3</code></strong></td>
+<td><strong>2,321 mm²</strong></td>
+<td><strong>error</strong></td>
+</tr>
+<tr>
+<td><code>U701</code> ↔ <code>C32</code> / <code>C39</code>, <code>U702</code> ↔ <code>C39</code></td>
+<td>0,71–0,77 mm²</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>J4</code> ↔ <code>J3</code>, <code>C131</code> ↔ <code>U11</code>, <code>U5</code> ↔ <code>C117</code>, <code>D30</code> ↔ <code>J3</code>, <code>R40</code> ↔ <code>J3</code></td>
+<td>0,18–0,41 mm²</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>FB2</code>/<code>GD1</code> ↔ <code>F1</code>, <code>IC2</code> ↔ <code>C47</code>, <code>C35</code> ↔ <code>IC3</code>, <code>R4</code> ↔ <code>BT1</code></td>
+<td>&lt; 0,02 mm²</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>U6</code> ↔ <code>C36</code>/<code>C37</code>/<code>C38</code></td>
+<td>0,007 mm²</td>
+<td>info — obrys <code>U6</code> zawiera strefę zakazu RF, nie kolizja mechaniczna</td>
+</tr>
+</tbody>
+</table>
+<p>Realnego sprawdzenia wymaga wyłącznie <strong><code>C16</code> ↔ <code>J3</code> (2,321 mm²)</strong> — reszta to zbyt hojne
+obrysy bibliotek.</p>
+<p><strong>Złącza przy krawędzi</strong> (<code>PM-002</code>, 6 sztuk): <code>J1</code> −0,9 mm, <code>J13</code> −0,34, <code>J14</code> −0,3,
+<code>J15</code> −0,25, <code>J12</code> 0,2, <code>J3</code> 0,05. Dla JST PH w wersji bocznej i U.FL zamierzone,
+zamknięte decyzją („w marginesie błędu").</p>
+<h3 id="termika">Termika<a class="headerlink" href="#termika" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Układ</th>
+<th>Obudowa</th>
+<th>Przelotki</th>
+<th>Minimum</th>
+<th>Ocena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>U3</code> TPS54360</td>
+<td>SO PowerPAD-8</td>
+<td>9</td>
+<td>9</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>U5</code> STM32L432</td>
+<td>QFN-32 EP</td>
+<td>5</td>
+<td>5</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>U11</code> TPA6132A2</td>
+<td>WQFN-16 EP</td>
+<td>4</td>
+<td>5</td>
+<td>zamknięte decyzją (25 mW/kanał)</td>
+</tr>
+<tr>
+<td><code>U1</code> MCP2518FD</td>
+<td>DFN-14 EP</td>
+<td>2</td>
+<td>5</td>
+<td>pobór znikomy</td>
+</tr>
+</tbody>
+</table>
+<p><code>analyze_thermal.py</code>: 0 zgłoszeń, wynik 100/100 — <strong>ale bez danych o mocy strat</strong>
+(brak MPN i kart katalogowych). To brak informacji, nie potwierdzenie.</p>
+<h3 id="testowalnosc">Testowalność<a class="headerlink" href="#testowalnosc" title="Permanent link">&para;</a></h3>
+<p><strong>0 punktów testowych na 232 sieci</strong> (<code>TE-001</code>). Są tylko 4 pady kontrolne:
+<code>J16</code>/<code>J17</code> (UART0_TX/RX) i <code>J19</code>/<code>J20</code> (USB_D_P/D_N), plus <code>J11</code> (TC2030 SWD do STM32).
+Brak dostępu do szyn zasilania utrudni bring-up i wyklucza ICT.</p>
+<h3 id="silkscreen">Silkscreen<a class="headerlink" href="#silkscreen" title="Permanent link">&para;</a></h3>
+<p><code>board_text_count: 0</code> — na płytce nie ma żadnego tekstu poza oznaczeniami elementów.
+Brak nazwy płytki i oznaczenia rewizji. Świadoma decyzja („płytka będzie bez oznaczeń"),
+ale rewizja w rogu obrysu kosztuje zero i rozróżnia serie.</p>
+<hr />
+<h2 id="emc">EMC<a class="headerlink" href="#emc" title="Permanent link">&para;</a></h2>
+<p><code>analyze_emc.py</code>: 202 zgłoszenia (59 error, 112 warning, 31 info), 13 kategorii.
+Struktura praktycznie niezmieniona od przeglądu nr 1.</p>
+<h3 id="zgoszenia-potwierdzone-geometria-zamkniete-decyzja-projektanta">Zgłoszenia potwierdzone geometrią, zamknięte decyzją projektanta<a class="headerlink" href="#zgoszenia-potwierdzone-geometria-zamkniete-decyzja-projektanta" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Reguła</th>
+<th>Treść</th>
+<th>Decyzja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SW-003</code></td>
+<td>Duża pętla mocy <code>U3</code> (<code>C123</code> 10,55 mm, <code>L7</code> 10,63 mm od układu) i <code>U8</code></td>
+<td>„lepiej nie będzie"</td>
+</tr>
+<tr>
+<td><code>ES-001</code></td>
+<td><code>D9</code> (TVS CAN) 19,2 mm od <code>J12</code>, <code>GD2</code> 15,5 mm, <code>FL1</code> 23,1 mm</td>
+<td>„ciężko poprawić w dobry sposób"</td>
+</tr>
+<tr>
+<td><code>BE-001</code></td>
+<td>Sygnały przy krawędzi: <code>ETH_RX_P</code>, <code>ETH_TX_P</code>, <code>SDC0.CLK</code> (error) + 5 warning</td>
+<td>„nic to nie zmienia"</td>
+</tr>
+<tr>
+<td><code>GP-001</code> / <code>SU-001</code></td>
+<td>224 segmenty na In1.Cu wycinające szczeliny w płaszczyźnie odniesienia</td>
+<td>przeniesiono co się dało + przelotki zszywające</td>
+</tr>
+<tr>
+<td><code>PD-001</code></td>
+<td>Antyrezonans PDN na <code>+1V8</code></td>
+<td>odsprzęganie jak na działającej płytce</td>
+</tr>
+<tr>
+<td><code>CK-001</code> / <code>CK-003</code></td>
+<td>Zegary <code>U1.OSC1</code> na warstwie zewnętrznej, <code>J2.CLK</code> blisko złącza</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gp-005-dwie-domeny-masy"><code>GP-005</code> — dwie domeny masy<a class="headerlink" href="#gp-005-dwie-domeny-masy" title="Permanent link">&para;</a></h3>
+<p><code>GND</code> (261 pinów) i <code>Earth</code> (9 pinów: <code>H1</code>–<code>H4</code>, <code>GD1</code>, <code>GD2</code>, <code>C52</code>, <code>J12.7</code>, <code>J13.3</code>).
+Sprzężenie przez koralik ferrytowy oraz <code>C52</code> (1 nF / 2 kV). Poprawna topologia pływającej masy
+szasy, potwierdzona przez projektanta.</p>
+<hr />
+<h2 id="faszywe-alarmy-i-decyzje-recenzenta">Fałszywe alarmy i decyzje recenzenta<a class="headerlink" href="#faszywe-alarmy-i-decyzje-recenzenta" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Zgłoszenie</th>
+<th>Liczba</th>
+<th>Uzasadnienie odrzucenia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>VM-001</code></strong> „3.3V / 1.8V domain crossing"</td>
+<td>13</td>
+<td>Analizator widzi, że <code>U2</code> jest zasilany z +3V3, +1V8, +1V25 i +3V0, i zakłada, że GPIO może być 1,8 V. <strong>Wszystkie banki I/O V3S (VCC-IO0–3, VCC-PE0/1) są na +3V3</strong>, a +1V8 zasila wyłącznie VCC-DRAM (DDR2 w obudowie, brak sygnałów zewnętrznych).</td>
+</tr>
+<tr>
+<td><strong><code>VM-001</code></strong> „5.0V / 3.3V domain crossing"</td>
+<td>3</td>
+<td>Nety TXD/RXD/STBY między MCP2518FD a ATA6561. ATA6561 ma osobny pin <strong>VIO na +3.3V</strong>; VCC = +5V zasila tylko stopień liniowy.</td>
+</tr>
+<tr>
+<td><strong><code>PP-001</code></strong> <code>U11.12</code> (HPVDD), <code>U11.8</code> (HPVSS)</td>
+<td>2</td>
+<td>Potwierdzone kartą katalogową TI: <em>„Connect the HPVDD pin only to a 2.2 μF, X5R or better, capacitor. <strong>Do not connect HPVDD to an external voltage supply.</strong>"</em> To wyjścia wewnętrznej pompy ładunkowej.</td>
+</tr>
+<tr>
+<td><strong><code>PP-001</code></strong> <code>U3.2</code> (VIN na <code>DC_IN</code>)</td>
+<td>1</td>
+<td><code>DC_IN</code> to surowa szyna wejściowa, nie symbol power. ERC KiCada z włączonym testem „power pin not driven" zgłasza 0 naruszeń.</td>
+</tr>
+<tr>
+<td><strong><code>PS-002</code></strong> „plane split" dla +3.3V, +3V3, +3V0, +3V3_GPS, +1V25</td>
+<td>5</td>
+<td>Union-find analizatora daje fałszywe rozłączenia — udowodnione w przeglądzie nr 1 (ścieżka +3V3 kończy się 0,062 mm od pada <code>FB1.1</code>, a analizator twierdzi, że jest odcięta). Szyny są prowadzone ścieżkami, nie płaszczyznami; „12 wysp" oznacza topologię gwiazdy.</td>
+</tr>
+<tr>
+<td><strong><code>PS-002</code>/<code>GP-001</code></strong> dla GND</td>
+<td>55+</td>
+<td>Wszystkie 261 padów GND leży na jednej wyspie.</td>
+</tr>
+<tr>
+<td><strong><code>RP-002</code></strong> „crosses +3.3V plane gap"</td>
+<td>6</td>
+<td><code>+3.3V</code> nie jest płaszczyzną odniesienia — jest nią GND na In1/In2. Sygnał nie „widzi" granic wysp szyny, do której się nie odnosi.</td>
+</tr>
+<tr>
+<td><strong><code>KO-001</code></strong> <code>H1</code>–<code>H4</code> w strefie zakazu</td>
+<td>4</td>
+<td>Cztery strefy 10 × 10 mm w narożnikach mają <code>copperpour: not_allowed</code> i są celowo narysowane <strong>wokół</strong> otworów montażowych.</td>
+</tr>
+<tr>
+<td><strong><code>DFM-001</code>/<code>DFM-002</code></strong> „annular ring 0,05 mm poniżej minimum"</td>
+<td>2</td>
+<td>Reguła analizatora (<code>standards-compliance.md</code>, „verified 2025-01") podaje 0,125 mm. Bieżąca specyfikacja JLCPCB wymaga <strong>różnicy średnica − otwór ≥ 0,1 mm</strong> — spełnione. Stąd też zawyżony poziom DFM <code>challenging</code>; realnie <strong><code>standard</code></strong>.</td>
+</tr>
+<tr>
+<td><strong><code>CG-AUD</code></strong> „J12/J13 has no ground pins"</td>
+<td>2</td>
+<td>Oba mają pin <code>Earth</code> (<code>J12.7</code>, <code>J13.3</code>) — analizator nie rozpoznaje <code>Earth</code> jako masy.</td>
+</tr>
+<tr>
+<td><strong><code>ES-001</code></strong> „U9/U10 far from J10/J11"</td>
+<td>2</td>
+<td>USBLC6 chronią pary EPHY po stronie SoC; <code>J10</code> to 2-pinowy header RESET, <code>J11</code> to Tag-Connect. Zestawienie bez sensu.</td>
+</tr>
+<tr>
+<td><strong><code>PU-001</code></strong> brak pull-upów</td>
+<td>8</td>
+<td><code>U3.EN</code> ma dzielnik UVLO <code>R38</code>/<code>R39</code>, <code>U5.NRST</code> ma <code>C121</code>, <code>U6.SDA/SCL</code> są na magistrali z <code>R10</code>/<code>R11</code>. <code>U6.EXTINT</code>/<code>LNA_EN</code> — piny nieużywane.</td>
+</tr>
+<tr>
+<td><strong><code>DP-005</code></strong> <code>Y1+</code>/<code>Y1−</code>, <code>VLED+</code>/<code>VLED−</code></td>
+<td>2</td>
+<td>To nie są pary różnicowe — kwarc RTC i zasilanie podświetlenia LCD.</td>
+</tr>
+<tr>
+<td><strong><code>PM-001</code></strong> <code>U6</code> ↔ <code>C36</code>/<code>C37</code>/<code>C38</code></td>
+<td>3</td>
+<td>Obrys <code>U6</code> zawiera strefę zakazu RF — analizator sam to oznacza jako <code>info</code>.</td>
+</tr>
+<tr>
+<td><strong>ngspice</strong> <code>L10/C12</code>, <code>L10/C21</code></td>
+<td>2</td>
+<td><code>L10</code> to dławik przetwornicy ładowarki AXP209 (LX1), nie filtr LC. Model ideal-passive nie zna pętli regulacji ani impedancji akumulatora.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sourcing">Sourcing<a class="headerlink" href="#sourcing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metryka</th>
+<th>Wartość</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unikalnych części</td>
+<td>106</td>
+</tr>
+<tr>
+<td>Z numerem MPN</td>
+<td><strong>38 (35,8 %)</strong></td>
+</tr>
+<tr>
+<td>Z kartą katalogową</td>
+<td>20 (18,9 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Zgłoszenie <strong><code>SS-001</code></strong> (error): pokrycie MPN poniżej 50 % — <strong>bramka przedprodukcyjna</strong>.
+Brakuje m.in. dla <code>U2</code>, <code>U3</code>, <code>U4</code>, <code>U5</code>, <code>U6</code>, <code>U8</code>, <code>Y1</code>, <code>J7</code>, <code>J8</code>, <code>J10</code>, <code>L1</code>, <code>L3</code>
+i większości elementów biernych.</p>
+<p>Konsekwencje wykraczają poza samo zamówienie: bez MPN nie da się zsynchronizować kart
+katalogowych, a wtedy <strong>weryfikacja pinoutów pozostaje kontrolą spójności, nie poprawności</strong>.</p>
+<hr />
+<h2 id="dfm-i-uwagi-produkcyjne">DFM i uwagi produkcyjne<a class="headerlink" href="#dfm-i-uwagi-produkcyjne" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Wartość</th>
+<th>Uwaga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warstwy</td>
+<td>4 (F.Cu / In1.Cu / In2.Cu / B.Cu)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wymiary</td>
+<td>120 × 75 mm</td>
+<td>powyżej progu 100 × 100 mm → dopłata</td>
+</tr>
+<tr>
+<td>Grubość</td>
+<td>1,586 mm</td>
+<td>standard 1,6 mm</td>
+</tr>
+<tr>
+<td>Miedź</td>
+<td>35 µm zewnętrzne, 15,2 µm wewnętrzne</td>
+<td>1 oz / 0,5 oz</td>
+</tr>
+<tr>
+<td>Wykończenie</td>
+<td>HAL lead-free</td>
+<td>świadoma decyzja (montaż ręczny)</td>
+</tr>
+<tr>
+<td>Min. ścieżka</td>
+<td>0,15 mm</td>
+<td>✓ powyżej 0,127 mm</td>
+</tr>
+<tr>
+<td>Min. wiert</td>
+<td>0,3 mm</td>
+<td>✓ powyżej 0,2 mm</td>
+</tr>
+<tr>
+<td>Min. przelotka</td>
+<td>0,4 / 0,3 mm (57 szt.)</td>
+<td>✓ opcja <code>0.3mm/(0.4/0.45mm)</code>, bez dopłaty</td>
+</tr>
+<tr>
+<td>Poziom DFM</td>
+<td><strong>standard</strong></td>
+<td>analizator zwraca <code>challenging</code> przez nieaktualną regułę pierścienia</td>
+</tr>
+<tr>
+<td>Szablon</td>
+<td>wymagany</td>
+<td>100 % SMD, 309 elementów; przy BGA 0,4 mm rozważyć ramkowy</td>
+</tr>
+<tr>
+<td>Montaż</td>
+<td>dwustronny (219 / 90)</td>
+<td><strong>brak fiducialów</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fiduciale</strong> (<code>FD-001</code>, error na obu stronach): F.Cu 207 elementów SMD, B.Cu 90,
+najdrobniejszy pad 0,20 mm, obecny BGA 0,4 mm (<code>IC4</code> MAX2674). Przy montażu maszynowym
+to blokada precyzyjnego pick-and-place — 3 na stronę, w narożnikach, asymetrycznie.
+Przy montażu ręcznym pozycja bez znaczenia.</p>
+<p><strong>26 nietentowanych przelotek w padach</strong> (<code>VP-001</code>), zestaw niezmieniony od przeglądu nr 2:
+<code>L8</code> (7 ×, dławik DCDC2), <code>IC2:7</code> (pad termiczny TPS61240), <code>C12</code>, <code>C137</code>, <code>C18</code>, <code>C20</code>, <code>C24</code>,
+<code>C26</code>, <code>C43</code>, <code>C44</code>, <code>C45</code>, <code>C48</code>, <code>C74</code>, <code>C85</code>, <code>D3:2</code>, <code>D8:1</code>, <code>J7:2</code>, <code>J16:1</code>, <code>J17:1</code>, <code>R2:2</code>.
+Wszystkie mają tę samą sieć co pad. Przy dużych padach <code>L8</code>/<code>IC2</code> ryzyko zaciągnięcia spoiwa
+jest małe.</p>
+<p><strong>3 rozjazdy footprintów z bibliotekami</strong> (<code>T1</code>, <code>U11</code>, <code>D42</code>):
+- <code>U11</code> — instancja w PCB ma <strong>22 pady</strong>, biblioteka <code>WQFN-16-1EP_..._ThermalVias</code> ma <strong>26</strong>.
+  Brakujące 4 to wbudowane przelotki termiczne w padzie 17 (<code>thru_hole</code>, Ø 0,5 mm, wiert 0,2 mm).
+  Aktualizacja z biblioteki je przywróci i podniosłaby licznik przelotek termicznych z 4 do 8.
+- <code>T1</code>, <code>D42</code> — różnica czysto kosmetyczna (nowszy format grafiki w bibliotece).
+  Pady identyczne pod względem liczby, typu, kształtu i rozmiaru.</p>
+<hr />
+<h2 id="nie-wykonano-ograniczenia-przegladu">Nie wykonano / ograniczenia przeglądu<a class="headerlink" href="#nie-wykonano-ograniczenia-przegladu" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Karty katalogowe: brak katalogu <code>datasheets/</code></strong>, brak kluczy API dystrybutorów
+  (<code>DIGIKEY_CLIENT_ID</code> itd. nieustawione) — zgłoszenie <code>DS-002</code> zasadne.
+  Weryfikacja wobec kart producenta objęła wyłącznie <strong>TPA6132A2</strong> (przez wyszukiwanie webowe).
+  Dla <strong>V3S</strong> i <strong>AXP209</strong> podstawą była własna dokumentacja projektu (<code>doc/*_ROZPISKA.md</code>) —
+  solidna, ale wtórna. <strong>Pozostałe stwierdzenia o pinach to kontrola spójności, nie poprawności.</strong></li>
+<li><strong>H1102NL, piny 10 i 15</strong> — nierozstrzygnięte przez brak czytelnej karty (PDF producenta
+  jest skanem bez warstwy tekstowej). Zamknięte decyzją projektanta.</li>
+<li><strong>Analiza termiczna</strong> — 0 zgłoszeń przy zerowych danych o mocy strat. Wynik 100/100
+  nie jest potwierdzeniem. Powtórzyć po uzupełnieniu MPN.</li>
+<li><strong>Audyt cyklu życia komponentów: nie wykonano</strong> — brak kluczy API dystrybutorów.</li>
+<li><strong>Analiza Gerberów: nie wykonano</strong> — w projekcie nie ma jeszcze plików produkcyjnych.</li>
+<li><strong>Weryfikacja mechaniczna</strong> złączy wystających poza obrys wymaga modelu obudowy —
+  poza zakresem analizy plików KiCad.</li>
+</ul>
+<hr />
+<h2 id="mocne-strony-projektu">Mocne strony projektu<a class="headerlink" href="#mocne-strony-projektu" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Trzy niezależne mechanizmy kontroli są czyste jednocześnie</strong> — ERC 0, DRC 0 niepołączonych
+   i 0 rozjazdów parity, ngspice 0 fail. Przy 309 elementach i 242 sieciach to solidny wynik.</li>
+<li><strong>Wszystkie blokery z dwóch poprzednich przeglądów naprawione</strong>, łącznie z czterema regresjami,
+   które sam wprowadziłeś przy poprzedniej rundzie poprawek.</li>
+<li><strong>Ochrona wejścia z prawdziwego zdarzenia:</strong> PTC 2 A + dwa GDT do Earth + TVS
+   SMBJ33CA/SMBJ36A + dwie Schottky PMEG6030EP równolegle na odwrotną polaryzację + koraliki.</li>
+<li><strong>Przełączana programowo terminacja CAN</strong> na przekaźnikach PhotoMOS, dzielona 59 + 59 Ω
+   z bypassem AC 4,7 nF.</li>
+<li><strong>Rozdzielona masa szasy <code>Earth</code></strong> z pierścieniem obwodowym, otworami montażowymi
+   i sprzężeniem przez koralik oraz 1 nF / 2 kV.</li>
+<li><strong>Odsprzęganie bardzo blisko układów</strong> — 0,21–0,28 mm dla <code>U7</code>, <code>U2</code>, <code>U5</code>, <code>U9</code>.</li>
+<li><strong>Wszystkie napięcia wyjściowe potwierdzone symulacyjnie</strong>, nie tylko rachunkowo:
+   <code>U4</code> → Vfb 0,600 V przy błędzie 0,0 %, 22 filtry RC w granicach 0,35 %.</li>
+<li><strong><code>In2.Cu</code> praktycznie lita</strong> (1 segment ścieżki) — dobra ciągła płaszczyzna odniesienia.</li>
+<li><strong>Kondensatory TPA6132A2 w promieniu wymaganym przez TI</strong>, wartość HPVDD podniesiona
+   do 2,2 µF zgodnie z kartą katalogową.</li>
+<li><strong>Własna dokumentacja projektowa</strong> (<code>doc/*_ROZPISKA.md</code>, 3334 wiersze) była na tyle dokładna,
+    że pozwoliła wykryć dwie najpoważniejsze rozbieżności pierwszego przeglądu — kwarc 24 MHz
+    i źródło LDO24IN/LDO3IN. To realny atut projektu.</li>
+</ol>
+<hr />
+<h2 id="luki-analizatorow">Luki analizatorów<a class="headerlink" href="#luki-analizatorow" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong><code>connectivity_graph</code> (union-find) daje fałszywe rozłączenia.</strong> Nie ufać <code>PS-002</code>
+   ani pochodnym <code>RP-002</code>/<code>GP-001</code>. Autorytatywne: <code>kicad-cli pcb drc</code> → <code>unconnected_items</code>.
+   W przebiegu 2 analizator raportował <code>routing_complete: true</code> przy dwóch realnie urwanych
+   sieciach GPS — czyli myli się w obie strony.</li>
+<li><strong><code>validate_voltage_levels</code> przypisuje układowi wszystkie domeny, z których jest zasilany</strong>,
+   zamiast śledzić rail I/O konkretnego pinu — stąd 16 fałszywych alarmów na V3S i ATA6561.</li>
+<li><strong><code>analyze_thermal.py</code> zwraca 100/100 przy zerowych danych wejściowych.</strong></li>
+<li><strong><code>power_budget</code> zwraca 10 mA na każdy układ</strong> (wartość domyślna) i błędnie przypisuje
+   regulatory. Bezużyteczne bez kart katalogowych.</li>
+<li><strong>Tabela możliwości fabów w skillu jest nieaktualna</strong> (<code>standards-compliance.md</code>,
+   „verified 2025-01") — podaje pierścień 0,125 mm, JLCPCB wymaga różnicy średnica−otwór ≥ 0,1 mm.
+   Sprawdzać bieżącą stronę producenta.</li>
+<li><strong>Backend LTspice nie emituje <code>.meas</code> ani nie parsuje <code>.raw</code></strong> — zwraca same <code>skip</code>.
+   <strong>Używać ngspice</strong> (<code>D:\Spice64\bin</code>): te same 80 symulacji w 7,7 s, zero skipów.</li>
+<li><strong><code>XV-002</code> z <code>cross_analysis.py</code> to jedyny mechanizm łapiący rozjazd wartości schemat ↔ PCB.</strong>
+   KiCad DRC („schematic parity") sprawdza wyłącznie łączność, więc poprawka wartości wprowadzona
+   tylko w schemacie przechodzi bez śladu i trafia do BOM-u ze starą wartością.
+   W przebiegu 2 wykryło 41 takich rozjazdów, w tym <code>C131</code> (2,2 µF vs 1 µF).
+   <strong>Uruchamiać po każdej sesji edycji schematu.</strong></li>
+<li><strong><code>diff_analysis.py</code> wypisuje wyłącznie zmienione reguły</strong> — brak reguły na liście oznacza
+   „bez zmian", nie „naprawione". Ta pułapka spowodowała błędne sprostowanie w przeglądzie nr 2.</li>
+<li><strong>Skrypty wymagają <code>PYTHONUTF8=1</code></strong> — bez tego wywalają się na polskich znakach
+   i symbolach <code>→</code>/<code>²</code> przy domyślnym kodowaniu cp1250.</li>
+</ol>
+<hr />
+<h2 id="pozostae-dziaania">Pozostałe działania<a class="headerlink" href="#pozostae-dziaania" title="Permanent link">&para;</a></h2>
+<p>Lista do odhaczania była w <code>TODO.md</code> w katalogu głównym — plik został usunięty przy porządkach
+poprzedzających podział repozytorium (2026-08-09), więc odnośnik prowadził w pustkę. Punkty z tej
+sekcji są kompletne same w sobie i wystarczają jako lista kontrolna.</p>
+<hr />
+<p><em>Raport wygenerowany przez skill <code>kicad-happy:kicad</code> v1.3.1.
+Surowe wyniki: <code>analysis/2026-08-01_1538/{schematic,pcb,cross_analysis,emc,thermal,spice}.json</code>.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Bartek — licencja MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

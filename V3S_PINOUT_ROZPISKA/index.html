@@ -1,0 +1,2102 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Schemat i płytka ControlPanelV3S (Allwinner V3S + AXP209) w wariantach TerminalCan i TerminalVoIP.">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/ControlPanelV3S-HW/V3S_PINOUT_ROZPISKA/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../AXP209_PINOUT_ROZPISKA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Rozpiska pinów V3S - ControlPanelV3S-HW — płyta V3S</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#v3s-pena-rozpiska-128-pinow-lqfp128-i-gaezie-zasilania" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-header__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ControlPanelV3S-HW — płyta V3S
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rozpiska pinów V3S
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ControlPanelV3S-HW — płyta V3S" class="md-nav__button md-logo" aria-label="ControlPanelV3S-HW — płyta V3S" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ControlPanelV3S-HW — płyta V3S
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/ControlPanelV3S-HW" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bartkepl/ControlPanelV3S-HW
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozpiska pinów V3S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gaezie-zasilania-tabela-zbiorcza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Gałęzie zasilania — tabela zbiorcza
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-mapowanie-portow-gpio-domena-zasilania-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Mapowanie portów GPIO → domena zasilania I/O
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pena-tabela-wszystkie-128-pinow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pełna tabela — wszystkie 128 pinów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rzeczy-jednoznacznie-rozstrzygniete-tym-researchem-wczesniej-otwarte-w-dok-nadrzednym" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Rzeczy jednoznacznie rozstrzygnięte tym researchem (wcześniej otwarte w dok. nadrzędnym)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rzeczy-nadal-otwarte-przeniesc-do-fazy-12-dok-nadrzednego" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Rzeczy nadal otwarte (przenieść do Fazy 1/2 dok. nadrzędnego)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AXP209_PINOUT_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AXP209 i zasilanie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STM32_AUDIO_BUTTONS_ROZPISKA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32 audio/przyciski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decyzje projektowe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przegląd projektowy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REV_B_UWAGI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uwagi do rewizji B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zroda-i-metoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Źródła i metoda
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-obudowa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Obudowa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gaezie-zasilania-tabela-zbiorcza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Gałęzie zasilania — tabela zbiorcza
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-mapowanie-portow-gpio-domena-zasilania-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Mapowanie portów GPIO → domena zasilania I/O
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pena-tabela-wszystkie-128-pinow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pełna tabela — wszystkie 128 pinów
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rzeczy-jednoznacznie-rozstrzygniete-tym-researchem-wczesniej-otwarte-w-dok-nadrzednym" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Rzeczy jednoznacznie rozstrzygnięte tym researchem (wcześniej otwarte w dok. nadrzędnym)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rzeczy-nadal-otwarte-przeniesc-do-fazy-12-dok-nadrzednego" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Rzeczy nadal otwarte (przenieść do Fazy 1/2 dok. nadrzędnego)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="v3s-pena-rozpiska-128-pinow-lqfp128-i-gaezie-zasilania">V3S — pełna rozpiska 128 pinów (LQFP128) i gałęzie zasilania<a class="headerlink" href="#v3s-pena-rozpiska-128-pinow-lqfp128-i-gaezie-zasilania" title="Permanent link">&para;</a></h1>
+<p>Dokument uzupełniający do <a href="../TERMINAL_RECZNY_DECYZJE_PROJEKTOWE/"><code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code></a> —
+tam są decyzje koncepcyjne per-blok (AXP209, CAN, LCD, itd.), tu jest <strong>pełna, płaska rozpiska
+wszystkich 128 ponumerowanych pinów</strong> chipu Allwinner V3S w obudowie LQFP128, pin po pinie, z
+gałęzią zasilania i przydziałem funkcji w tym konkretnym projekcie.</p>
+<p>Zob. też <a href="../AXP209_PINOUT_ROZPISKA/"><code>AXP209_PINOUT_ROZPISKA.md</code></a> — analogiczna rozpiska PMIC
+AXP209 (drzewo DC/DC1-3 + LDO1-4, realne wartości L/C trzech zewnętrznych przetwornic z
+<code>pcb/dcdc.kicad_sch</code>, połączenia AXP209↔V3S). Sekcja 2 poniżej (gałęzie zasilania) jest od
+2026-07-24 zaktualizowana o <strong>potwierdzone</strong> tam mapowanie AXP209→V3S (wcześniej "do
+potwierdzenia"). Od 2026-07-25 zob. też
+<a href="../STM32_AUDIO_BUTTONS_ROZPISKA/"><code>STM32_AUDIO_BUTTONS_ROZPISKA.md</code></a> — kontroler audio/
+przycisków headsetu dodany na TWI1 + PB6 (sekcja 11 dok. nadrzędnego), zmienił przydział pinów
+45/46 (Port B) oraz status pinów audio (113-125) niżej.</p>
+<p>Stan na 2026-07-25 (piny 45/46/113-125 zaktualizowane o dodanie audio+STM32; reszta z
+2026-07-24).</p>
+<h2 id="zroda-i-metoda">Źródła i metoda<a class="headerlink" href="#zroda-i-metoda" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Numery pinów, pełne nazwy (z wszystkimi funkcjami alternatywnymi) i typ elektryczny</strong> —
+  wyciągnięte programowo z <code>pcb/local_lib/V3S_AXP209.kicad_sym</code> (symbol <code>V3S_1_0</code>). To ta sama
+  transkrypcja pinów krzemu, którą <code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> już traktuje jako
+  źródło referencyjne. Zweryfikowano: dokładnie <strong>128 ponumerowanych pinów (1-128)</strong>, bez dziur,
+  plus 9 dodatkowych punktów <code>EGND</code> (pad termiczny/masowy pod spodem obudowy — zob. niżej).
+  Etykieta na samym symbolu: <strong><code>V3S-eLQFP128</code></strong>.</li>
+<li><strong>Napięcia gałęzi zasilania, mapowanie port→domena I/O, liczba kanałów LRADC, pakiet, kwarce</strong> —
+  research w oparciu o oficjalny <strong>Allwinner V3s Datasheet V1.0</strong> (rozdz. 3 Pin Characteristics /
+  GPIO Multiplex Functions, rozdz. 9 Electrical Characteristics — Tabele 9-1 do 9-5), skrzyżowany
+  z trzema niezależnymi, publicznie dostępnymi projektami referencyjnymi wykorzystującymi ten sam
+  chip: oficjalny <strong>Allwinner V3S_STD_CDR</strong> (ten sam plik co
+  <code>doc/V3S_CDR_STD_V1_0_20150514.pdf</code> w tym repo), <strong>LicheePi Zero</strong> (obecna płyta deweloperska
+  tego projektu) i <strong>FunKey S</strong> (już przywoływany w <code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> jako
+  punkt odniesienia dla SY8088). Numery pinów z tego researchu <strong>zgadzają się co do jednego</strong> z
+  numeracją wyciągniętą lokalnie z <code>V3S_AXP209.kicad_sym</code> (sprawdzone krzyżowo dla VCC-IO0-3,
+  VCC-PE0/1, RESET, LRADC0) — traktuję to jako silne potwierdzenie spójności obu źródeł.</li>
+<li><strong>Przydział funkcji w tym projekcie</strong> — z decyzji już podjętych w
+  <code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> (sekcje 1-10 + tabela alokacji zasobów + sekcja
+  EINT/I2C).</li>
+<li>Jak w dokumencie nadrzędnym: pozycje niepewne oznaczone <strong>(do potwierdzenia)</strong> — nie zgaduję
+  liczb, których nie mogłem zweryfikować z pierwotnego źródła.</li>
+</ul>
+<hr />
+<h2 id="1-obudowa">1. Obudowa<a class="headerlink" href="#1-obudowa" title="Permanent link">&para;</a></h2>
+<p><strong>V3S-eLQFP128</strong> — LQFP 128-pin, 14×14 mm, rozstaw 0.4 mm, z <strong>eksponowanym paddem
+termicznym/masowym</strong> pod spodem (stąd przedrostek "e" w eLQFP). W datasheecie pad ten nazywa się
+<strong>EPAD</strong>; w lokalnym symbolu KiCad rozbity jest na 9 osobnych punktów <code>GND$1</code>…<code>GND$9</code>, wszystkie
+nazwane <code>EGND</code>, prawdopodobnie żeby ułatwić rysowanie siatki przelotek (via stitching) pod
+paddem — dokładnie ta sama konwencja co w symbolu AXP209 w tym samym pliku (<code>EP</code>, też 9 punktów,
+tam faktyczny exposed pad QFN-48). <strong>Pad nie ma osobnego numeru w numeracji 1-128</strong> — to dodatkowy,
+129. punkt lutowniczy, elektrycznie = GND. Brak w datasheecie/design guide sztywno zalecanej
+liczby przelotek pod paddem — standardowa praktyka dla exposed-pad QFP (siatka drobnych via,
+np. 0.2-0.3 mm, połączona z wewnętrzną płaszczyzną masy).</p>
+<hr />
+<h2 id="2-gaezie-zasilania-tabela-zbiorcza">2. Gałęzie zasilania — tabela zbiorcza<a class="headerlink" href="#2-gaezie-zasilania-tabela-zbiorcza" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gałąź</th>
+<th>Napięcie (typ.)</th>
+<th>Zakres wg datasheet</th>
+<th>Co zasila</th>
+<th>AXP209 / źródło w tym projekcie</th>
+<th>Pewność</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VDD-CPU</strong> (VDD-CPU0-7, 8 pinów)</td>
+<td>1.2 V (realne płyty: 1.2-1.25 V)</td>
+<td>Typ 1.2V, min/max niepodane wprost w datasheet (Min/Max = "TBD")</td>
+<td>rdzeń CPU (Cortex-A7)</td>
+<td><strong>AXP209 DCDC2, 1.25V/1.6A — potwierdzone</strong>, zob. <a href="../AXP209_PINOUT_ROZPISKA/"><code>AXP209_PINOUT_ROZPISKA.md</code></a> §2</td>
+<td>Potwierdzone (3 niezależne referencje: Allwinner CDR, LicheePi Zero, FunKey S)</td>
+</tr>
+<tr>
+<td><strong>VDD-SYS</strong> (VDD-SYS0-5, 6 pinów)</td>
+<td>1.2 V</td>
+<td>jw.</td>
+<td>logika systemowa/peryferia</td>
+<td><strong>ta sama fizyczna szyna co VDD-CPU</strong> — <strong>AXP209 DCDC2</strong> wspólnie z VDD-CPU — <strong>potwierdzone</strong></td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>VCC-IO</strong> (VCC-IO0-3, 4 piny)</td>
+<td>3.3 V</td>
+<td>1.7 V min, 1.8-3.3 V typ (zakres aplikacyjny), 3.6 V max</td>
+<td>Port B, C, F, G (<strong>jedna wspólna domena</strong>, nie 4 niezależne)</td>
+<td><strong>AXP209 DCDC3, 3.3V/1.2A — potwierdzone</strong>; wymagane 3.3V dla bootowania z SD/eMMC na etapie BROM</td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>VCC-DRAM</strong> (VCC-DRAM0-11, 12 pinów)</td>
+<td><strong>1.8 V</strong></td>
+<td>1.7/1.8/1.9 V, abs. max 1.98V</td>
+<td>zintegrowana pamięć DDR2 512Mbit (SiP wewnątrz V3S)</td>
+<td><strong>już zdecydowane</strong>: SY8088AAC, sekcja 3 dok. nadrzędnego</td>
+<td>Potwierdzone — DDR2 1.8V to jedyny wspierany typ pamięci (zintegrowana w pakiecie, nie do wyboru)</td>
+</tr>
+<tr>
+<td><strong>VCC-PLL</strong></td>
+<td>3.0 V</td>
+<td>2.7/3.0/3.3 V</td>
+<td>analogowe zasilanie PLL</td>
+<td>dzielone z AVCC (jedna LDO) — <strong>AXP209 LDO2, 3.0V/200mA — potwierdzone</strong></td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>VCC-PE0/VCC-PE1</strong> (2 piny)</td>
+<td>3.3 V (aplikacyjnie)</td>
+<td>1.7-3.6V abs., 1.8-3.3V typ — <strong>identyczny zakres jak VCC-IO, ale osobna domena krzemowa</strong></td>
+<td>Port E (LCD RGB / CSI kamera, multipleksowane)</td>
+<td>w tym projekcie <strong>bez kamery CSI</strong> → można spiąć z VCC-IO na wspólne 3.3V (tak jak LicheePi Zero) — <strong>(do potwierdzenia przy layoucie)</strong></td>
+<td>VCC-PE jako osobna, niezależnie zasilalna domena: potwierdzone; konkretna wartość 3.3V dla tego projektu: rekomendacja, nie z datasheetu</td>
+</tr>
+<tr>
+<td><strong>VCC-MCSI</strong></td>
+<td>3.3 V</td>
+<td>3.0/3.3/3.6 V</td>
+<td>zasilanie różnicowych pinów MIPI-CSI (kamera)</td>
+<td><strong>nieużywane w tym projekcie</strong> (brak kamery, sekcja 4 dok. nadrzędnego) — pin można zostawić NC lub podłączyć do 3.3V wg dobrej praktyki referencyjnej</td>
+<td>Potwierdzone (wartość); nieużywane (zastosowanie)</td>
+</tr>
+<tr>
+<td><strong>VCC-USB</strong></td>
+<td>3.3 V</td>
+<td>3.0/3.3/3.45 V</td>
+<td>zasilanie PHY USB OTG</td>
+<td>wymagane nawet przy USB "device-only" (sekcja 9) — PHY potrzebuje zasilania niezależnie od tego, czy port dostarcza VBUS na zewnątrz</td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>VCC-RTC</strong></td>
+<td>3.3 V</td>
+<td>3.0/3.3/3.6 V</td>
+<td>zewnętrzny pin zasilania domeny RTC</td>
+<td><strong>AXP209 LDO1, 3.3V Always-On — potwierdzone</strong> (backup z LIR2032, sekcja 1.2 dok. nadrzędnego; LDO1SET strap → VINT daje LDO1=3.3V)</td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>AVCC / AGND</strong></td>
+<td>3.0 V / 0V (masa analog.)</td>
+<td>2.8/3.0/3.3 V</td>
+<td>zasilanie analogowe ADC/kodeka audio</td>
+<td>kodek audio <strong>używany od 2026-07-25</strong> (sekcja 11 dok. nadrzędnego — audio na innym urządzeniu z tej samej płyty), AVCC zasilane wspólnie z VCC-PLL z <strong>AXP209 LDO2 — potwierdzone</strong></td>
+<td>Potwierdzone (wartość)</td>
+</tr>
+<tr>
+<td><strong>HPVCCIN / HPVCCBP</strong></td>
+<td>~3.3 V</td>
+<td>brak wprost w Tabeli 9-2</td>
+<td>zasilanie wzmacniacza słuchawkowego / jego bypass</td>
+<td><strong>używane</strong> — słuchawki przez gniazdo TRRS 3.5mm (sekcja 11 dok. nadrzędnego)</td>
+<td>Niepewne/"likely" — tylko jedna płyta referencyjna (LicheePi Zero) daje konkretną wartość</td>
+</tr>
+<tr>
+<td><strong>VRA1 / VRA2</strong></td>
+<td><strong>nieznane</strong></td>
+<td>brak w dostępnych źródłach</td>
+<td>wewnętrzne referencje LDO kodeka audio (piny wyjściowe, tylko bypass-cap na zewnątrz)</td>
+<td><strong>używane</strong> — zostawić z samym kondensatorem bypass wg referencyjnego layoutu, nie doprowadzać zasilania z zewnątrz</td>
+<td><strong>Nieznane</strong> — świadomie nie zgaduję liczby, żadne sprawdzone źródło jej nie podaje</td>
+</tr>
+<tr>
+<td><strong>SVREF0 / SVREF1</strong></td>
+<td><strong>niepotwierdzone</strong> (przypuszczalnie ~VCC-DRAM/2 ≈ 0.9V, konwencja DDR2)</td>
+<td>brak w Tabeli 9-2</td>
+<td>referencja napięcia dla kontrolera/PHY DDR</td>
+<td>tylko kondensatory dekupling w projektach referencyjnych, brak widocznego dzielnika z VCC-DRAM — sugeruje, że może być generowane wewnętrznie</td>
+<td><strong>Niepewne</strong> — nie traktować ~0.9V jako potwierdzonej wartości</td>
+</tr>
+<tr>
+<td><strong>SZQ</strong></td>
+<td>n/d (to nie szyna zasilania)</td>
+<td>—</td>
+<td>pin kalibracji ZQ dla DDR — rezystor precyzyjny do masy</td>
+<td><strong>240 Ω 1%</strong> do GND (potwierdzone w oficjalnym reference design Allwinner)</td>
+<td>Potwierdzone</td>
+</tr>
+<tr>
+<td><strong>EPAD / EGND</strong> (pad termiczny, 9 punktów w symbolu)</td>
+<td>0 V (masa)</td>
+<td>—</td>
+<td>pad termiczny/masowy pod spodem obudowy</td>
+<td>lutować do płaszczyzny GND, siatka przelotek wg dobrej praktyki QFP e-pad</td>
+<td>Potwierdzone (obecność padu); liczba przelotek — do ustalenia przy layoucie</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uwaga o VDD-CPU/VDD-SYS</strong>: we wszystkich trzech sprawdzonych projektach referencyjnych
+(Allwinner CDR, LicheePi Zero, FunKey S) te dwie domeny są <strong>fizycznie tą samą szyną</strong> (jedno
+wyjście DCDC ~1.2-1.25V). To ważne dla sekwencjonowania zasilania w Fazie 4 (bring-up) — nie ma
+tu dwóch niezależnych rail-i do sekwencjonowania osobno.</p>
+<p><strong>Mapowanie AXP209→V3S — potwierdzone (2026-07-24)</strong>: DCDC2 (1.25V/1.6A) → VDD-CPU/VDD-SYS,
+DCDC3 (3.3V/1.2A) → VCC-IO (+VCC-USB/VCC-MCSI/VCC-PE), LDO2 (3.0V/200mA) → AVCC/VCC-PLL, LDO1
+(3.3V Always-On) → VCC-RTC. Pełne uzasadnienie, realne wartości dławików/kondensatorów i
+połączenia AXP209↔V3S (I2C, IRQ, PWRON, ADC pomiaru napięcia wejściowego) — zob.
+<a href="../AXP209_PINOUT_ROZPISKA/"><code>AXP209_PINOUT_ROZPISKA.md</code></a>. DCDC2/DCDC3 max prądy (1.6A/1.2A)
+potwierdzone jako wystarczające dla rdzenia V3S przy 1GHz i domeny IO.</p>
+<hr />
+<h2 id="3-mapowanie-portow-gpio-domena-zasilania-io">3. Mapowanie portów GPIO → domena zasilania I/O<a class="headerlink" href="#3-mapowanie-portow-gpio-domena-zasilania-io" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Piny</th>
+<th>Zasilany z</th>
+<th>Uwaga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Port B</strong> (PB0-PB9)</td>
+<td>39,40,41,42,43,44,45,46,48,49</td>
+<td>VCC-IO (wspólna domena z C/F/G)</td>
+<td>UART2 (GPS), EINT×3, PWM0, TWI0 (rezerwa), UART0</td>
+</tr>
+<tr>
+<td><strong>Port C</strong> (PC0-PC3)</td>
+<td>52-55</td>
+<td>VCC-IO (jw.)</td>
+<td>SPI0 (alt. SDC2) → MCP2518FD (CAN)</td>
+</tr>
+<tr>
+<td><strong>Port E</strong> (PE0-PE24)</td>
+<td>6-11,13-18,22-24,27-28,30-37</td>
+<td><strong>VCC-PE0/VCC-PE1</strong> (domena osobna od VCC-IO!)</td>
+<td>LCD RGB (panel 5"), PE21/PE22 wyjątkowo na TWI1 (patrz niżej)</td>
+</tr>
+<tr>
+<td><strong>Port F</strong> (PF0-PF6)</td>
+<td>100-103,105-107 (+100 bez alt-funkcji)</td>
+<td>VCC-IO (jw.)</td>
+<td>SDC0 (eMMC), JTAG nieużywany, alt. lokalizacja UART0 nieużywana</td>
+</tr>
+<tr>
+<td><strong>Port G</strong> (PG0-PG5)</td>
+<td>1-5,128</td>
+<td>VCC-IO (jw.)</td>
+<td>SDC1 (microSD)</td>
+</tr>
+</tbody>
+</table>
+<p>Port E ma <strong>własną, elektrycznie osobną domenę zasilania</strong> (VCC-PE0/1, piny 12 i 29) — nie jest to
+ta sama szyna co VCC-IO, mimo identycznego dozwolonego zakresu napięć (1.8-3.3V). To zamierzone
+przez Allwinner: pozwala zasilić Port E inaczej niż Porty B/C/F/G (np. 1.8V dla kamery CSI przy
+3.3V na reszcie do bootowania z SD). <strong>W tym projekcie, bez kamery CSI</strong>, nie ma powodu
+różnicować napięć — VCC-PE0/1 można spiąć z tą samą 3.3V co VCC-IO (tak robi LicheePi Zero).</p>
+<p><strong>Uwaga o Ethernet (EPHY)</strong>: badanie zewnętrzne miało wątpliwość, czy V3S (z małym "s") w ogóle ma
+zintegrowany PHY Ethernet, bo to zwykle cecha odróżniająca od zwykłego "V3" — <strong>ale to nie dotyczy
+tego projektu</strong>: <code>TERMINAL_RECZNY_DECYZJE_PROJEKTOWE.md</code> (sekcja 8) opisuje to jako <strong>już
+zweryfikowane na rzeczywistym sprzęcie</strong> (DHCP + ping, <code>firmware/CanSensorHub-v3s/README.md</code>), a
+lokalny symbol <code>V3S_AXP209.kicad_sym</code> ma 9 dedykowanych pinów <code>EPHY-*</code> (patrz tabela pełna niżej).
+Rozstrzygnięte jednoznacznie na korzyść "V3S w tym projekcie ma zintegrowany EPHY" — nie trzeba tego
+dalej weryfikować.</p>
+<hr />
+<h2 id="4-pena-tabela-wszystkie-128-pinow">4. Pełna tabela — wszystkie 128 pinów<a class="headerlink" href="#4-pena-tabela-wszystkie-128-pinow" title="Permanent link">&para;</a></h2>
+<p>Legenda typu elektrycznego: <strong>we/wy</strong> = bidirectional, <strong>zas.we</strong> = power_in, <strong>zas.wy</strong> =
+power_out, <strong>pas.</strong> = passive/analogowy, <strong>we</strong> = input, <strong>wy</strong> = output, <strong>we↓</strong> = input
+inverted (aktywne nisko).</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Nazwa (funkcje alternatywne)</th>
+<th>Typ</th>
+<th>Grupa</th>
+<th>Gałąź zasilania / domena</th>
+<th>Przydział w tym projekcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PG4/SDC1_D2/PG_EINT4</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_D2 (sekcja 6)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PG3/SDC1_D1/PG_EINT3</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_D1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PG2/SDC1_D0/PG_EINT2</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_D0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PG1/SDC1_CMD/PG_EINT1</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_CMD</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PG0/SDC1_CLK/PG_EINT0</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_CLK</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PE24/LCD_D23</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D23 (mapowanie na R/G/B do potwierdzenia z datasheetem panelu BL050S061-17)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PE23/LCD_D22</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D22</td>
+</tr>
+<tr>
+<td>8</td>
+<td>PE22/CSI_SDA/TWI1_SDA/UART1_RX</td>
+<td>we/wy</td>
+<td>Port E / I2C</td>
+<td>VCC-PE</td>
+<td><strong>TWI1_SDA</strong> → magistrala I2C AXP209+TSC2007+STM32 (decyzja EINT/I2C w dok. nadrzędnym, STM32 dodane sekcja 11); brak alt-funkcji LCD na tym pinie, więc nie koliduje z 24-bit LCD</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PE21/CSI_SCK/TWI1_SCK/UART1_TX</td>
+<td>we/wy</td>
+<td>Port E / I2C</td>
+<td>VCC-PE</td>
+<td><strong>TWI1_SCK</strong> → jw.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>PE20/CSI_FIELD/CSI_MIPI_MCLK</td>
+<td>we/wy</td>
+<td>Port E / CSI</td>
+<td>VCC-PE</td>
+<td>nieużywane (brak kamery CSI)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>PE19/CSI_D15/LCD_D21</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D21</td>
+</tr>
+<tr>
+<td>12</td>
+<td>VCC-PE0</td>
+<td>zas.we</td>
+<td>Zasilanie Port E</td>
+<td><strong>VCC-PE</strong> (3.3V zalecane, patrz sekcja 3)</td>
+<td>zasilanie Portu E — spiąć z VCC-IO (brak kamery)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PE18/CSI_D14/LCD_D20</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D20</td>
+</tr>
+<tr>
+<td>14</td>
+<td>PE17/CSI_D13/LCD_D19</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D19</td>
+</tr>
+<tr>
+<td>15</td>
+<td>PE16/CSI_D12/LCD_D18</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D18</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PE15/CSI_D11/LCD_D15</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D15</td>
+</tr>
+<tr>
+<td>17</td>
+<td>PE14/CSI_D10/LCD_D14</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D14</td>
+</tr>
+<tr>
+<td>18</td>
+<td>PE13/CSI_D9/LCD_D13</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D13</td>
+</tr>
+<tr>
+<td>19</td>
+<td>VDD-SYS3</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong> (~1.2V)</td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>20</td>
+<td>VDD-CPU3</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong> (~1.2V)</td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>21</td>
+<td>VDD-CPU2</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>22</td>
+<td>PE12/CSI_D8/LCD_D12</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D12</td>
+</tr>
+<tr>
+<td>23</td>
+<td>PE11/CSI_D7/LCD_D11</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D11</td>
+</tr>
+<tr>
+<td>24</td>
+<td>PE10/CSI_D6/LCD_D10</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D10</td>
+</tr>
+<tr>
+<td>25</td>
+<td>VDD-CPU1</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>26</td>
+<td>VDD-CPU0</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>27</td>
+<td>PE9/CSI_D5/LCD_D7</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D7</td>
+</tr>
+<tr>
+<td>28</td>
+<td>PE8/CSI_D4/LCD_D6</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D6</td>
+</tr>
+<tr>
+<td>29</td>
+<td>VCC-PE1</td>
+<td>zas.we</td>
+<td>Zasilanie Port E</td>
+<td><strong>VCC-PE</strong></td>
+<td>zasilanie Portu E — jw. (pin 12)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>PE7/CSI_D3/LCD_D5</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D5</td>
+</tr>
+<tr>
+<td>31</td>
+<td>PE6/CSI_D2/LCD_D4</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D4</td>
+</tr>
+<tr>
+<td>32</td>
+<td>PE5/CSI_D1/LCD_D3</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D3</td>
+</tr>
+<tr>
+<td>33</td>
+<td>PE4/CSI_D0/LCD_D2</td>
+<td>pas.</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD RGB — bit D2 (najmłodszy wyprowadzony bit; D0/D1 nie istnieją w tym pakiecie)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>PE3/CSI_VSYNC/LCD_VSYNC</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD — VSYNC</td>
+</tr>
+<tr>
+<td>35</td>
+<td>PE2/CSI_HSYNC/LCD_HSYNC</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD — HSYNC</td>
+</tr>
+<tr>
+<td>36</td>
+<td>PE1/CSI_MCLK/LCD_DE</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD — DE (data enable)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>PE0/CSI_PCLK-/LCD_CLK</td>
+<td>we/wy</td>
+<td>Port E / LCD</td>
+<td>VCC-PE</td>
+<td>LCD — CLK (pixel clock)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>VDD-CPU4</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>39</td>
+<td>PB0/UART2_TX/PB_EINT0</td>
+<td>we/wy</td>
+<td>Port B / UART2</td>
+<td>VCC-IO</td>
+<td>GPS — <strong>UART2_TX</strong> (sekcja 7)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>PB1/UART2_RX/PB_EINT1</td>
+<td>we/wy</td>
+<td>Port B / UART2</td>
+<td>VCC-IO</td>
+<td>GPS — <strong>UART2_RX</strong></td>
+</tr>
+<tr>
+<td>41</td>
+<td>PB2/UART2_RTS/PB_EINT2</td>
+<td>we/wy</td>
+<td>Port B / EINT</td>
+<td>VCC-IO</td>
+<td><strong>EINT: MCP2518FD INT</strong> (CAN, RTS niepotrzebny dla GPS)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>PB3/UART2_CTS/PB_EINT3</td>
+<td>we/wy</td>
+<td>Port B / EINT</td>
+<td>VCC-IO</td>
+<td><strong>EINT: TSC2007 nPENIRQ</strong> (dotyk, CTS niepotrzebny)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>PB4/PWM0/PB_EINT4</td>
+<td>we/wy</td>
+<td>Port B / PWM</td>
+<td>VCC-IO</td>
+<td><strong>PWM0 → PT4101 EN</strong> (podświetlenie LCD)</td>
+</tr>
+<tr>
+<td>44</td>
+<td>PB5/PWM1/PB_EINT5</td>
+<td>we/wy</td>
+<td>Port B / EINT</td>
+<td>VCC-IO</td>
+<td><strong>EINT: AXP209 IRQ/WAKEUP</strong> (PWM1 nieużywany)</td>
+</tr>
+<tr>
+<td>45</td>
+<td>PB6/TWI0_SCK/PB_EINT6</td>
+<td>we/wy</td>
+<td>Port B / EINT</td>
+<td>VCC-IO</td>
+<td><strong>EINT: STM32 IRQ</strong> (kontroler audio/przycisków headsetu, sekcja 11 dok. nadrzędnego — dodane 2026-07-25); TWI0 nadal nieużywany jako magistrala, pin tylko jako EINT</td>
+</tr>
+<tr>
+<td>46</td>
+<td>PB7/TWI0_SDA/PB_EINT7</td>
+<td>we/wy</td>
+<td>Port B / rezerwa</td>
+<td>VCC-IO</td>
+<td>wolny — <strong>ostatnia rezerwa EINT</strong></td>
+</tr>
+<tr>
+<td>47</td>
+<td>VDD-CPU5</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>48</td>
+<td>PB8/TWI1_SCK/UART0_TX/PB_EINT8</td>
+<td>we/wy</td>
+<td>Port B / UART0</td>
+<td>VCC-IO</td>
+<td><strong>UART0_TX</strong> (debug console, sekcja 10) — mimo nazwy "TWI1_SCK" tutaj, TWI1 fizycznie na PE21/22, nie tu</td>
+</tr>
+<tr>
+<td>49</td>
+<td>PB9/TWI1_SDA/UART0_RX/PB_EINT9</td>
+<td>we/wy</td>
+<td>Port B / UART0</td>
+<td>VCC-IO</td>
+<td><strong>UART0_RX</strong> — jw.</td>
+</tr>
+<tr>
+<td>50</td>
+<td>VCC-IO3</td>
+<td>zas.we</td>
+<td>Zasilanie I/O</td>
+<td><strong>VCC-IO</strong> (3.3V)</td>
+<td>zasilanie Port B/C/F/G</td>
+</tr>
+<tr>
+<td>51</td>
+<td>VDD-CPU6</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>52</td>
+<td>PC0/SDC2_CLK/SPI_MISO</td>
+<td>we/wy</td>
+<td>Port C / SPI</td>
+<td>VCC-IO</td>
+<td><strong>SPI_MISO → MCP2518FD</strong> (CAN, sekcja 5)</td>
+</tr>
+<tr>
+<td>53</td>
+<td>PC1/SDC2_CMD/SPI_CLK</td>
+<td>we/wy</td>
+<td>Port C / SPI</td>
+<td>VCC-IO</td>
+<td><strong>SPI_CLK → MCP2518FD</strong></td>
+</tr>
+<tr>
+<td>54</td>
+<td>PC2/SDC2_RST/SPI_CS</td>
+<td>we/wy</td>
+<td>Port C / SPI</td>
+<td>VCC-IO</td>
+<td><strong>SPI_CS → MCP2518FD</strong></td>
+</tr>
+<tr>
+<td>55</td>
+<td>PC3/SDC2_D0/SPI_MOSI</td>
+<td>we/wy</td>
+<td>Port C / SPI</td>
+<td>VCC-IO</td>
+<td><strong>SPI_MOSI → MCP2518FD</strong></td>
+</tr>
+<tr>
+<td>56</td>
+<td>VDD-CPU7</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-CPU</strong></td>
+<td>rdzeń CPU</td>
+</tr>
+<tr>
+<td>57</td>
+<td>VCC-IO2</td>
+<td>zas.we</td>
+<td>Zasilanie I/O</td>
+<td><strong>VCC-IO</strong></td>
+<td>zasilanie Port B/C/F/G</td>
+</tr>
+<tr>
+<td>58</td>
+<td>VDD-SYS4</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong></td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>59</td>
+<td>VCC-DRAM8</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong> (1.8V)</td>
+<td>pamięć DDR2 zintegrowana (SiP)</td>
+</tr>
+<tr>
+<td>60</td>
+<td>VCC-DRAM9</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>61</td>
+<td>VCC-DRAM10</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>62</td>
+<td>VCC-DRAM11</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>63</td>
+<td>SVREF1</td>
+<td>pas.</td>
+<td>Referencja DDR</td>
+<td><strong>SVREF</strong> (niepotwierdzone, ~VCC-DRAM/2?)</td>
+<td>referencja napięcia DDR</td>
+</tr>
+<tr>
+<td>64</td>
+<td>VDD-SYS5</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong></td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>65</td>
+<td>VCC-DRAM0</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>pamięć DDR2</td>
+</tr>
+<tr>
+<td>66</td>
+<td>VCC-DRAM1</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>67</td>
+<td>VCC-DRAM2</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>68</td>
+<td>VCC-DRAM3</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>69</td>
+<td>VCC-DRAM4</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>70</td>
+<td>VCC-DRAM5</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>jw.</td>
+</tr>
+<tr>
+<td>71</td>
+<td>SVREF0</td>
+<td>pas.</td>
+<td>Referencja DDR</td>
+<td><strong>SVREF</strong></td>
+<td>referencja napięcia DDR</td>
+</tr>
+<tr>
+<td>72</td>
+<td>VCC-DRAM6</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>pamięć DDR2</td>
+</tr>
+<tr>
+<td>73</td>
+<td>SZQ</td>
+<td>pas.</td>
+<td>Kalibracja DDR</td>
+<td>n/d (rezystor 240Ω 1% do GND)</td>
+<td>kalibracja ZQ DDR — rezystor precyzyjny</td>
+</tr>
+<tr>
+<td>74</td>
+<td>X24MOUT</td>
+<td>pas.</td>
+<td>Oscylator główny</td>
+<td>—</td>
+<td>kwarc 24.000 MHz (wyjście)</td>
+</tr>
+<tr>
+<td>75</td>
+<td>X24MIN</td>
+<td>pas.</td>
+<td>Oscylator główny</td>
+<td>—</td>
+<td>kwarc 24.000 MHz (wejście); ±40/50ppm; trzymać ≥25mm od krawędzi płytki wg design guide</td>
+</tr>
+<tr>
+<td>76</td>
+<td>VCC-PLL</td>
+<td>zas.we</td>
+<td>Zasilanie PLL</td>
+<td><strong>VCC-PLL</strong> (3.0V)</td>
+<td>zasilanie analogowe PLL</td>
+</tr>
+<tr>
+<td>77</td>
+<td>EPHY-LINK-LED</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>VCC-EPHY</td>
+<td>LED linku Ethernet (sekcja 8)</td>
+</tr>
+<tr>
+<td>78</td>
+<td>EPHY-SPD-LED</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>VCC-EPHY</td>
+<td>LED prędkości Ethernet</td>
+</tr>
+<tr>
+<td>79</td>
+<td>VCC-DRAM7</td>
+<td>zas.we</td>
+<td>Zasilanie DDR2</td>
+<td><strong>VCC-DRAM</strong></td>
+<td>pamięć DDR2</td>
+</tr>
+<tr>
+<td>80</td>
+<td>VDD-SYS0</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong></td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>81</td>
+<td>MCSI-D0P</td>
+<td>we</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane (brak kamery)</td>
+</tr>
+<tr>
+<td>82</td>
+<td>MCSI-D0N</td>
+<td>we</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane</td>
+</tr>
+<tr>
+<td>83</td>
+<td>MCSI-D1P</td>
+<td>we</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane</td>
+</tr>
+<tr>
+<td>84</td>
+<td>MCSI-D1N</td>
+<td>we</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane</td>
+</tr>
+<tr>
+<td>85</td>
+<td>VCC-MCSI</td>
+<td>we <em>(sic, wg symbolu)</em></td>
+<td>Zasilanie MIPI</td>
+<td><strong>VCC-MCSI</strong> (3.3V)</td>
+<td>nieużywane funkcjonalnie — można NC lub podpiąć do 3.3V wg dobrej praktyki</td>
+</tr>
+<tr>
+<td>86</td>
+<td>MCSI-CKP</td>
+<td>wy</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane</td>
+</tr>
+<tr>
+<td>87</td>
+<td>MCSI-CKN</td>
+<td>wy</td>
+<td>MIPI CSI</td>
+<td>VCC-MCSI</td>
+<td>nieużywane</td>
+</tr>
+<tr>
+<td>88</td>
+<td>EPHY-VDD</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>VCC-EPHY (cyfrowe)</td>
+<td>zasilanie rdzenia PHY Ethernet</td>
+</tr>
+<tr>
+<td>89</td>
+<td>EPHY-RXN</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>—</td>
+<td>para różnicowa RX−</td>
+</tr>
+<tr>
+<td>90</td>
+<td>EPHY-RXP</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>—</td>
+<td>para różnicowa RX+</td>
+</tr>
+<tr>
+<td>91</td>
+<td>EPHY-TXN</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>—</td>
+<td>para różnicowa TX−</td>
+</tr>
+<tr>
+<td>92</td>
+<td>EPHY-TXP</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>—</td>
+<td>para różnicowa TX+</td>
+</tr>
+<tr>
+<td>93</td>
+<td>EPHY-VCC</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>VCC-EPHY (analogowe)</td>
+<td>zasilanie analogowe PHY Ethernet</td>
+</tr>
+<tr>
+<td>94</td>
+<td>EPHY-RTX</td>
+<td>pas.</td>
+<td>Ethernet</td>
+<td>—</td>
+<td>rezystor bias precyzyjny (kalibracja linii)</td>
+</tr>
+<tr>
+<td>95</td>
+<td>X32KOUT</td>
+<td>pas.</td>
+<td>Oscylator RTC</td>
+<td>—</td>
+<td>kwarc 32.768 kHz (wyjście) — domena RTC/wake-up</td>
+</tr>
+<tr>
+<td>96</td>
+<td>X32KIN</td>
+<td>pas.</td>
+<td>Oscylator RTC</td>
+<td>—</td>
+<td>kwarc 32.768 kHz (wejście)</td>
+</tr>
+<tr>
+<td>97</td>
+<td>RTC-VIO</td>
+<td>pas.</td>
+<td>RTC</td>
+<td>wewn. bypass RTC_VIO (reg. 0.7-1.4V, domyślnie 1.1V)</td>
+<td>pin bypass/filtr wewnętrznej domeny RTC, nie zewnętrzne zasilanie</td>
+</tr>
+<tr>
+<td>98</td>
+<td>VCC-RTC</td>
+<td>zas.we</td>
+<td>Zasilanie RTC</td>
+<td><strong>VCC-RTC</strong> (3.3V)</td>
+<td>zasilanie zewn. domeny RTC — <strong>AXP209 LDO1, potwierdzone</strong> (backup, sekcja 1.2)</td>
+</tr>
+<tr>
+<td>99</td>
+<td>RESET</td>
+<td>we↓</td>
+<td>Reset</td>
+<td>VCC-IO (poziom logiczny)</td>
+<td>wejście resetu, <strong>aktywne nisko</strong> (potwierdzone typem pinu w symbolu); brak wewn. pull — wymaga zewn. kondensatora 10nF do GND blisko chipu + obwodu resetu/przycisku. <strong>Rozważane (nie zdecydowane) źródło: AXP209 PWROK</strong> — zob. <a href="../AXP209_PINOUT_ROZPISKA/"><code>AXP209_PINOUT_ROZPISKA.md</code></a> §7 dla analizy za/przeciw (zastrzeżenie: PWROK nie monitoruje zewnętrznej przetwornicy DRAM SY8088)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>PF6</td>
+<td>we/wy</td>
+<td>Port F</td>
+<td>VCC-IO</td>
+<td>brak alt-funkcji w tym symbolu (GPIO ogólnego przeznaczenia?) — <strong>(do potwierdzenia w pełnym datasheet)</strong>; nieużywane w tym projekcie</td>
+</tr>
+<tr>
+<td>101</td>
+<td>PF5/SDC0_D2/JTAG_CK1</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_D2</strong> (JTAG nieużywany, sekcja 6)</td>
+</tr>
+<tr>
+<td>102</td>
+<td>PF4/SDC0_D3/UART0_RX</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_D3</strong> (alt. lokalizacja UART0 nieużywana — UART0 jest na PB8/9)</td>
+</tr>
+<tr>
+<td>103</td>
+<td>PF3/SDC0_CMD/JTAG_DO1</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_CMD</strong></td>
+</tr>
+<tr>
+<td>104</td>
+<td>VCC-IO0</td>
+<td>zas.we</td>
+<td>Zasilanie I/O</td>
+<td><strong>VCC-IO</strong></td>
+<td>zasilanie Port B/C/F/G</td>
+</tr>
+<tr>
+<td>105</td>
+<td>PF2/SDC0_CLK/UART0_TX</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_CLK</strong> (alt. UART0 nieużywana)</td>
+</tr>
+<tr>
+<td>106</td>
+<td>PF1/SDC0_D0/JTAG_DI1</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_D0</strong></td>
+</tr>
+<tr>
+<td>107</td>
+<td>PF0/SDC0_D1/JTAG_MS1</td>
+<td>we/wy</td>
+<td>Port F / eMMC</td>
+<td>VCC-IO</td>
+<td>eMMC — <strong>SDC0_D1</strong></td>
+</tr>
+<tr>
+<td>108</td>
+<td>VDD-SYS1</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong></td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>109</td>
+<td>VCC-USB</td>
+<td>zas.we</td>
+<td>Zasilanie USB</td>
+<td><strong>VCC-USB</strong> (3.3V)</td>
+<td>zasilanie PHY USB — wymagane nawet w trybie device-only (sekcja 9)</td>
+</tr>
+<tr>
+<td>110</td>
+<td>USB-DM</td>
+<td>pas.</td>
+<td>USB</td>
+<td>—</td>
+<td>USB OTG D− (FEL/debug gadget)</td>
+</tr>
+<tr>
+<td>111</td>
+<td>USB-DP</td>
+<td>pas.</td>
+<td>USB</td>
+<td>—</td>
+<td>USB OTG D+</td>
+</tr>
+<tr>
+<td>112</td>
+<td>LRADC0</td>
+<td>pas.</td>
+<td>LRADC</td>
+<td>—</td>
+<td><strong>klawisze funkcyjne</strong> (sekcja 4.3) — <strong>jedyny kanał LRADC w tym pakiecie (potwierdzone: brak LRADC1 na V3S)</strong>, rozstrzyga otwartą kwestię z dok. nadrzędnego</td>
+</tr>
+<tr>
+<td>113</td>
+<td>MICIN1P</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td><strong>mikrofon (wejście różnicowe +)</strong> — aktywowane 2026-07-25 (sekcja 11 dok. nadrzędnego: audio na innym urządzeniu z tej samej płyty), przez złącze TRRS 3.5mm</td>
+</tr>
+<tr>
+<td>114</td>
+<td>MICIN1N</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td><strong>mikrofon (wejście różnicowe −)</strong></td>
+</tr>
+<tr>
+<td>115</td>
+<td>AVCC</td>
+<td>zas.we</td>
+<td>Zasilanie analog.</td>
+<td><strong>AVCC</strong> (3.0V)</td>
+<td>analogowe ADC/kodeka audio — <strong>używane</strong> (LDO2 AXP209, wspólnie z VCC-PLL)</td>
+</tr>
+<tr>
+<td>116</td>
+<td>AGND</td>
+<td>zas.we <em>(sic)</em></td>
+<td>Masa analog.</td>
+<td>AGND (0V)</td>
+<td>masa analogowa</td>
+</tr>
+<tr>
+<td>117</td>
+<td>VRA1</td>
+<td>zas.wy</td>
+<td>Audio</td>
+<td>wewn. LDO audio (nieznane V)</td>
+<td><strong>używane</strong> — zostawić z kondensatorem bypass wg referencyjnego layoutu, nie doprowadzać zasilania z zewnątrz (pin wewnętrznej referencji, nie zewnętrznego zasilania)</td>
+</tr>
+<tr>
+<td>118</td>
+<td>VRA2</td>
+<td>zas.wy</td>
+<td>Audio</td>
+<td>wewn. LDO audio (nieznane V)</td>
+<td><strong>używane</strong> — jw.</td>
+</tr>
+<tr>
+<td>119</td>
+<td>HBIAS</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td>bias wzmacniacza słuchawkowego — <strong>używane</strong></td>
+</tr>
+<tr>
+<td>120</td>
+<td>HPOUTR</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td><strong>wyjście słuchawkowe R</strong> — do gniazda TRRS 3.5mm</td>
+</tr>
+<tr>
+<td>121</td>
+<td>HPOUTL</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td><strong>wyjście słuchawkowe L</strong> (lub mono) — do gniazda TRRS 3.5mm</td>
+</tr>
+<tr>
+<td>122</td>
+<td>HPVCCIN</td>
+<td>zas.we</td>
+<td>Zasilanie audio</td>
+<td><strong>HPVCCIN</strong> (~3.3V, niepewne)</td>
+<td><strong>używane</strong> — zasilanie wzmacniacza słuchawkowego</td>
+</tr>
+<tr>
+<td>123</td>
+<td>HPVCCBP</td>
+<td>zas.wy</td>
+<td>Audio (bypass)</td>
+<td>—</td>
+<td><strong>używane</strong> — pin bypass wzmacniacza słuchawkowego</td>
+</tr>
+<tr>
+<td>124</td>
+<td>HPCOMFB</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td>common-mode feedback wzmacniacza słuchawkowego — <strong>używane</strong></td>
+</tr>
+<tr>
+<td>125</td>
+<td>HPCOM</td>
+<td>pas.</td>
+<td>Audio</td>
+<td>—</td>
+<td>common-mode wzmacniacza słuchawkowego — <strong>używane</strong></td>
+</tr>
+<tr>
+<td>126</td>
+<td>VDD-SYS2</td>
+<td>zas.we</td>
+<td>Zasilanie rdzenia</td>
+<td><strong>VDD-SYS</strong></td>
+<td>logika systemowa</td>
+</tr>
+<tr>
+<td>127</td>
+<td>VCC-IO1</td>
+<td>zas.we</td>
+<td>Zasilanie I/O</td>
+<td><strong>VCC-IO</strong></td>
+<td>zasilanie Port B/C/F/G</td>
+</tr>
+<tr>
+<td>128</td>
+<td>PG5/SDC1_D3/PG_EINT5</td>
+<td>we/wy</td>
+<td>Port G</td>
+<td>VCC-IO</td>
+<td>SD/microSD — SDC1_D3</td>
+</tr>
+<tr>
+<td>GND$1…GND$9</td>
+<td>EGND ×9 (= EPAD w datasheet)</td>
+<td>zas.we</td>
+<td>Pad termiczny</td>
+<td>GND (masa)</td>
+<td>pad termiczny/masowy pod obudową — lutować do płaszczyzny GND (siatka przelotek, poza numeracją 1-128)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-rzeczy-jednoznacznie-rozstrzygniete-tym-researchem-wczesniej-otwarte-w-dok-nadrzednym">5. Rzeczy jednoznacznie rozstrzygnięte tym researchem (wcześniej otwarte w dok. nadrzędnym)<a class="headerlink" href="#5-rzeczy-jednoznacznie-rozstrzygniete-tym-researchem-wczesniej-otwarte-w-dok-nadrzednym" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Liczba kanałów LRADC</strong> (otwarte pytanie w sekcji 4.3 dok. nadrzędnego: "ile kanałów LRADC V3S
+  faktycznie wyprowadza w tym pakiecie") → <strong>rozstrzygnięte: tylko jeden, LRADC0 (pin 112)</strong>. V3S
+  nie ma LRADC1 (w przeciwieństwie do części innych chipów sunxi, np. A10/A20/A31). Budżet
+  klawiszy funkcyjnych z sekcji 4.3 nie podwaja się — jedna drabinka rezystorowa, jeden kanał.</li>
+<li><strong>Polaryzacja pinu RESET</strong> — potwierdzona jako aktywna nisko wprost z typu elektrycznego pinu
+  w lokalnym symbolu KiCad (<code>input inverted</code>), co jest spójne z ogólną konwencją rodziny sunxi.</li>
+<li><strong>Obecność zintegrowanego PHY Ethernet na V3S</strong> — potwierdzona (patrz sekcja 3 wyżej) mimo
+  ogólnej wątpliwości, że "V3s" (małe "s") czasem bywa mylone z wariantem bez PHY — w tym
+  projekcie jest to i tak już zweryfikowane na sprzęcie.</li>
+</ul>
+<h2 id="6-rzeczy-nadal-otwarte-przeniesc-do-fazy-12-dok-nadrzednego">6. Rzeczy nadal otwarte (przenieść do Fazy 1/2 dok. nadrzędnego)<a class="headerlink" href="#6-rzeczy-nadal-otwarte-przeniesc-do-fazy-12-dok-nadrzednego" title="Permanent link">&para;</a></h2>
+<ul>
+<li>~~Dokładne mapowanie AXP209 DCDC2/DCDC3/LDO1-4 → gałęzie V3S~~ — <strong>rozstrzygnięte 2026-07-24</strong>,
+  zob. sekcja 2 wyżej i <a href="../AXP209_PINOUT_ROZPISKA/"><code>AXP209_PINOUT_ROZPISKA.md</code></a>.</li>
+<li>Napięcie VRA1/VRA2 i SVREF0/1 — nieznalezione w żadnym sprawdzonym źródle; nie blokuje
+  schematu (to piny wewnętrznego bypass/referencji, nie zewnętrznego zasilania), ale warto
+  zweryfikować bezpośrednio w <code>doc/V3S_CDR_STD_V1_0_20150514.pdf</code>, jeśli będzie potrzebna
+  dokładna wartość kondensatorów dekuplingowych. <strong>Teraz istotniejsze niż wcześniej</strong> — piny
+  audio (113-125, w tym VRA1/VRA2) są od 2026-07-25 rzeczywiście używane (sekcja 11 dok.
+  nadrzędnego), nie tylko teoretyczne.</li>
+<li><strong>Dokładne wartości komponentów aplikacyjnych kodeka audio V3S</strong> (sprzęganie DC na MICIN1P/N,
+  dopasowanie HPVCCIN/HPVCCBP) — otwarte, zob. <code>STM32_AUDIO_BUTTONS_ROZPISKA.md</code> i sekcja 11.1
+  dok. nadrzędnego.</li>
+<li>Funkcja pinu 100 (<code>PF6</code>, brak alt-funkcji w lokalnym symbolu) — do sprawdzenia w pełnym
+  datasheet, czy ma dodatkowe przeznaczenie w tym pakiecie.</li>
+<li>Dokładna liczba/rozmiar przelotek pod paddem EPAD/EGND — do ustalenia przy layoucie (brak
+  twardego wymogu z datasheet).</li>
+<li>Dokładne mapowanie LCD_D2-D23 na kanały R/G/B dla panelu BL050S061-17/T050SWV012T — do
+  potwierdzenia z datasheetem konkretnego panelu (czy to RGB666 z pominiętymi D8/D9/D16/D17, czy
+  pełne RGB888).</li>
+<li><strong>Decyzja o RESET z PWROK (pkt. 99)</strong> — rozważone, nie rozstrzygnięte; zob.
+  <code>AXP209_PINOUT_ROZPISKA.md</code> §7 (rekomendacja: PWROK→EINT rezerwowy zamiast wprost na RESET, ze
+  względu na brak monitorowania szyny DRAM SY8088 przez PWROK).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Bartek — licencja MIT
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

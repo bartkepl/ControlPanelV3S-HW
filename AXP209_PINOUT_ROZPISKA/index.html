@@ -1312,7 +1312,7 @@ wymaganych 1.8V dla VCC-DRAM V3S) — poprawione tego samego dnia na 200k, zwery
 <td>30</td>
 <td>BACKUP</td>
 <td>bateria podtrzymania RTC</td>
-<td><strong>LIR2032</strong> (już zdecydowane, sekcja 1.2 dok. nadrzędnego)</td>
+<td><strong>w schemacie rev. A: <code>BT1</code> MS621FE (ogniwo ładowalne)</strong>; ładowanie z AXP209 (REG35h) włącza system: 3,1 V / 50 µA (BSP ADR 0005)</td>
 </tr>
 <tr>
 <td>31</td>
@@ -1342,7 +1342,7 @@ wymaganych 1.8V dla VCC-DRAM V3S) — poprawione tego samego dnia na 200k, zwery
 <td>37</td>
 <td>TS</td>
 <td>sens temperatury baterii (NTC)</td>
-<td><strong>zewrzeć do GND</strong> — pakiet LiPo z wbudowanym PCM, brak NTC; AXP209 <strong>automatycznie wyłącza</strong> monitorowanie temperatury przy TS=GND (potwierdzone wprost w datasheet); dodatkowo można wyłączyć czujnik programowo REG84H[1:0]=00</td>
+<td><strong>w schemacie rev. A: NTC <code>R5</code> 10 kΩ na płycie + złącze <code>J4</code> na zewnętrzny NTC</strong> (ochrona <code>D30</code>), monitoring temperatury aktywny. Pierwotna propozycja (zwarcie do GND dla pakietu z PCM, wyłącza monitoring) nie weszła do schematu (sprawdzone w netliście 2026-12-22)</td>
 </tr>
 <tr>
 <td>38/39</td>

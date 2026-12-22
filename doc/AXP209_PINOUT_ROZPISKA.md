@@ -161,12 +161,12 @@ wymaganych 1.8V dla VCC-DRAM V3S) — poprawione tego samego dnia na 200k, zwery
 | 27 | LDO1SET | strap wyboru domyślnego LDO1 | **→ VINT** (daje LDO1=3.3V; GND dałoby 1.3V) |
 | 28 | LDO1 | wyjście LDO1 | **3.3V Always-On → V3S VCC-RTC + GPS V_BCKP**; kondensator 1µF |
 | 29 | DC3SET | strap wyboru domyślnego DC/DC3 | **→ APS** (docelowo 3.3V wg tabeli stanów, ale **niepewne** — sekcja "Default configuration instructions" brakuje w datasheet; i tak nadpisać wcześnie w SPL/U-Boot przez I2C REG27H) |
-| 30 | BACKUP | bateria podtrzymania RTC | **LIR2032** (już zdecydowane, sekcja 1.2 dok. nadrzędnego) |
+| 30 | BACKUP | bateria podtrzymania RTC | **w schemacie rev. A: `BT1` MS621FE (ogniwo ładowalne)**; ładowanie z AXP209 (REG35h) włącza system: 3,1 V / 50 µA (BSP ADR 0005) |
 | 31 | VBUS | USB VBUS do PMIC | **NC** (nieużywane, sekcja 1.3) |
 | 32/33 | ACIN_1/ACIN_2 | wejście ACIN (2 fizyczne piny) | z wyjścia **TPS54360 (5V)** — zob. sekcja 3.1 |
 | 34/35 | IPSOUT_1/IPSOUT_2 | główna szyna systemowa (2 fizyczne piny) | zasila: SY8088 VIN, VIN2, VIN3, LDO24IN, LDO3IN, VIN1 (ładowarka), APS |
 | 36 | CHGLED | LED statusu ładowania (open-drain) | opcjonalny wskaźnik LED + rezystor do 3.3V |
-| 37 | TS | sens temperatury baterii (NTC) | **zewrzeć do GND** — pakiet LiPo z wbudowanym PCM, brak NTC; AXP209 **automatycznie wyłącza** monitorowanie temperatury przy TS=GND (potwierdzone wprost w datasheet); dodatkowo można wyłączyć czujnik programowo REG84H[1:0]=00 |
+| 37 | TS | sens temperatury baterii (NTC) | **w schemacie rev. A: NTC `R5` 10 kΩ na płycie + złącze `J4` na zewnętrzny NTC** (ochrona `D30`), monitoring temperatury aktywny. Pierwotna propozycja (zwarcie do GND dla pakietu z PCM, wyłącza monitoring) nie weszła do schematu (sprawdzone w netliście 2026-12-22) |
 | 38/39 | BAT_1/BAT_2 | ogniwo LiPo (2 fizyczne piny) | złącze **SM02B-SRSS-TB** (sekcja 1.1) |
 | 40 | LDO3IN | wejście LDO3 | z IPSOUT |
 | 41 | LDO3 | wyjście LDO3 | propozycja: **GPS 3.3V**; kondensator 4.7µF |

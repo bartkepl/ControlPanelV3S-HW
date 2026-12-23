@@ -13,6 +13,13 @@ przesunęła się od czasu pierwszej wersji tego dokumentu — sekcje 3-4 poniż
 co jest faktycznie narysowane**, nie pierwotny plan. Kluczowe różnice względem wersji z
 2026-07-25:
 
+> **Korekta 2026-12-23 (wg `pcb/ControlPanel.kicad_pcb`, footprint `U5`).** Poprzednia wersja tej
+> rozpiski miała błędne piny wzmacniacza i numerację `J15`. Na płytce: **`PA8` = `EN`, `PA12` = `G0`,
+> `PA11` = `G1`**; `J15`: **`PA0` = IO0, `PA4` = IO1, `PA5` = IO2, `PA6` = IO3, `PA7` = IO4, `PB0` = IO5,
+> `PB1` = IO6, `PA9` = IO7, `PA10` = IO8, `PB4` = IO9**. STM32 zasila `+3V3_PWR` (LDO4 AXP209,
+> przełączane z V3S), dotyk to NS2009 (0x48). Tabela w sekcji 3 i sekcje 4.3–4.5 są poprawione;
+> firmware i protokół I2C: repo `ControlPanelV3S-TerminalVoIP` (`stm32/`, ADR 0005).
+
 - **Nie ma osobnych linii `BTN_PTT`/`BTN_VOL_UP`/`BTN_VOL_DOWN`.** Zamiast trzech dyskretnych
   przycisków, headset dostaje **dwie linie `DATA+`/`DATA-` w trybie dwufunkcyjnym**: albo GPIO
   (kodowanie 2-bitowe: spoczynek `00`, przyciski `01`/`10`/`11`, część zwiera do masy, część do
@@ -22,19 +29,18 @@ co jest faktycznie narysowane**, nie pierwotny plan. Kluczowe różnice względe
 - **Nie ma `JACK_DETECT`.** Ta koncepcja (mechaniczny styk wykrycia wtyku) została porzucona.
   Zamiast tego złącze `J14` ma dodatkowy pin zasilający (`+3.3V` filtrowane przez ferryt+TVS) —
   do zasilenia własnej elektroniki "mądrego" headsetu (spójne z opcją UART wyżej).
-- **10 pinów (`PA0`, `PA4-PA9`, `PB0/PB1/PB4`) to teraz ogólny breakout GPIO** wyprowadzony na
+- **10 pinów (`PA0`, `PA4-PA7`, `PA9`, `PA10`, `PB0/PB1/PB4`) to teraz ogólny breakout GPIO** wyprowadzony na
   złącze `J15` (JST 12-pin) — do obsługi np. zewnętrznej klawiatury panelowej, ale też
   wykorzystywalny jako UART lub SPI, w zależności od potrzeb finalnego urządzenia. To nie jest
   już "rezerwa" w sensie niewykorzystanych pinów — są aktywnie wyprowadzone na złącze, tylko ich
   funkcja nie jest zdefiniowana na poziomie schematu.
-- **Magistrala I2C1 wylądowała na `PB6`/`PB7`** (współdzielona z AXP209+TSC2007), nie na
-  `PA9`/`PA10` jak pierwotnie zdecydowano — `PA9`/`PA10` są teraz częścią breakoutu GPIO /
-  sterowania wzmacniaczem.
+- **Magistrala I2C1 wylądowała na `PB6`/`PB7`** (współdzielona z AXP209+NS2009), nie na
+  `PA9`/`PA10` jak pierwotnie zdecydowano — `PA9`/`PA10` są teraz częścią breakoutu GPIO (IO7, IO8).
 - **Dodano wzmacniacz słuchawkowy `U11` (TI TPA6132A2RTE)** między V3S `HPOUTR`/`HPOUTL` a
-  złączem `J14` — sterowany z STM32 (`PA10`=`EN`, `PA11`=`G0`, `PA12`=`G1`, wybór wzmocnienia w
+  złączem `J14` — sterowany z STM32 (`PA8`=`EN`, `PA12`=`G0`, `PA11`=`G1`, wybór wzmocnienia w
   runtime). To nie było przewidziane w pierwotnej wersji tego dokumentu.
 - **`STM32_IRQ` jest na `PB5`, nie `PA8`**, i idzie do V3S **`PB7`**, nie `PB6` (`PB6` jest już
-  zajęte przez `PWROK`) — `PA8` należy teraz do breakoutu GPIO (`STM.IO8`).
+  zajęte przez `PWROK`) — `PA8` steruje teraz `EN` wzmacniacza.
 
 ## Źródła i metoda
 
@@ -96,50 +102,50 @@ prędkość wyjścia ≤2MHz/30pF — nie używać do sterowania czymś prądoż
 
 ## 3. Pełna tabela pinów (32) — wg faktycznego schematu (2026-07-29)
 
-Legenda: **I2C1** = magistrala do V3S (TWI1, współdzielona z AXP209+TSC2007+STM32), **STM.IOn**
+Legenda: **I2C1** = magistrala do V3S (TWI1, współdzielona z AXP209+NS2009+STM32), **STM.IOn**
 = ogólny GPIO wyprowadzony na złącze `J15` (JST 12-pin, `ext_conn.kicad_sch`), **audio** = pin
 związany z interfejsem headsetu na `J14` (JST 8-pin, `audio.kicad_sch`) lub sterowaniem
 wzmacniacza `U11` (TPA6132A2).
 
 | Pin | Nazwa | Funkcje alt. (wybrane) | Sieć w schemacie | Przydział w tym projekcie |
 |---|---|---|---|---|
-| 1 | VDD | — | `+3.3V` | zasilanie 3.3V |
+| 1 | VDD | — | `+3V3_PWR` | zasilanie 3.3V z LDO4 AXP209 (włączane z V3S) |
 | 2 | PC14-OSC32_IN | EVENTOUT | *(no-connect)* | jawnie oznaczone no-connect — wolne (brak kwarca LSE — V3S ma własny RTC) |
 | 3 | PC15-OSC32_OUT | EVENTOUT | *(no-connect)* | jawnie oznaczone no-connect — wolne |
 | 4 | NRST | reset | `nRESET` | reset (wewn. pull-up; `C121` 100nF do GND obecny; też wyprowadzony na `J11` TC2030 SWD) |
 | 5 | VDDA/VREF+ | analog supply | dedykowana sieć | zasilanie analogowe z `+3.3V` przez ferryt `FB3` (100R@100MHz) + `C119`(100n)/`C120`(1µF) |
-| 6 | PA0/CK_IN | TIM2_CH1, USART2_CTS | `STM.IO3` | **breakout GPIO → J15** (klawiatura zewn. / UART / SPI, do ustalenia w firmware) |
-| 7 | PA1 | TIM2_CH2, I2C1_SMBA | `AUDIO_ADC` | analogowy odczyt węzła mic-bias/drabinki na `J14.pin4` (przez `R48` 47k) |
-| 8 | PA2 | TIM2_CH3, USART2_TX | `DATA+` | **headset, tryb dwufunkcyjny** — GPIO (bit kodowania przycisków) lub USART2_TX; przez `R49` (100Ω) do `J14.pin6` |
+| 6 | PA0/CK_IN | TIM2_CH1, USART2_CTS | `STM.IO0` | **breakout GPIO → J15** (klawiatura zewn. / UART / SPI, do ustalenia w firmware) |
+| 7 | PA1 | TIM2_CH2, I2C1_SMBA | `ADC_KEY` | analogowy odczyt węzła mic-bias/drabinki na `J14.pin4` (przez `R48` 47k) |
+| 8 | PA2 | TIM2_CH3, USART2_TX | `DATA+/GPIO0` | **headset, tryb dwufunkcyjny** — GPIO (bit kodowania przycisków) lub USART2_TX; przez `R49` (100Ω) do `J14.pin6` |
 | 9 | PA3 | TIM2_CH4, USART2_RX | `DATA-/GPIO1` | **headset, tryb dwufunkcyjny** — GPIO (bit kodowania przycisków) lub USART2_RX; przez `R50` (100Ω) do `J14.pin7` |
-| 10 | PA4 | SPI1_NSS, USART2_CK | `STM.IO4` | **breakout GPIO → J15** |
-| 11 | PA5 | TIM2_CH1/ETR, SPI1_SCK | `STM.IO5` | **breakout GPIO → J15** |
-| 12 | PA6 | TIM1_BKIN, SPI1_MISO | `STM.IO6` | **breakout GPIO → J15** (JACK_DETECT porzucone — patrz uwaga wyżej) |
-| 13 | PA7 | I2C3_SCL, SPI1_MOSI | `STM.IO7` | **breakout GPIO → J15** |
-| 14 | PB0 | SPI1_NSS, QUADSPI_BK1_IO1 | `STM.IO0` | **breakout GPIO → J15** |
-| 15 | PB1 | USART3_RTS_DE | `STM.IO1` | **breakout GPIO → J15** |
+| 10 | PA4 | SPI1_NSS, USART2_CK | `STM.IO1` | **breakout GPIO → J15** |
+| 11 | PA5 | TIM2_CH1/ETR, SPI1_SCK | `STM.IO2` | **breakout GPIO → J15** |
+| 12 | PA6 | TIM1_BKIN, SPI1_MISO | `STM.IO3` | **breakout GPIO → J15** (JACK_DETECT porzucone — patrz uwaga wyżej) |
+| 13 | PA7 | I2C3_SCL, SPI1_MOSI | `STM.IO4` | **breakout GPIO → J15** |
+| 14 | PB0 | SPI1_NSS, QUADSPI_BK1_IO1 | `STM.IO5` | **breakout GPIO → J15** |
+| 15 | PB1 | USART3_RTS_DE | `STM.IO6` | **breakout GPIO → J15** |
 | 16 | VSS | — | `GND` | masa |
-| 17 | VDD | — | `+3.3V` | zasilanie 3.3V |
-| 18 | PA8 | MCO, TIM1_CH1 | `STM.IO8` | **breakout GPIO → J15** (IRQ do V3S przeniesiony na PB5, patrz niżej) |
-| 19 | PA9 | TIM1_CH2, I2C1_SCL (alt.) | `STM.IO9` | **breakout GPIO → J15** (I2C1 wylądowało na PB6/PB7, nie tutaj) |
-| 20 | PA10 | TIM1_CH3, I2C1_SDA (alt.) | `EN` | **wzmacniacz `U11` TPA6132A2, pin 13 (EN)** — włącz/wyłącz |
-| 21 | PA11 | CAN1_RX, USB_DM | `GPIO_CTRL1` | **wzmacniacz `U11`, pin 6 (G0)** — wybór wzmocnienia, bit 0 |
-| 22 | PA12 | CAN1_TX, USB_DP | `G1` | **wzmacniacz `U11`, pin 7 (G1)** — wybór wzmocnienia, bit 1 |
+| 17 | VDD | — | `+3V3_PWR` | zasilanie 3.3V (jw.) |
+| 18 | PA8 | MCO, TIM1_CH1 | `EN` | **wzmacniacz `U11` TPA6132A2, pin 13 (EN)** — włącz/wyłącz (IRQ do V3S jest na PB5) |
+| 19 | PA9 | TIM1_CH2, I2C1_SCL (alt.) | `STM.IO7` | **breakout GPIO → J15** (I2C1 wylądowało na PB6/PB7, nie tutaj) |
+| 20 | PA10 | TIM1_CH3, I2C1_SDA (alt.) | `STM.IO8` | **breakout GPIO → J15** |
+| 21 | PA11 | CAN1_RX, USB_DM | `G1` | **wzmacniacz `U11`, pin 7 (G1)** — wybór wzmocnienia, bit 1 |
+| 22 | PA12 | CAN1_TX, USB_DP | `G0` | **wzmacniacz `U11`, pin 6 (G0)** — wybór wzmocnienia, bit 0 |
 | 23 | PA13 (SWDIO) | SWDIO | `SWDIO` | header programowania/debug (`J11` TC2030) |
 | 24 | PA14 (SWCLK) | SWCLK | `SWCLK` | header programowania/debug (`J11` TC2030) |
 | 25 | PA15 (JTDI) | JTDI, TIM2_CH1/ETR | *(single-pin, wolny)* | rezerwa GPIO — jedyny pin faktycznie jeszcze niewykorzystany |
 | 26 | PB3 (JTDO) | JTDO-TRACESWO, TIM2_CH2 | `SWO` | **trace/SWO** — wyprowadzone na `J11`, nie jest już rezerwą |
-| 27 | PB4 (NJTRST) | NJTRST, I2C3_SDA | `STM.IO2` | **breakout GPIO → J15** |
-| 28 | PB5 | LPTIM1_IN1, I2C1_SMBA | `IRQ_V3S` | **STM32→V3S IRQ**, idzie do V3S **`U2.pin46` / PB7** (nie PA8/PB6 jak w pierwotnym planie — PB6 zajęte przez `PWROK`) |
-| 29 | PB6 | LPTIM1_ETR, I2C1_SCL (alt.) | `APX_SCL` | **I2C1_SCL** → magistrala TWI1 współdzielona z AXP209+TSC2007 (pull-up `R11` 2.2kΩ do `+3V3`, już istniejący) |
-| 30 | PB7 | LPTIM1_IN2, I2C1_SDA (alt.) | `APX_SDA` | **I2C1_SDA** → jw. (pull-up `R10` 2.2kΩ) |
+| 27 | PB4 (NJTRST) | NJTRST, I2C3_SDA | `STM.IO9` | **breakout GPIO → J15** |
+| 28 | PB5 | LPTIM1_IN1, I2C1_SMBA | `IRQ_STM` | **STM32→V3S IRQ**, idzie do V3S **`U2.pin46` / PB7** (nie PA8/PB6 jak w pierwotnym planie — PB6 zajęte przez `PWROK`) |
+| 29 | PB6 | LPTIM1_ETR, I2C1_SCL (alt.) | `I2C_SCL` | **I2C1_SCL** → magistrala TWI1 współdzielona z AXP209+NS2009 (pull-up `R11` 2.2kΩ do `+3V3`, już istniejący) |
+| 30 | PB7 | LPTIM1_IN2, I2C1_SDA (alt.) | `I2C_SDA` | **I2C1_SDA** → jw. (pull-up `R10` 2.2kΩ) |
 | 31 | PH3/BOOT0 | BOOT0 | dedykowana sieć | **pull-down `R43` 10kΩ do GND obecny** — zgodnie z zaleceniem; brak opcjonalnej zworki/testpointu do VDD (nice-to-have, nieobecne) |
 | 32 | VSS | — | `GND` | masa |
 | 33 | EP/VSS | — | `GND` | pad termiczny/masa (numerowany jako osobny pin w symbolu KiCad) |
 
 **Budżet rezerwy faktyczny**: tylko **`PA15`** jest naprawdę wolny. `PC14`/`PC15` są jawnie
 no-connect (celowo, nie "do wykorzystania" bez przeróbki). Wszystkie pozostałe piny opisane
-wcześniej jako "rezerwa" (`PA0`, `PA4-PA9`, `PB0/PB1/PB4`) są teraz aktywnie wyprowadzone jako
+wcześniej jako "rezerwa" (`PA0`, `PA4-PA7`, `PA9`, `PA10`, `PB0/PB1/PB4`) są teraz aktywnie wyprowadzone jako
 `STM.IO0`-`STM.IO9` na złącze `J15` — nie są to już piny "na przyszłość" w schemacie, tylko
 realny, uzbrojony breakout czekający na decyzję firmware/akcesorium.
 
@@ -189,10 +195,11 @@ headsetu może dawać losowe odczyty/fałszywe zdarzenia w tym krótkim oknie. D
 krótkie opóźnienie/maskowanie zdarzeń przycisków tuż po starcie, dopóki pull nie zostanie
 skonfigurowany.
 
-### 4.3 Sterowanie wzmacniaczem — `PA10`/`PA11`/`PA12`
+### 4.3 Sterowanie wzmacniaczem — `PA8`/`PA12`/`PA11`
 
-`U11` (TPA6132A2) ma trzy cyfrowe wejścia sterujące z STM32: `EN` (`PA10`, pin13 — włącz/wyłącz
-wzmacniacz), `G0`/`G1` (`PA11`/`PA12`, piny 6/7 — wybór wzmocnienia). Są to zwykłe wyjścia
+`U11` (TPA6132A2) ma trzy cyfrowe wejścia sterujące z STM32: `EN` (`PA8`, pin13 — włącz/wyłącz
+wzmacniacz), `G0`/`G1` (`PA12`/`PA11`, piny 6/7 — wybór wzmocnienia; G1G0: 00 −6 dB, 01 0 dB,
+10 +3 dB, 11 +6 dB). Są to zwykłe wyjścia
 push-pull STM32 — nie ma na nich rezystora podciągającego na płytce, co jest poprawne dla
 aktywnie sterowanego wyjścia w normalnej pracy. **Jedyne ryzyko**: domyślny stan GPIO STM32 po
 resecie to wejście bez pull (floating) — do czasu inicjalizacji firmware `EN` może być w stanie
@@ -203,7 +210,8 @@ płytki, nie blokuje obecnego etapu.
 
 ### 4.4 Breakout GPIO — `J15` / `STM.IO0`-`STM.IO9`
 
-10 pinów (`PA0`, `PA4-PA9`, `PB0/PB1/PB4`) jest wyprowadzonych na złącze `J15` (JST 12-pin, w
+10 pinów jest wyprowadzonych na złącze `J15` (IO0 `PA0`, IO1 `PA4`, IO2 `PA5`, IO3 `PA6`, IO4 `PA7`,
+IO5 `PB0`, IO6 `PB1`, IO7 `PA9`, IO8 `PA10`, IO9 `PB4`; JST 12-pin, w
 `ext_conn.kicad_sch`, razem z filtrowanym zasilaniem `+3.3V` na pinie 1 i wspólną masą na pinie
 12). Przeznaczenie: **ogólny interfejs do zewnętrznego modułu** — może to być klawiatura
 panelowa (matryca), ale piny nadają się też pod UART lub SPI, w zależności od finalnej
@@ -217,8 +225,10 @@ Poprzednia wersja tego dokumentu proponowała rejestr `STATUS` z bitami PTT/Vol+
 przypisanymi do konkretnych przycisków. Skoro `DATA+`/`DATA-` kodują teraz stan 2-bitowo (a nie
 3 oddzielne, nazwane przyciski), mapa rejestrów wymaga przeprojektowania pod nowe kodowanie —
 **do zrobienia przy starcie prac nad firmware STM32**, nie rozstrzygnięte w tym dokumencie.
-Ogólny szkielet (adres I2C dowolny wolny 7-bit, np. `0x20`, niekolidujący z AXP209 `0x34` ani
-TSC2007 `0x48/0x49`) pozostaje aktualny.
+
+*Stan 2026-12-23:* mapa rejestrów jest ustalona w repo `ControlPanelV3S-TerminalVoIP` (ADR 0005,
+`stm32/test-fw/README.md`): aplikacja pod adresem **0x20**, bootloader I2C pod **0x21** (nie koliduje z
+AXP209 `0x34` ani NS2009 `0x48`).
 
 IRQ do V3S jest teraz na **`PB5`** (nie `PA8`), i dochodzi do V3S **`PB7`** (`U2.pin46`, nie
 `PB6` — `PB6` zajęte przez `PWROK`).
@@ -252,7 +262,7 @@ obsługiwane w userspace, nie przez dedykowany driver kernela):
   konkretnego modelu headsetu, nie z góry znane.
 - **Funkcja breakoutu `J15`** (klawiatura / UART / SPI) — świadomie otwarta, do decyzji przy
   projektowaniu konkretnego modułu zewnętrznego (sekcja 4.4).
-- **Adres I2C STM32** — dowolny wolny, do ustalenia przy pisaniu firmware.
+- ~~**Adres I2C STM32**~~ — ustalone: 0x20 aplikacja, 0x21 bootloader (TerminalVoIP ADR 0005, 0006).
 - **BOOT0 default (`nSWBOOT0`)** — założono fabryczny domyślny stan (`nSWBOOT0=1`, pin
   kontroluje boot) zgodnie ze standardową konwencją ST (np. płytki Nucleo) — nie zweryfikowane
   wprost w tym datasheet (szczegóły w RM0394, nie DS11451), oznaczone tam jako "likely", nie

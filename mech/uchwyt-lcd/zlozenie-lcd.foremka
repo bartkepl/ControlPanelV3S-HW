@@ -1,13 +1,14 @@
 # Zlozenie: plytka z KiCada, uchwyt i wyswietlacz 5" jako osobne komponenty.
 # Najpierw: uchwyt-lcd.foremka oraz import STEP z KiCada (gora +Z, obrot 180, jeden komponent "plytka2 1").
-# Uklad jak w uchwyt-lcd.foremka; plytka zajmuje Y 9..10.52, strona CPU w dol.
+# Uklad jak w uchwyt-lcd.foremka; plytka od Y = pcb_y w gore, strona CPU w dol.
 
 # --- plytka ---
+pcb_y = 6                # grub + dystans z uchwyt-lcd.foremka
 pcb = component("Plytka PCB")
 k = find_component("plytka2 1")
-place(k, at: [120, 9, 0], parent: pcb)
+place(k, at: [120, pcb_y, 0], parent: pcb)
 # czesci bez modelu 3D w KiCadzie: uproszczone bryly, wysokosci orientacyjne
-g = 10.52
+g = pcb_y + 1.52
 u1 = box([3, 0.9, 4.5], at: [28.79, g, 5.65])
 name(u1, "U1 MCP2518FD (uproszczony)")
 u6 = box([10.1, 2.5, 9.7], at: [96.05, g, 52.41])
@@ -55,12 +56,12 @@ f3 = box([89, 0.5, 1], at: [11.2, -4.5, z0 - 1])
 tk = union(f1, [f2, f3])
 name(tk, "LCD tkanina przewodzaca")
 color(tk, "#9a8f7c")
-# tasma FPC 40 x 0.5 mm: spod tkaniny przez szczeline do J9
+# tasma FPC 40 x 0.5 mm: spod tkaniny przez wyciecie do J9
 sz = 20.5
 xs = 35 - sz / 2
 t1 = box([sz, 0.3, 2], at: [xs, -1.1, z0 + 24.5])
-t2 = box([sz, 8.6, 0.3], at: [xs, -1.1, z0 + 26.2])
-t3 = box([sz, 0.3, 3.3], at: [xs, 7.2, z0 + 26.2])
+t2 = box([sz, pcb_y - 0.4, 0.3], at: [xs, -1.1, z0 + 26.2])
+t3 = box([sz, 0.3, 3.3], at: [xs, pcb_y - 1.8, z0 + 26.2])
 fpc = union(t1, [t2, t3])
 name(fpc, "LCD tasma FPC 40 pin")
 color(fpc, "#c97a2b")

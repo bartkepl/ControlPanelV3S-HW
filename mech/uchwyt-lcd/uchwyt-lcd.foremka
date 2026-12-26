@@ -3,22 +3,22 @@
 lcd_w = param("lcd_w", 120.7)        # obrys wyswietlacza
 lcd_h = param("lcd_h", 75.8)
 grub = param("grub", 3)              # plyta
-dystans = param("dystans", 6)        # od plyty do PCB
+dystans = param("dystans", 3)        # od plyty do PCB; nozki JST wystaja 1.8, J9 (4.0) wchodzi w wyciecie
 slupek = param("slupek", 9)          # srednica slupka
 otwor = param("otwor", 2.7)          # wkret M3 w plastik; tulejka wtapiana: 4.0
-glebokosc = param("glebokosc", 7)    # otworu od strony PCB
+glebokosc = param("glebokosc", 5)    # otworu od strony PCB; wkret M3 x 6
 # Pod wyswietlaczem lezy tkanina PRZEWODZACA (ok. X 11..100, Z do ok. 25), wiec plyta ja zakrywa
-# (AXP209, V3S, piny J4/J5), a szczelina przepuszcza tylko tasme FPC do J9.
+# (AXP209, V3S, piny J4/J5). Wyciecie na szerokosc J9 idzie do dolnej krawedzi: uchwyt wsuwa sie
+# po podlaczeniu tasmy. Prawa krawedz nie dalej niz X=48, bo od 48.3 sa piny J4.
 tas_x = param("tas_x", 35)           # srodek zlacza J9
-tas_w = param("tas_w", 26)           # szerokosc szczeliny (tasma 20.5)
-tas_z0 = param("tas_z0", 22)         # szczelina od
-tas_z1 = param("tas_z1", 37)         # szczelina do
+tas_w = param("tas_w", 26)           # szerokosc wyciecia (J9 23.8, tasma 20.5)
+tas_z1 = param("tas_z1", 37)         # wysokosc wyciecia od dolu PCB
 
 x0 = 60 - lcd_w / 2
 z0 = 37.5 - lcd_h / 2
 b = box([lcd_w, grub, lcd_h], at: [x0, 0, z0])
 b = fillet(edges(b, dir: up), 3)
-w = box([tas_w, grub + 2, tas_z1 - tas_z0], at: [tas_x - tas_w / 2, -1, tas_z0])
+w = box([tas_w, grub + 2, tas_z1 - z0 + 5], at: [tas_x - tas_w / 2, -1, z0 - 5])
 w = fillet(edges(w, dir: up), 2)
 b = cut(b, w)
 for x in [5, 115] {

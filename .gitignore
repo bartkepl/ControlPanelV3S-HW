@@ -25,3 +25,6 @@ pcb/ibom.config.ini
 
 # strona dokumentacji (zensical/mkdocs build)
 /site/
+
+# Zlozenie z modelami 3D SamacSys (biblioteka nie do publikacji)
+mech/**/zlozenie-*.fmk

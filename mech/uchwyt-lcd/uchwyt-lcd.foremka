@@ -1,0 +1,34 @@
+# Uchwyt LCD 5" do ControlPanelV3S: przekladka miedzy wyswietlaczem a strona CPU plytki.
+# Uklad: X od lewej i Z od dolnej krawedzi, patrzac na ekran; Y=0 to strona wyswietlacza (na stol drukarki).
+lcd_w = param("lcd_w", 120.7)        # obrys wyswietlacza
+lcd_h = param("lcd_h", 75.8)
+grub = param("grub", 3)              # plyta
+dystans = param("dystans", 6)        # od plyty do PCB
+slupek = param("slupek", 9)          # srednica slupka
+otwor = param("otwor", 2.7)          # wkret M3 w plastik; tulejka wtapiana: 4.0
+glebokosc = param("glebokosc", 7)    # otworu od strony PCB
+tas_x = param("tas_x", 35)           # srodek zlacza J9
+tas_w = param("tas_w", 42)           # szerokosc wyciecia na tasme
+tas_h = param("tas_h", 40)           # wysokosc wyciecia od dolu PCB
+
+x0 = 60 - lcd_w / 2
+z0 = 37.5 - lcd_h / 2
+b = box([lcd_w, grub, lcd_h], at: [x0, 0, z0])
+b = fillet(edges(b, dir: up), 3)
+w = box([tas_w, grub + 2, tas_h - z0 + 5], at: [tas_x - tas_w / 2, -1, z0 - 5])
+w = fillet(edges(w, dir: up), 3)
+b = cut(b, w)
+for x in [5, 115] {
+  for z in [5, 70] {
+    s = cylinder(diameter: slupek, height: dystans + 1, at: [x, grub - 1, z])
+    b = union(b, s)
+  }
+}
+for x in [5, 115] {
+  for z in [5, 70] {
+    o = cylinder(diameter: otwor, height: glebokosc + 1, at: [x, grub + dystans - glebokosc, z])
+    b = cut(b, o)
+  }
+}
+name(b, "Uchwyt LCD")
+material(b, "PLA (gray)")

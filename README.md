@@ -36,6 +36,7 @@ Production outputs: [schematic PDF](prod/sch/ControlPanel.pdf) · [PCB PDF](prod
   [doc/README.md](doc/README.md), which says which document is the source of truth for what.
 - **`media/`** - 3D renders of the board, generated from the KiCad project.
 - **`prod/`** - fabrication outputs (gerber + drill zip, BOM, interactive BOM, schematic/PCB PDFs).
+- **`mech/`** - 3D-printed parts: [bracket for the 5" LCD](mech/uchwyt-lcd/README.md).
 
 
 ## Software

@@ -1,7 +1,7 @@
 # Uchwyt LCD 5"
 
 Przekładka z druku 3D między wyświetlaczem 5" a płytką ControlPanelV3S, od strony procesora.
-Wyświetlacz trzyma się na dwustronnej taśmie piankowej 1 mm, uchwyt przykręca się do płytki czterema
+Wyświetlacz trzyma się na dwustronnej taśmie piankowej 2 mm, uchwyt przykręca się do płytki czterema
 wkrętami M3 x 8 od strony złączy (M3 x 10 oprze się o dno otworu).
 
 | Plik | Zawartość |
@@ -14,11 +14,22 @@ wkrętami M3 x 8 od strony złączy (M3 x 10 oprze się o dno otworu).
 
 ![Złożenie](podglad-zlozenia.png)
 
+## Tkanina przewodząca na wyświetlaczu
+
+Tasiemka wyświetlacza jest oklejona tkaniną przewodzącą: ok. 89 mm szerokości, wystaje ok. 26,5 mm poza dolną
+krawędź. Po podwinięciu leży pod wyświetlaczem na X 11-100 mm i Z do ok. 25 mm, czyli naprzeciw AXP209 (U7)
+i pinów J4/J5. Płyta uchwytu zakrywa całą tkaninę; ma tylko szczelinę 26 x 15 mm na tasiemkę do J9.
+
+- Tasiemkę przełóż przez szczelinę i wepnij do J9 **przed** przykręceniem uchwytu.
+- Wąski pasek tkaniny przy samej tasiemce sięga ok. 10 mm dalej niż reszta, czyli aż do szczeliny. Oklej go
+  taśmą kaptonową, bo obok są obudowa J9 (GND) i piny V3S.
+- Pianki nie naklejaj na tkaninę.
+
 ## Do sprawdzenia przed drukiem
 
-Rysunku wyświetlacza nie ma, więc obrys (120,7 x 75,8 mm), grubość z dotykiem (4,5 mm) i położenie taśmy
-(środek 35 mm od lewej krawędzi płytki, patrząc na ekran) to wartości typowe. Zmierz je i popraw `lcd_w`,
-`lcd_h` i `tas_x`.
+Obrys (120,7 x 75,8 mm) i grubość (4,5 mm) to wartości typowe, a wymiary tkaniny i położenie tasiemki odczytano
+ze zdjęcia (ok. 2 mm błędu). Zmierz je i w razie potrzeby popraw `lcd_w`, `lcd_h`, `tas_x`, `tas_z0`, `tas_z1`.
+Zmierz też grubość podwiniętej tkaniny: musi się zmieścić w 2 mm pianki.
 
 ## Odtworzenie złożenia
 

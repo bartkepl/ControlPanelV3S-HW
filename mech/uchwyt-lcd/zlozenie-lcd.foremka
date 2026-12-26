@@ -31,42 +31,47 @@ component("Elementy uproszczone", [u1, u6, j3, f1, l7, g1, g2], parent: pcb)
 # --- uchwyt ---
 component("Uchwyt LCD", [body("Uchwyt LCD")])
 
-# --- wyswietlacz 5" 800x480, tasma 40 pin; wymiary typowe, do sprawdzenia suwmiarka ---
+# --- wyswietlacz 5" 800x480 z dotykiem; proporcje ze zdjecia egzemplarza, obrys do sprawdzenia suwmiarka ---
 w = 120.7
 h = 75.8
 x0 = 60 - w / 2
 z0 = 37.5 - h / 2
-tyl = -1                 # tasma piankowa 1 mm miedzy wyswietlaczem a uchwytem
+tyl = -2                 # pianka 2 mm: miejsce na podwinieta tkanine
 modul = box([w, 3, h], at: [x0, tyl - 3, z0])
 name(modul, "LCD modul 3.0 mm")
 material(modul, "Stainless Steel (brushed)")
-szyba = box([w, 1.5, h], at: [x0, tyl - 4.5, z0])
-pole = box([108, 1.5, 64.8], at: [60 - 54, tyl - 4.5, 37.5 - 32.4])
+szyba = box([118.3, 1.5, 69.8], at: [60 - 59.15, tyl - 4.5, z0 + 5.2])
+pole = box([108, 1.5, 64.8], at: [60 - 54, tyl - 4.5, z0 + 7.7])
 szyba = cut(szyba, pole)
 name(szyba, "LCD ramka dotyku 1.5 mm")
-color(szyba, "#1c1c1e")
-ekran = box([108, 1.5, 64.8], at: [60 - 54, tyl - 4.5, 37.5 - 32.4])
+color(szyba, "#d8cfc6")
+ekran = box([108, 1.5, 64.8], at: [60 - 54, tyl - 4.5, z0 + 7.7])
 name(ekran, "LCD pole aktywne 108 x 64.8")
 color(ekran, "#274a6b")
-# tasma FPC 40 x 0.5 mm: spod dolnej krawedzi, pod wyswietlacz, Z przy zlaczu J9
+# tkanina PRZEWODZACA: szer. 89 mm, wystaje 26.5 mm, podwinieta pod wyswietlacz
+f1 = box([89, 0.5, 25.5], at: [11.2, -1.2, z0 - 1])
+f2 = box([89, 3.3, 0.5], at: [11.2, -4.5, z0 - 1])
+f3 = box([89, 0.5, 1], at: [11.2, -4.5, z0 - 1])
+tk = union(f1, [f2, f3])
+name(tk, "LCD tkanina przewodzaca")
+color(tk, "#9a8f7c")
+# tasma FPC 40 x 0.5 mm: spod tkaniny przez szczeline do J9
 sz = 20.5
 xs = 35 - sz / 2
-t1 = box([sz, 0.3, 26], at: [xs, -0.7, z0 - 1.8])
-t2 = box([sz, 2.6, 0.3], at: [xs, -3, z0 - 1.8])
-t3 = box([sz, 0.3, 1.8], at: [xs, -3, z0 - 1.8])
-t4 = box([sz, 0.3, 9.8], at: [xs, 2.5, 14])
-t5 = box([sz, 0.3, 15.3], at: [xs, 7.2, 14])
-t6 = box([sz, 3.5, 0.3], at: [xs, -0.7, 23.5])
-t7 = box([sz, 5, 0.3], at: [xs, 2.5, 14])
-fpc = union(t1, [t2, t3, t4, t5, t6, t7])
+t1 = box([sz, 0.3, 2], at: [xs, -1.1, z0 + 24.5])
+t2 = box([sz, 8.6, 0.3], at: [xs, -1.1, z0 + 26.2])
+t3 = box([sz, 0.3, 3.3], at: [xs, 7.2, z0 + 26.2])
+fpc = union(t1, [t2, t3])
 name(fpc, "LCD tasma FPC 40 pin")
 color(fpc, "#c97a2b")
-component("Wyswietlacz", [modul, szyba, ekran, fpc])
+component("Wyswietlacz", [modul, szyba, ekran, tk, fpc])
 
-# --- tasma dwustronna piankowa 1 mm ---
-p1 = box([110, 1, 20], at: [5, tyl, 52])
-p2 = box([50, 1, 30], at: [65, tyl, 5])
+# --- pianka dwustronna 2 mm, tylko tam, gdzie nie ma tkaniny ---
+p1 = box([110, 2, 30], at: [5, tyl, 41])
+p2 = box([8, 2, 20], at: [1, tyl, 3])
+p3 = box([14, 2, 20], at: [104, tyl, 3])
 name(p1, "Tasma piankowa gora")
-name(p2, "Tasma piankowa prawa")
-color([p1, p2], "#e8e8e8")
-component("Tasma piankowa", [p1, p2])
+name(p2, "Tasma piankowa lewa")
+name(p3, "Tasma piankowa prawa")
+color([p1, p2, p3], "#e8e8e8")
+component("Tasma piankowa", [p1, p2, p3])
